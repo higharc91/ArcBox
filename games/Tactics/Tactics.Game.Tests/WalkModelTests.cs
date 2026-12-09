@@ -515,8 +515,8 @@ public sealed class WalkModelTests
             return world.Beats.Contains(beat) || world.Story is { Stage: StorySave.After } won && won.Beat == beat ? null : StageBattleTests.Stage;
         }
 
-        /// <summary>A phone's view with the walk screen's <c>interact</c> taken out.</summary>
-        private static string WithoutInteract(string phone)
+        /// <summary>A phone's view without the walk controls that depend on which targets are in reach.</summary>
+        private static string WithoutReachableTargets(string phone)
         {
             var node = System.Text.Json.Nodes.JsonNode.Parse(phone)!;
             if (node["data"] is System.Text.Json.Nodes.JsonObject data)
@@ -524,6 +524,8 @@ public sealed class WalkModelTests
                 data.Remove("interact");
                 data.Remove("targets");     // the things in reach and whether the button is a beat's (interactables design §2.5),
                 data.Remove("beat");        // which a step changes as it does Interact's word
+                if (data["leader"] is System.Text.Json.Nodes.JsonValue role && role.TryGetValue<bool>(out var leads) && !leads)
+                    data.Remove("pointAt"); // followers can suggest the same nearby targets the leader can use
             }
             return node.ToJsonString();
         }
@@ -692,7 +694,7 @@ public sealed class WalkModelTests
             Must(!party.Blocked || !party.Held, "blocked and held at once");
             if (e.Kind == "walk" && before.Phase == after.Phase && was.Leader == party.Leader)
                 Must(moved == 0 ? before.Phones.Select(WithoutBumps).SequenceEqual(after.Phones.Select(WithoutBumps))
-                    : before.Phones.Select(p => WithoutInteract(WithoutBumps(p))).SequenceEqual(after.Phones.Select(p => WithoutInteract(WithoutBumps(p)))), "a walk input changed a phone");
+                    : before.Phones.Select(p => WithoutReachableTargets(WithoutBumps(p))).SequenceEqual(after.Phones.Select(p => WithoutReachableTargets(WithoutBumps(p)))), "a walk input changed a phone");
             if (after.Phase == TacticsPhase.Exploration)
                 foreach (var phone in after.Phones.Select(BumpsOf))
                     Must(phone.Bumps == (phone.Leads ? party.Bumps : 0), $"a phone's bumps are {phone.Bumps}, the TV's {party.Bumps}");
@@ -721,8 +723,8 @@ public sealed class WalkModelTests
             (_lastCommit, _lastMs) = (now, leg.Ms);
             _commits++;
             if (before.Phase == after.Phase && before.Party.Leader == after.Party.Leader && e.Kind is not ("disc" or "conn"))
-                // Only the leader's Interact (and its list of things in reach) may change on a step, as a beat's spot or a thing comes into reach or goes out of it (5d flag 8).
-                Must(before.Phones.Select(WithoutInteract).SequenceEqual(after.Phones.Select(WithoutInteract)), "a phone changed on a step");
+                // A step can change the leader's Interact and the followers' suggestions as targets enter or leave reach.
+                Must(before.Phones.Select(WithoutReachableTargets).SequenceEqual(after.Phones.Select(WithoutReachableTargets)), "a phone changed on a step");
         }
 
         private void CheckLeaders(Seen after)
