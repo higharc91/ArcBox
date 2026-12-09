@@ -31,7 +31,8 @@ function seen(key: string): boolean {
   try { return localStorage.getItem(key) === "seen" || shownThisPage.has(key); } catch { return shownThisPage.has(key); }
 }
 function markSeen(key: string) {
-  try { localStorage.setItem(key, "seen"); } catch { shownThisPage.add(key); /* Blocked/full storage: keep playing, remembering for this page. */ }
+  shownThisPage.add(key);
+  try { localStorage.setItem(key, "seen"); } catch { /* Blocked/full storage: the page still remembers. */ }
 }
 
 /** An inline introduction never blocks timed controls or sends a game command. */
