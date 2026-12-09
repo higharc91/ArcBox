@@ -105,6 +105,20 @@
         "active": true
       }
     },
+    "passTo": [
+      {
+        "id": "pr_member2",
+        "name": "Player2"
+      },
+      {
+        "id": "pr_member3",
+        "name": "Player3"
+      },
+      {
+        "id": "pr_member4",
+        "name": "Player4"
+      }
+    ],
     "gold": 15,
     "targets": [
       {
