@@ -19,6 +19,8 @@
 
 **Full gate** (`bash tools/check-all.sh --full`, 2026-11-20): .NET build, phone tests and build, Node tool tests and Python checks pass. .NET tests: **8,608 of 8,620 passed**; the 12 failures are the Tactics tests that also fail on a clean `main` at `cf156c46`, and nothing in M7 touches Tactics.
 
+**Merge review (2026-12-09).** The Release build of `9dcf155ab` completed with zero warnings or errors. The integrated full run passed all 702 phone tests, the phone build, the Node tools, and Python and lore checks. Its .NET run passed 8,629 of 8,633 tests with zero skips. Two Tactics timing tests exceeded their budgets while branch checks shared the runner. All seven tests in that timing suite passed when rerun on a dedicated core. The other two failures were lobby fixtures for games without card art. The integration now omits absent art fields, and all 52 SDK tests and four server lobby-art tests pass on the corrected build. All 26 targeted Wardenflame handoff, walking and phone-fixture tests passed after integrating the handoff update.
+
 ## The criteria
 
 ### 1. A whole game, and back to the lobby
