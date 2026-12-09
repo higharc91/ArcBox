@@ -61,6 +61,24 @@ describe("first battle guidance", () => {
     expect(screen.getByRole("dialog")).toBeTruthy();
   });
 
+  it("remembers displayed tips if storage reads fail after a successful write", () => {
+    const profile = "read-failed-after-write-profile";
+    guide(profile);
+    expect(screen.getByRole("region", { name: "First battle quick start" })).toBeTruthy();
+    expect(localStorage.getItem(primerKey(profile))).toBe("seen");
+
+    cleanup();
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("blocked"); });
+    guide(profile, "another-character");
+    expect(screen.queryByRole("region", { name: "First battle quick start" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "How to play" }));
+    expect(screen.getByRole("dialog", { name: "How to play" })).toBeTruthy();
+
+    cleanup();
+    guide("other-read-blocked-profile");
+    expect(screen.getByRole("region", { name: "First battle quick start" })).toBeTruthy();
+  });
+
   it("opens touch explanations even for spent resources, and Escape restores focus", () => {
     render(<EconomyChips e={{ moveLeft: 0, action: false, extraActions: 0, bonus: false, reaction: false }} />);
     for (const topic of ["Move", "Action", "Bonus", "Reaction"]) {
