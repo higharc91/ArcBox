@@ -64,4 +64,30 @@ public sealed class LeadPassTests
         s.Send(follower, "point", new { target = target.GetProperty("id").GetString() });
         Assert.True(s.Host.Explore!.ThingSpeech!.Seq > said.Seq);
     }
+
+    [Fact]
+    public void A_stationary_handoff_is_saved_immediately_and_survives_a_restart()
+    {
+        var s = Settled();
+        var lead = StageBattleTests.Lead(s);
+        var heir = (lead + 1) % 4;
+        var next = ProfileOf(s, heir);
+        Assert.False(s.Host.Explore!.Held);
+        Assert.Equal(ProfileOf(s, lead), TacticsDocument.Read(s.Lease.Document).World!.LastLeader);
+        var saves = s.Lease.Saves.Count;
+
+        s.Send(lead, "passLead", new { to = next });
+
+        // Read the campaign lease, not only Game.Document: the server may restart before another step or timer.
+        Assert.Equal(saves + 1, s.Lease.Saves.Count);
+        Assert.Equal(next, TacticsDocument.Read(s.Lease.Document).World!.LastLeader);
+        Assert.DoesNotContain(TacticsGame.Timers.Save, s.Harness.ActiveTimers);
+
+        var resumed = StoryResumeTests.Restarted(s);
+        resumed.Harness.SetConnected(heir, true);
+        resumed.Harness.SetConnected(lead, true);
+        resumed.Harness.Advance(TimeSpan.FromSeconds(3));
+        Assert.Equal(heir, StageBattleTests.Lead(resumed));
+        Assert.Equal(next, TacticsDocument.Read(resumed.Lease.Document).World!.LastLeader);
+    }
 }
