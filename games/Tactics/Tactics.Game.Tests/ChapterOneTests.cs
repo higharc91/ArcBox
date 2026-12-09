@@ -19,11 +19,11 @@ public abstract class ChapterOne
 
     /// <summary>The scenes each branch plays, in order, and the battle between them.</summary>
     protected static readonly string[] ByForce =
-        ["ch1_mayor", "ch1_ford", "ch1_dawn", "fight:ch1_ford_assault", "ch1_bridge_cost", "ch1_maud", "ch1_docks", "ch1_kindler", "ch1_four_more"];
+        ["ch1_mayor", "ch1_ford", "ch1_dawn", "fight:ch1_ford_assault", "ch1_bridge_cost", TacticsGame.LootVoteId, "ch1_maud", "ch1_docks", "ch1_kindler", "ch1_four_more"];
 
     protected static readonly string[] ByParley =
     [
-        "ch1_mayor", "ch1_ford", "ch1_parley", "ch1_young_ones", "fight:ch1_river_crossing", "ch1_road_east", "ch1_maud", "ch1_granary",
+        "ch1_mayor", "ch1_ford", "ch1_parley", "ch1_young_ones", "fight:ch1_river_crossing", "ch1_road_east", TacticsGame.LootVoteId, "ch1_maud", "ch1_granary",
         "ch1_song", "ch1_docks", "ch1_kindler", "ch1_four_more",
     ];
 
@@ -253,6 +253,14 @@ public abstract class ChapterOne
         {
             var explore = Host.Explore!;
             var cast = explore.Cast!.Value;
+            if (story.Scene == TacticsGame.LootVoteId)
+            {
+                Assert.Empty(cast); // reward allocation is narrated, with no lore actors placed in the world
+                Assert.NotNull(World.Loot);
+                if (story.Ask is { } ask)
+                    Assert.Equal(Profiles.Select(p => p!.Value.Value).Order(StringComparer.Ordinal), ask.Options.Select(o => o.Id));
+                return;
+            }
             if (Host.Chapter is not null || story.State == TacticsGame.StoryStates.Gap || World.Story?.Node is not { } node)
             {
                 Assert.Empty(cast);
@@ -413,18 +421,30 @@ public abstract class ChapterOne
 
         // The card is up now, for its while, and then the party walks.
         Assert.Equal(TacticsPhase.Story, play.Game.Phase);
-        Assert.Equal("Chapter I · The Bridge at the Ford", play.Host.Chapter);
+        Assert.Equal("Chapter I · The Ashen Ford", play.Host.Chapter);
         Assert.Equal("End of Chapter I", play.Lease.Checkpoints[^1].Label);
         play.Harness.Advance(StoryTiming.Default.Card);
         play.WalksAfter();
         // Each line came up once, in an order the scenes allow: never one from a scene that wasn't played.
         Assert.Equal(play.Lines.Count, play.Lines.Distinct().Count());
         var sceneOf = StoryTests.Lore.Scenes.SelectMany(sc => sc.Lines.Select(l => (l.Id, sc.Id))).ToDictionary(x => x.Item1, x => x.Item2);
+        var rewardLines = play.Lines.Where(l => l.StartsWith(TacticsGame.LootVoteId + ".", StringComparison.Ordinal)).ToArray();
+        foreach (var line in rewardLines)
+        {
+            Assert.Matches("^loot_vote\\.[0-9]+$", line);
+            sceneOf.Add(line, TacticsGame.LootVoteId);
+        }
+        var encounter = play.Fights.Contains(BattleOutcome.Won) && play.Profiles.Count > 1
+            ? Rules.Encounters[play.Game.Document.Completed.Contains("ford_assault") ? "ford_assault" : "river_crossing"] : null;
+        var rewardCount = encounter is null ? 0 : encounter.ItemLoot.Length + encounter.Loot.Sum(l => Rules.LootTables[l.Value].Items.Length);
+        Assert.Equal(rewardCount, rewardLines.Length);
+        Assert.Null(play.World.Loot);
         Assert.Equal(scenes.Where(s => !s.StartsWith("fight:", StringComparison.Ordinal)), play.Lines.Select(l => sceneOf[l]).Distinct());
         return play;
     }
 }
 
+[Trait("Category", "Integration")]
 public sealed class ChapterOneTests : ChapterOne
 {
     [Fact]
@@ -463,6 +483,7 @@ public sealed class ChapterOneTests : ChapterOne
     }
 }
 
+[Trait("Category", "Integration")]
 public sealed class ChapterOneSkippedAssaultTests : ChapterOne
 {
     /// <summary>
@@ -480,6 +501,7 @@ public sealed class ChapterOneSkippedAssaultTests : ChapterOne
     }
 }
 
+[Trait("Category", "Integration")]
 public sealed class ChapterOneUnansweredTests : ChapterOne
 {
     /// <summary>Nobody touches a phone from the mayor to the ember: every vote and choice runs out, which takes the first option (decision 2).</summary>
@@ -492,17 +514,19 @@ public sealed class ChapterOneUnansweredTests : ChapterOne
     }
 }
 
+[Trait("Category", "Integration")]
 public sealed class ChapterOneCompanionTests : ChapterOne
 {
     [Fact]
     public void Chapter_1_plays_with_one_player_and_companions()
     {
-        var play = Played(new Play(players: 1, branch: "parley"), ByParley);
+        var play = Played(new Play(players: 1, branch: "parley"), ByParley.Where(s => s != TacticsGame.LootVoteId).ToArray());
 
         Assert.Single(TacticsDocument.Read(play.Lease.Document).Members);
     }
 }
 
+[Trait("Category", "Integration")]
 public sealed class ChapterOneRestartLineTests : ChapterOne
 {
     [Theory]
@@ -517,6 +541,7 @@ public sealed class ChapterOneRestartLineTests : ChapterOne
     }
 }
 
+[Trait("Category", "Integration")]
 public sealed class ChapterOneRestartMomentTests : ChapterOne
 {
     /// <summary>
@@ -540,6 +565,7 @@ public sealed class ChapterOneRestartMomentTests : ChapterOne
     }
 }
 
+[Trait("Category", "Integration")]
 public sealed class ChapterOneNoClipsTests : ChapterOne
 {
     [Fact]
@@ -547,6 +573,7 @@ public sealed class ChapterOneNoClipsTests : ChapterOne
         => Played(new Play(branch: "parley", lore: StoryTests.NoClips.Value), ByParley);
 }
 
+[Trait("Category", "Integration")]
 public sealed class ChapterOneDefeatTests : ChapterOne
 {
     /// <summary>The assault lost twice: the party wakes at the recovery spawn, walks back, and the retry goes straight to the fight.</summary>

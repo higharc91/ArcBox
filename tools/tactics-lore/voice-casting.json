@@ -85,8 +85,10 @@
       "note": "shares scholarly.low; pitch and echo keep them apart"
     },
     "lark": {
-      "preset": "Aoede",
-      "note": "androgynous, musical"
+      "preset": "Callirrhoe",
+      "pitch": 3,
+      "linePitch": { "ch3_guest_right_arrive_3": -2, "bark_lark_ally_down_1": 0 },
+      "note": "androgynous, musical; recast 2026-11-13 from Aoede (rejected: read as a generic thirties woman). Approved audition: Callirrhoe -2 at median 190 Hz, kept as ch3_guest_right_arrive_3's clip. Batch renders sit lower (raw ~158 Hz), so the cast pitch is +3 to match it (~190 Hz), approved 2026-11-14"
     },
     "bree_tallow": {
       "preset": "Zephyr",
@@ -104,7 +106,16 @@
       "preset": "Gacrux",
       "pitch": 0,
       "note": "Owner-approved mature veteran captain: low, flat Northern delivery, grounded and lightly weathered. Shares grim.high preset; authored direction distinguishes her.",
-      "direction": "Mature female guard captain, late forties to fifties. Low, flat Northern English delivery. Grounded chest resonance, lightly weathered texture, restrained grief and calm clipped authority. No youthful brightness, frailty or theatrical growling. Speak only the dialogue."
+      "direction": "Mature female guard captain, late forties to fifties. Low, flat Northern English delivery. Grounded chest resonance, lightly weathered texture, restrained grief and calm clipped authority. No youthful brightness, frailty or theatrical growling. Speak only the dialogue.",
+      "approvedRenderText": {
+        "ch1_ford_pay_fail_2": {
+          "preset": "Gacrux",
+          "direction": "Mature female guard captain, late forties to fifties. Low, flat Northern English delivery. Grounded chest resonance, lightly weathered texture, restrained grief and calm clipped authority. No youthful brightness, frailty or theatrical growling. Speak only the dialogue.",
+          "text": "Twenty gold. My own. Now choose.",
+          "lineDelivery": null,
+          "renderText": "Twenty gold. My own. Now choose."
+        }
+      }
     },
     "pip_ashdown": {
       "preset": "Leda",

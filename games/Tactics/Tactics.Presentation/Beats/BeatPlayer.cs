@@ -53,6 +53,7 @@ public sealed record BeatFrame(ImmutableDictionary<UnitId, UnitPlace> Places, Im
     public ImmutableArray<PopBox> Pops { get; init; } = [];
     public ImmutableHashSet<UnitId> Flashes { get; init; } = [];
     public ImmutableArray<SpellLight> Lights { get; init; } = [];
+    public CombatReadout? Combat { get; init; }
 }
 
 /// <summary>The TV dropped back to the newest beat.</summary>
@@ -112,6 +113,9 @@ public sealed class BeatPlayer(FxArt fx, UnitArt art, SoundBank? sounds = null, 
 
     private readonly BeatQueue _queue = new();
     private readonly List<(Cue Cue, double Start)> _fading = [];
+    private readonly Dictionary<UnitId, RollResult> _attackRolls = [];
+    private readonly Dictionary<UnitId, AbilityId> _combatAbilities = [];
+    public RulesPack? Rules { get; set; }
     private readonly Queue<SpokenLine> _unread = [];     // lines waiting their turn, as the voice speaks one at a time
     private BattleView? _live;
     private BeatScript? _script;
@@ -121,6 +125,7 @@ public sealed class BeatPlayer(FxArt fx, UnitArt art, SoundBank? sounds = null, 
     private int _played;        // the last beat begun
     private double _cinematicClock;
     private CutInPlayback? _cutIn;
+    private readonly CinematicBudget _cinematicBudget = new();
     private CutInFrame? _carriedCamera;
     private double _clock;      // into the current beat
     private double _now;        // since the start, as beats see it: a hitch doesn't count past LongestFrame
@@ -142,6 +147,10 @@ public sealed class BeatPlayer(FxArt fx, UnitArt art, SoundBank? sounds = null, 
     /// <summary>The newest view, which runs ahead of <see cref="Shown"/>.</summary>
     public BattleView? Live => _live;
 
+    /// <summary>The unit targeted by the currently displayed action; never taken from a future queued beat.</summary>
+    public UnitId? Target { get; private set; }
+
+
     /// <summary>Optional TV framing factory. Without it the original playback timing is byte-for-byte unchanged.</summary>
     public Func<Beat, BattleView, BeatScript, CutInPlayback?>? CutIn { get; set; }
 
@@ -152,7 +161,7 @@ public sealed class BeatPlayer(FxArt fx, UnitArt art, SoundBank? sounds = null, 
     public string? AbilityBanner => _cutIn?.Banner(_cinematicClock);
     public bool EnhancedEffects { get; set; }
     public bool ReducedEffects { get; set; }
-    private double FadeLength(Cue cue) => cue.Length * (ReducedEffects && cue is BurstCue or HazardCue ? 0.6 : 1);
+    private double FadeLength(Cue cue) => cue is CombatCue ? 1.8 : cue.Length * (ReducedEffects && cue is BurstCue or HazardCue ? 0.6 : 1);
 
     /// <summary>The unit to badge: its turn timed out, or its player left, and the AI is finishing it on screen.</summary>
     public UnitId? AiFinished { get; private set; }
@@ -172,7 +181,10 @@ public sealed class BeatPlayer(FxArt fx, UnitArt art, SoundBank? sounds = null, 
         if (_queue.Offer(live.Beats, _real))
         {
             (_script, Shown, _cutIn, _carriedCamera) = (null, null, null, null);
+            _cinematicBudget.Reset();
             _waitingSpells.Clear();
+            _attackRolls.Clear(); _combatAbilities.Clear();
+            _fading.RemoveAll(f => f.Cue is CombatCue);
         }
         _live = live;
         if (_script is null && _queue.Late(_real))
@@ -185,6 +197,7 @@ public sealed class BeatPlayer(FxArt fx, UnitArt art, SoundBank? sounds = null, 
     private void CatchUp(BattleView live)
     {
         _waitingSpells.Clear();
+        _attackRolls.Clear(); _combatAbilities.Clear();
         _queue.KeepNewest();
         ClearCinematics();
         _fading.Clear();
@@ -202,7 +215,9 @@ public sealed class BeatPlayer(FxArt fx, UnitArt art, SoundBank? sounds = null, 
     public void Reset()
     {
         _waitingSpells.Clear();
+        _attackRolls.Clear(); _combatAbilities.Clear();
         _queue.Clear();
+        _cinematicBudget.Reset();
         _fading.Clear();
         (_script, _live, Shown, Caption, _rest, AiFinished, _caughtUp, _cutIn) = (null, null, null, null, 0, null, null, null);
         _unread.Clear();
@@ -281,8 +296,9 @@ public sealed class BeatPlayer(FxArt fx, UnitArt art, SoundBank? sounds = null, 
         beat = ResumeSpell(beat);
         (_opening, _played) = (beat.Seq, beat.Seq);     // if working out its script throws, it's already off the queue
         (_script, _next, _clock, _cinematicClock) = (BeatScript.Of(beat, Shown, _live, fx, sounds), 0, 0, 0);
-        _cutIn = CutIn?.Invoke(beat, Shown, _script);
+        _cutIn = _cinematicBudget.Apply(Shown.Round, Shown.Units.Count(u => u.Side == nameof(Side.Party)), CutIn?.Invoke(beat, Shown, _script));
         _opening = null;
+        Target = null;
         if (beat.Actor is { } actor && beat.Events.Any(e => e.AiFinished))
             (AiFinished, _aiFinishedUntil, _aiBegan) = (actor, _now + Math.Max(_script.Length, BeatTiming.AiFinished), true);
         return _script;
@@ -346,7 +362,35 @@ public sealed class BeatPlayer(FxArt fx, UnitArt art, SoundBank? sounds = null, 
         switch (cue)
         {
             case ApplyCue apply when Shown is not null && _live is not null:
+                Target = apply.Event switch
+                {
+                    AbilityUsed used => used.Target.Unit,
+                    AttackResolved hit => hit.Target,
+                    Damaged hit => hit.Unit,
+                    Healed healed => healed.Unit,
+                    ConditionApplied condition => condition.Unit,
+                    ConditionRemoved condition => condition.Unit,
+                    TurnStarted or TurnEnded or BattleEnded => null,
+                    _ => Target,
+                };
                 Shown = DisplayedBattle.Apply(Shown, apply.Event, _live);
+                break;
+            case AbilityCue action:
+                _combatAbilities[action.Used.Source] = action.Used.Ability;
+                break;
+            case RollMemoryCue memory:
+                _attackRolls[memory.Rolled.Roller] = memory.Rolled.Result;
+                break;
+            case CombatCue combat:
+                if (combat.Condition is { } readoutCondition)
+                    combat = combat with { Effect = CombatReadout.ConditionName(readoutCondition, Rules) + (combat.Ended ? " ended" : "") };
+                if (combat.Kind == RollKind.Attack && _attackRolls.TryGetValue(combat.Actor, out var roll))
+                    combat = combat with { Ability = _combatAbilities.TryGetValue(combat.Actor, out var ability) ? ability : null,
+                        Roll = roll with { Vs = combat.FinalAc ?? roll.Vs, Success = combat.Hit ?? roll.Success, Crit = combat.Crit ?? roll.Crit } };
+                _fading.Add((combat, _now - (_clock - cue.At)));
+                break;
+            case FocusCue focus:
+                Target = focus.Unit;
                 break;
             case LineCue line:
                 lines.Add(Say(line));
@@ -450,6 +494,7 @@ public sealed class BeatPlayer(FxArt fx, UnitArt art, SoundBank? sounds = null, 
         return new BeatFrame(places.ToImmutable(), poses.ToImmutable(), draws.ToImmutable(), ReducedEffects ? Vector2.Zero : shake)
         {
             Pops = pops.ToImmutable(), Flashes = flashes.ToImmutable(),
+            Combat = CombatReadout.Of(_fading.Select(f => f.Cue).OfType<CombatCue>(), Shown, Rules),
             Lights = EnhancedEffects ? [.. draws.SelectMany(d => d.Lights).OrderByDescending(l => l.Power).Take(12)
                 .Select(l => ReducedEffects ? l with { Power = l.Power * .75f } : l), .. SpellLighting.ForZones(terrain, _now, ReducedEffects)] : []
         };

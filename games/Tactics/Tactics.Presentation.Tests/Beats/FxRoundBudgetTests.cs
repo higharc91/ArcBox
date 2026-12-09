@@ -8,6 +8,7 @@ using Tactics.Presentation.Tests.Board;
 
 namespace Tactics.Presentation.Tests.Beats;
 
+[Trait("Category", "Sim")]
 public sealed class FxRoundBudgetTests
 {
     [Theory]
@@ -19,7 +20,7 @@ public sealed class FxRoundBudgetTests
     [InlineData("ranger")]
     public void Six_hero_chapter_one_rounds_preserve_rules_and_stay_within_the_proposed_cinematic_budget(string caster)
     {
-        var rules = RulesPack.Load([Path.Combine(Pack.Root, "rules")]);
+        var rules = BaseContent.LogicRules;
         var art = FxArt.Load(Pack.Root);
         var unitArt = UnitArt.Load(Pack.Root);
         string[] classes = ["fighter", "cleric", "rogue", caster, "barbarian", "bard"];
@@ -33,6 +34,7 @@ public sealed class FxRoundBudgetTests
             var state = Battle.Start(setup, rules, seed).State;
             var totals = new Dictionary<(int Round, BattleCinematics Mode), double>();
             var carried = new Dictionary<BattleCinematics, CutInFrame?>();
+            var budgets = Enum.GetValues<BattleCinematics>().ToDictionary(mode => mode, _ => new CinematicBudget());
             var actual = new Dictionary<(int Round, BattleCinematics Mode), double>();
             var players = Enum.GetValues<BattleCinematics>().ToDictionary(mode => mode, mode =>
             {
@@ -95,7 +97,8 @@ public sealed class FxRoundBudgetTests
                 var terrain = new BoardTerrain(setup.Map, old.Board);
                 foreach (var mode in Enum.GetValues<BattleCinematics>())
                 {
-                    var playback = CutInPlayback.For(beat, old, script, rules, terrain, mode, incoming: carried.GetValueOrDefault(mode));
+                    var playback = budgets[mode].Apply(before.Round, party.Length,
+                        CutInPlayback.For(beat, old, script, rules, terrain, mode, incoming: carried.GetValueOrDefault(mode)));
                     totals[(before.Round, mode)] = totals.GetValueOrDefault((before.Round, mode)) + (playback?.Extra ?? 0);
                     carried[mode] = playback?.HoldsForReaction == true ? playback.Frame(playback.Length) : null;
                     var player = players[mode];

@@ -1,3 +1,4 @@
+using ArcBox.Sdk.Content;
 using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -42,7 +43,7 @@ internal static class PackLoader
     }
 
     /// <summary>The kinds of content file, by where they sit in a pack.</summary>
-    private enum FileKind { Environment, Conditions, Races, Backgrounds, Injuries, Trinkets, Xp, AiProfiles, Items, Weapons, Armor, Abilities, Class, Monsters, Map, Encounter, Region, Interactables, Shops, Mobs }
+    private enum FileKind { Environment, Conditions, Races, Backgrounds, Injuries, Trinkets, Xp, AiProfiles, Items, LootTables, Weapons, Armor, Abilities, Class, Monsters, Map, Encounter, Region, Interactables, Shops, Mobs }
 
     /// <summary>Everything read from the packs, in load order, before ids are merged.</summary>
     private sealed class Content
@@ -54,6 +55,7 @@ internal static class PackLoader
         public List<Loaded<RaceDef>> Races { get; } = [];
         public List<Loaded<BackgroundDef>> Backgrounds { get; } = [];
         public List<Loaded<MonsterDef>> Monsters { get; } = [];
+        public List<Loaded<LootTableDef>> LootTables { get; } = [];
         public List<Loaded<ItemDef>> Items { get; } = [];
         public List<Loaded<WeaponDef>> Weapons { get; } = [];
         public List<Loaded<ArmorDef>> Armors { get; } = [];
@@ -71,20 +73,20 @@ internal static class PackLoader
     }
 
     /// <summary>Loads the packs in <paramref name="packDirectories"/>; see <see cref="RulesPack.Load"/>.</summary>
-    public static Result Load(IEnumerable<string> packDirectories, ArtManifest? art)
+    public static Result Load(IEnumerable<string> packDirectories, ArtManifest? art, IFileSource source)
     {
         var v = new Validation(art);
         var hashed = new List<(string, byte[])>();
         var content = new Content();
 
-        foreach (var pack in Order(ReadManifests(packDirectories, v), v))
+        foreach (var pack in Order(ReadManifests(packDirectories, v, source), v))
         {
             hashed.Add((pack.ManifestFile, pack.ManifestBytes));
             // Material traits must validate even for callers (such as the simulator) that do not load all art.
             var terrainManifest = Path.Combine(Path.GetDirectoryName(pack.Dir)!, "terrain", "manifest.json");
-            if (art is null && File.Exists(terrainManifest))
+            if (art is null && source.Exists(terrainManifest))
             {
-                using var terrain = JsonDocument.Parse(File.ReadAllBytes(terrainManifest));
+                using var terrain = JsonDocument.Parse(source.ReadAllBytes(terrainManifest));
                 if (terrain.RootElement.TryGetProperty("textures", out var textures))
                     foreach (var family in textures.EnumerateObject())
                         v.MaterialFamilies.Add(family.Name);
@@ -100,14 +102,14 @@ internal static class PackLoader
                     v.Error(pack.ManifestFile, at, $"'{file}' is listed twice.");
                 else if (KindOf(file) is not { } kind)
                     v.Error(pack.ManifestFile, at, $"'{file}' isn't a known content file (see rules/schema for the file kinds).");
-                else if (!File.Exists(Path.Combine(pack.Dir, file)))
+                else if (!source.Exists(Path.Combine(pack.Dir, file)))
                     v.Error(pack.ManifestFile, at, $"The file '{file}' doesn't exist.");
                 else
                 {
                     var label = $"{pack.Id}/{file}";
                     try
                     {
-                        var bytes = File.ReadAllBytes(Path.Combine(pack.Dir, file));
+                        var bytes = source.ReadAllBytes(Path.Combine(pack.Dir, file));
                         if (kind is not (FileKind.Region or FileKind.Interactables))    // battles never read the world, so a repaint mustn't restart one
                             hashed.Add((label, bytes));
                         if (Parse(bytes, label, v) is { } doc)
@@ -130,6 +132,7 @@ internal static class PackLoader
         var backgrounds = Merge(content.Backgrounds, "background", v);
         var monsters = Merge(content.Monsters, "monster", v);
         var items = Merge(content.Items, "item", v);
+        var lootTables = Merge(content.LootTables, "loot table", v);
         var weapons = Merge(content.Weapons, "weapon", v);
         var armors = Merge(content.Armors, "armor", v);
         var maps = Merge(content.Maps, "map", v);
@@ -154,6 +157,7 @@ internal static class PackLoader
             RefKind.Condition => conditions.ContainsKey(id),
             RefKind.Monster => monsters.ContainsKey(id),
             RefKind.Item => items.ContainsKey(id),
+            RefKind.LootTable => lootTables.ContainsKey(id),
             RefKind.Weapon => weapons.ContainsKey(id),
             RefKind.Armor => armors.ContainsKey(id),
             RefKind.Map => maps.ContainsKey(id),
@@ -193,6 +197,7 @@ internal static class PackLoader
                     .ToImmutableSortedDictionary(g => g.Key, g => g.Select(t => t.Def.Def).ToImmutableArray(), StringComparer.Ordinal),
                 shops.Values.GroupBy(t => t.Def.Region, StringComparer.Ordinal)
                     .ToImmutableSortedDictionary(g => g.Key, g => g.Select(t => t.Def.Def).ToImmutableArray(), StringComparer.Ordinal),
+                LootTables: Index(lootTables.Values, l => l.Id, l => l.Def, StringComparer.Ordinal),
                 Environment: environments.Values.SingleOrDefault()?.Def, Warnings: [.. v.Warnings],
                 Trinkets: Index(trinkets.Values, t => t.Id, t => t.Def, StringComparer.Ordinal),
                 Mobs: mobs.Values.GroupBy(m => m.Def.Region, StringComparer.Ordinal)
@@ -201,14 +206,14 @@ internal static class PackLoader
 
     // ---- Packs ------------------------------------------------------------------------------------------------------
 
-    private static List<Pack> ReadManifests(IEnumerable<string> packDirectories, Validation v)
+    private static List<Pack> ReadManifests(IEnumerable<string> packDirectories, Validation v, IFileSource source)
     {
         var packs = new List<Pack>();
         foreach (var dir in packDirectories)
         {
             var label = $"{Path.GetFileName(Path.TrimEndingDirectorySeparator(Path.GetFullPath(dir)))}/manifest.json";
             var path = Path.Combine(dir, "manifest.json");
-            if (!File.Exists(path))
+            if (!source.Exists(path))
             {
                 v.Error(label, "", "The pack has no manifest.json.");
                 continue;
@@ -216,7 +221,7 @@ internal static class PackLoader
             byte[] bytes;
             try
             {
-                bytes = File.ReadAllBytes(path);
+                bytes = source.ReadAllBytes(path);
             }
             catch (Exception ex) when (Validation.NonFatal(ex))
             {
@@ -293,6 +298,7 @@ internal static class PackLoader
         ["xp.json"] => FileKind.Xp,
         ["ai-profiles.json"] => FileKind.AiProfiles,
         ["items.json"] => FileKind.Items,
+        ["loot.json"] => FileKind.LootTables,
         ["weapons.json"] => FileKind.Weapons,
         ["armor.json"] => FileKind.Armor,
         ["abilities", var name] when name.EndsWith(".json", StringComparison.Ordinal) => FileKind.Abilities,
@@ -354,6 +360,10 @@ internal static class PackLoader
             case FileKind.AiProfiles:
                 List(root, file, "AI profiles", v, (e, p) => Add(c.AiProfiles, v.AiProfile(e, file, p), d => d.Id, d => d.Replaces,
                     file, p, v, e, RefKind.AiProfile));
+                break;
+            case FileKind.LootTables:
+                List(root, file, "loot tables", v, (e, p) => Add(c.LootTables, v.LootTable(e, file, p), d => d.Id, d => d.Replaces,
+                    file, p, v, e, RefKind.LootTable));
                 break;
             case FileKind.Items:
                 List(root, file, "items", v, (e, p) => Add(c.Items, v.Item(e, file, p), d => d.Id.Value, d => d.Replaces?.Value,

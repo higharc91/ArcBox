@@ -1,3 +1,4 @@
+using ArcBox.Sdk.Content;
 using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -7,7 +8,11 @@ namespace Tactics.Logic;
 /// <summary>
 /// Definition of a prop from <c>props/manifest.json</c>.
 /// </summary>
-public sealed record PropArtDef(string Id, ImmutableSortedSet<string> Variants, bool Blocks, Cover Cover, int Height);
+/// <param name="Slim">
+/// A blocking prop narrow enough to step diagonally past (a tree, a lamp post): on the overworld it stops a party walking into its tile, but
+/// not one cutting the corner beside it. Walls, fences and rocks fill their tile and aren't slim. Battle maps have no diagonals and ignore it.
+/// </param>
+public sealed record PropArtDef(string Id, ImmutableSortedSet<string> Variants, bool Blocks, Cover Cover, int Height, bool Slim = false);
 
 /// <summary>
 /// What walking needs of a building in <c>town/manifest.json</c>. A footprint of <see cref="Width"/> x <see cref="Depth"/> covers tiles
@@ -86,21 +91,23 @@ public static class ArtManifests
     /// that can't be read is a <see cref="ContentError"/> for <c>"&lt;set&gt;/manifest.json"</c>; every one found is thrown
     /// together as a <see cref="ContentException"/>.
     /// </summary>
-    public static ArtManifest Load(string contentBaseDir)
+    public static ArtManifest Load(string contentBaseDir) => Load(contentBaseDir, PhysicalFileSource.Instance);
+
+    public static ArtManifest Load(string contentBaseDir, IFileSource source)
     {
         var keys = new List<string>();
         var errors = new List<ContentError>();
         var props = new Dictionary<string, PropArtDef>(StringComparer.Ordinal);
         var buildings = new Dictionary<string, BuildingArtDef>(StringComparer.Ordinal);
-        foreach (var dir in Directory.GetDirectories(contentBaseDir).Order(StringComparer.Ordinal))
+        foreach (var dir in source.GetDirectories(contentBaseDir).Order(StringComparer.Ordinal))
         {
             var set = Path.GetFileName(dir);
             var path = Path.Combine(dir, "manifest.json");
-            if (set == "rules" || !File.Exists(path))
+            if (set == "rules" || !source.Exists(path))
                 continue;
             try
             {
-                var bytes = File.ReadAllBytes(path);
+                var bytes = source.ReadAllBytes(path);
                 keys.AddRange(KeysOf(set, bytes));
                 if (set == "town")
                 {
@@ -121,7 +128,8 @@ public static class ArtManifests
                             var blocks = prop.Value.TryGetProperty("blocks", out var b) && b.GetBoolean();
                             var cover = prop.Value.TryGetProperty("cover", out var c) ? ParseCover(c.GetString()) : Cover.None;
                             var height = prop.Value.TryGetProperty("height", out var h) ? h.GetInt32() : 1;
-                            props[prop.Name] = new PropArtDef(prop.Name, Ordinal.Set(variants), blocks, cover, height);
+                            var slim = prop.Value.TryGetProperty("slim", out var s) && s.GetBoolean();
+                            props[prop.Name] = new PropArtDef(prop.Name, Ordinal.Set(variants), blocks, cover, height, slim);
                         }
                     }
                 }

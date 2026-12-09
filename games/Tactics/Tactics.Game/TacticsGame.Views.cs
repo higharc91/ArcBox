@@ -13,7 +13,9 @@ namespace Tactics.Game;
 /// </param>
 public sealed record UnitView(UnitId Id, string Name, string Side, string? Sprite, Tile At, int Hp, int MaxHp, int TempHp,
     string Life, int Countdown, ImmutableArray<string> Conditions, string? Player,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Color = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Color = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? BaseAc = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Role = null);
 
 /// <summary>
 /// An ability on the phone's turn screen. <see cref="Targets"/> are the targets that affect someone (with their
@@ -22,9 +24,19 @@ public sealed record UnitView(UnitId Id, string Name, string Side, string? Sprit
 /// set for a weapon attack of several attacks (<see cref="AbilityChoice.Attacks"/>): the phone offers "Attack 2 of N" and
 /// sends a <c>targets</c> list (<see cref="Use.Targets"/>).
 /// </summary>
+public sealed record PhonePreview(UnitId Unit, double Damage, double Heal,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Roll = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? DamageMin = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? DamageMax = null);
+public sealed record PhoneTarget(Target Target, Tile Aim, ImmutableArray<PhonePreview> Affected,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] ImmutableArray<Tile> Spread = default,
+    [property: JsonPropertyName("p"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] ImmutableArray<int> PreviewIds = default);
+
 public sealed record PhoneAbility(AbilityId Ability, ItemId? Item, string Name, string Tooltip, CostDef Cost,
-    ImmutableArray<TargetChoice> Targets, ImmutableArray<Tile> Tiles, string Aim = "unit",
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Attacks = null);
+    ImmutableArray<PhoneTarget> Targets, ImmutableArray<Tile> Tiles, string Aim = "unit",
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Attacks = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] ImmutableArray<AimRoll> Rolls = default,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] ImmutableArray<PhonePreview> Previews = default);
 
 /// <summary><see cref="TurnChoices"/> as the phone gets them, abilities compacted (<see cref="PhoneAbility"/>).</summary>
 public sealed record PhoneChoices(UnitId Unit, TurnEconomy Economy, ImmutableArray<MoveChoice> Moves,
@@ -41,8 +53,29 @@ public sealed record PhoneChoices(UnitId Unit, TurnEconomy Economy, ImmutableArr
             var def = rules is null ? null
                 : a.Item is { } item && rules.Items.TryGetValue(item, out var it) ? rules.Abilities.GetValueOrDefault(it.Use)
                 : rules.Abilities.GetValueOrDefault(a.Ability);
+            var rolls = ImmutableArray.CreateBuilder<AimRoll>();
+            PhonePreview Preview(UnitPreview p)
+            {
+                int? index = null;
+                if (p.Roll is { } roll)
+                {
+                    var found = rolls.IndexOf(roll);
+                    if (found < 0) { found = rolls.Count; rolls.Add(roll); }
+                    index = found;
+                }
+                return new(p.Unit, p.Damage, p.Heal, index, p.DamageMin, p.DamageMax);
+            }
+            var previews = ImmutableArray.CreateBuilder<PhonePreview>();
+            int Intern(UnitPreview p)
+            {
+                var value = Preview(p); var found = previews.IndexOf(value);
+                if (found < 0) { found = previews.Count; previews.Add(value); }
+                return found;
+            }
+            var targets = a.Targets.Where(t => !Bare(t)).Select(t => new PhoneTarget(t.Target, t.Aim, [], t.Spread,
+                t.Affected.IsEmpty ? default : [.. t.Affected.Select(Intern)])).ToImmutableArray();
             return new PhoneAbility(a.Ability, a.Item, a.Name, a.Tooltip, a.Cost,
-                [.. a.Targets.Where(t => !Bare(t))], [.. a.Targets.Where(Bare).Select(t => t.Aim)], AimOf(def), a.Attacks);
+                targets, [.. a.Targets.Where(Bare).Select(t => t.Aim)], AimOf(def), a.Attacks, rolls.Count == 0 ? default : rolls.ToImmutable(), previews.Count == 0 ? default : previews.ToImmutable());
         })],
         choices.CanDelay);
 
@@ -193,7 +226,7 @@ public sealed record WalkerView(string Id, string Name, string Sprite, bool Here
 /// <param name="Blocked">
 /// True while the leader holds a direction a wall refused (spec §4.5, overworld 5b review item 2), so the TV can bump the leader
 /// against it: a press that does nothing must not look like letting go or a dropped phone. It's false again once the thumb lifts, so
-/// each press against a wall is its own bump. The phone isn't told, because that would mint a new view under the thumb.
+/// each press against a wall is its own bump. The phone isn't told, because that would mint a new view at every release; the leader's phone has the count instead (<paramref name="Bumps"/>).
 /// </param>
 /// <param name="Bumps">
 /// How many steps a wall has refused, counting up from 0 each session: every press, change of direction or latched quick tap that a
@@ -419,7 +452,7 @@ public sealed record StoryCheckView(string Skill, int? Dc, string Title, Immutab
 /// </param>
 /// <param name="Explore">The party in the world, in every phase; null for a pack with no region.</param>
 /// <param name="Story">The scene under way, in the Story phase; null otherwise.</param>
-/// <param name="Chapter">The chapter that has just ended, while its card shows ("Chapter I · The Bridge at the Ford"); null otherwise.</param>
+/// <param name="Chapter">The chapter that has just ended, while its card shows ("Chapter I · The Ashen Ford"); null otherwise.</param>
 /// <param name="ResultNote">At Results after a loss, what the loss did to the party (<see cref="TacticsGame.LossNote"/>); null otherwise.</param>
 public sealed record TacticsHostView(string Phase, string Banner, string? Notice, int PartyLevel,
     ImmutableArray<string> Mustered, ImmutableArray<EncounterOption>? Encounters, BattleView? Battle,
@@ -511,7 +544,7 @@ public sealed partial class TacticsGame
             TacticsPhase.Story => StoryScreen(player, profile),
             // canWalk: whether "Back to walking" goes anywhere, which it doesn't in a pack with no region (decisions 9 and 29).
             TacticsPhase.EncounterPick when IsVip(player) => Custom(Screens.PickEncounter, new { encounters = EncounterOptions(), canWalk = _region is not null, partyLevel = _doc.PartyLevel }),
-            TacticsPhase.EncounterPick => new WaitView($"Waiting for {Vip?.Name ?? "the host"} to choose a battle"),
+            TacticsPhase.EncounterPick => new WaitView($"Waiting for {Vip?.Name ?? "the VIP"} to choose a battle"),
             TacticsPhase.Battle => BattleScreen(profile),
             TacticsPhase.Results => Custom(Screens.Results, new
             {
@@ -598,6 +631,14 @@ public sealed partial class TacticsGame
             data["beat"] = leads && InteractLabel() is not null;     // the button is the beat's, not the first thing's
             data["search"] = leads && !AllThings.IsEmpty;     // the leader's Search (design §7.4): only where there are things, so a walk screen elsewhere is as it was
         }
+        // The leader's own bump count, so their phone can buzz and flash the held sector: it goes up only when a wall the TV draws refuses
+        // a step (never an unfound secret door), once per press, so the new view it mints comes with the thumb already stopped by the wall.
+        if (leads && _bumps > 0) data["bumps"] = _bumps;
+        // Tap to travel: the journey under way (only where to, so the screen doesn't change as it walks), why the last pick went nowhere,
+        // and the map while it's open on this phone, which does change with every step, as no thumb is on the pad then.
+        if (leads && _travel is { } journey) data["travel"] = JsonSerializer.SerializeToNode(new { to = journey.Goal }, ArcJson.Options);
+        if (leads && _travelNote is { } note) data["travelNote"] = note;
+        if (leads && MapView(profile.Value) is { } map) data["map"] = JsonSerializer.SerializeToNode(map, ArcJson.Options);
         return Custom(Screens.Walk, data);
     }
 
@@ -749,7 +790,7 @@ public sealed partial class TacticsGame
         var save = Save_;
         var state = save.State;
         return new BattleView(save.Encounter, state.MapId, state.Round, state.Order, state.Active,
-            [.. state.Units.Values.Select(u => UnitViewOf(u) with { Sprite = HostSprite.Of(u.Sheet.Sprite, u.Sheet.Tags), Color = HeroColor(save, u.Id) })],
+            [.. state.Units.Values.Select(u => UnitViewOf(u) with { Sprite = HostSprite.Of(u.Sheet.Sprite, u.Sheet.Tags), Color = HeroColor(save, u.Id), BaseAc = u.Sheet.Ac, Role = HostRole(u) })],
             save.Log.IsDefault ? [] : save.Log, state.Outcome?.ToString(), BoardChanges.Of(state), state.Objectives.Current,
             state.Pending is ReactionOffer offer && IsPlayed(offer.Reactor) ? offer.Reactor : null,
             Rules.Encounters.GetValueOrDefault(save.Encounter)?.Name,
@@ -771,6 +812,14 @@ public sealed partial class TacticsGame
         return null;
     }
 
+    private string HostRole(UnitState unit)
+    {
+        var cls = unit.Sheet.Tags.FirstOrDefault(t => t.StartsWith(SheetBuilder.ClassTag, StringComparison.Ordinal))?[SheetBuilder.ClassTag.Length..];
+        return cls is not null ? Rules.Classes.GetValueOrDefault(cls)?.Name ?? cls
+            : unit.Sheet.Weapon.Ranged ? "Ranged " + unit.Sheet.Side.ToString().ToLowerInvariant()
+            : "Melee " + unit.Sheet.Side.ToString().ToLowerInvariant();
+    }
+
     private UnitView UnitViewOf(UnitState u)
     {
         var player = u.Controller is PlayerControlled { Owner: var owner }
@@ -787,7 +836,7 @@ public sealed partial class TacticsGame
             case TacticsPhase.Muster:
                 return "Choose your classes on your phones";
             case TacticsPhase.EncounterPick:
-                return $"{Vip?.Name ?? "The host"} is choosing a battle";
+                return $"{Vip?.Name ?? "The VIP"} is choosing a battle";
             case TacticsPhase.Results:
                 return _result?.Outcome == BattleOutcome.Won ? $"Victory at {_resultEncounter}!" : _result?.Outcome == BattleOutcome.Fled ? $"The party fled {_resultEncounter}" : $"Defeat at {_resultEncounter}";
             case TacticsPhase.Resuming:

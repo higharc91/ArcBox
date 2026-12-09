@@ -32,7 +32,7 @@ public sealed record EngineFault(string Where, string Encounter, ulong Seed, int
 public sealed partial class TacticsGame
 {
     /// <summary>What the TV says, and the phone of whoever made the move, when the engine fails on a command (spec §8).</summary>
-    public const string MoveFailed = "Something went wrong with that move.";
+    public const string MoveFailed = "That move could not finish. The acting player can try another move.";
 
     /// <summary>What a player whose own command failed is told: the turn is still theirs.</summary>
     public const string MoveFailedTryAgain = MoveFailed + " Try something else.";
@@ -252,11 +252,11 @@ public sealed partial class TacticsGame
     }
 
     /// <summary><see cref="Begin"/>, or null if the engine failed, which is logged.</summary>
-    private Resolution? TryBegin(string encounter, ulong seed, ImmutableArray<ProfileId> members, ImmutableArray<CharacterRecord> companions)
+    private Resolution? TryBegin(string encounter, ulong seed, ImmutableArray<ProfileId> members, ImmutableArray<CharacterRecord> companions, string? spawn = null)
     {
         try
         {
-            return Begin(encounter, seed, members, companions);
+            return Begin(encounter, seed, members, companions, spawn);
         }
         catch (Exception e) when (IsEngineFailure(e))
         {

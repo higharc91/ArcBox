@@ -415,7 +415,8 @@ public class StorageWriterTests
 
         disk.Broken = false;
         var deadline = DateTime.UtcNow + Patience;
-        while (writer.WritesExecuted < 1 && DateTime.UtcNow < deadline)
+        // WritesExecuted increments before FlushAsync clears the failure flag; wait for complete recovery.
+        while ((writer.WritesExecuted < 1 || writer.Failing) && DateTime.UtcNow < deadline)
         {
             time.Advance(TimeSpan.FromMilliseconds(250));
             await Task.Delay(5, ct);
@@ -471,6 +472,7 @@ public class StorageWriterTests
     }
 
     [Fact]
+    [Trait("Category", "Perf")]
     public async Task StopAsync_on_a_disk_that_stays_down_gives_up_at_the_cap_and_says_so()
     {
         var (db, _, time) = Create();
