@@ -89,14 +89,14 @@ public GameManifest Manifest => new(..., CardArt: "ui/logo.f73a628aa904.png");  
 ```
 
 The server swaps that path for the file's immutable content URL (`GameRegistry.WithCardArtUrl`, giving
-`/content/<game>/base/<hash>/<path>`) before any lobby state goes out. If the path is missing, or the game has no base
+`/content/<game>/base/<hash>/<path>`) and sends the file's SHA-256 before any lobby state goes out. If the path is missing, or the game has no base
 pack, the server sends null, so a TV never asks for a file that isn't there. A game with no `CardArt` (Counter, REDLINE,
 Wardenflame) gets the lobby exactly as before. Meridian names its UI kit's logo, which it reads from `ui/manifest.json`
 when it registers (`MeridianServiceCollectionExtensions.LogoPath`). Without the kit, it sends no art.
 
 On the TV, `LobbyArt` (Host.Core) fetches each URL once per server and caches the result, failures included. It gives
-up after 3 seconds, and it accepts only a successful response that starts with the PNG signature. Anything else counts
-as no art: a 404, a timeout, a dropped connection or a file that isn't a PNG.
+up after 3 seconds, and it accepts only a successful response with a PNG signature and the expected SHA-256.
+Missing files, timeouts, dropped connections and invalid downloads leave the text card visible.
 
 The text card is always drawn first, and the art never replaces it. When the bytes arrive, the art is added as a faded
 emblem behind the card's text:

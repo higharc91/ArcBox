@@ -1,4 +1,5 @@
 using System.Net;
+using System.Security.Cryptography;
 using ArcBox.Sdk;
 using ArcBox.Server.Content;
 using ArcBox.Server.Games;
@@ -60,6 +61,7 @@ public sealed class LobbyCardArtTests
         var bytes = await response.Content.ReadAsByteArrayAsync(TestContext.Current.CancellationToken);
         Assert.Equal(0x89, bytes[0]);
         Assert.Equal((byte)'P', bytes[1]);
+        Assert.Equal(Convert.ToHexStringLower(SHA256.HashData(bytes)), meridian.CardArtSha256);
     }
 
     private sealed class TempDir : IDisposable

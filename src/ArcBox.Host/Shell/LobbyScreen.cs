@@ -528,9 +528,9 @@ public partial class LobbyScreen : Control
             }
         };
         _gameRow.AddChild(card);
-        if (game.CardArt is { } art)
+        if (game.CardArt is { } art && game.CardArtSha256 is { } sha256)
         {
-            ShowArt(card, art);
+            ShowArt(card, art, sha256);
         }
         return (card, name, players, bar);
     }
@@ -551,14 +551,14 @@ public partial class LobbyScreen : Control
     /// image in the text column made the whole row taller and pushed the player counts off a 720p screen). The art
     /// carries no words (the art contract), so the name stays. A missing, slow or broken image leaves the card as it was.
     /// </summary>
-    private async void ShowArt(PanelContainer card, string url)
+    private async void ShowArt(PanelContainer card, string url, string sha256)
     {
         if (!ArtByServer.TryGetValue(_serverUrl, out var loader))
         {
             loader = new LobbyArt(new System.Net.Http.HttpClient { BaseAddress = new Uri(_serverUrl + "/") });
             ArtByServer[_serverUrl] = loader;
         }
-        var bytes = await loader.Get(url);   // resumes on the main thread (Godot's synchronization context)
+        var bytes = await loader.Get(url, sha256);   // resumes on the main thread (Godot's synchronization context)
         if (bytes is null || !IsInstanceValid(card))
         {
             return;   // no image, or the card was rebuilt meanwhile: the text card stands

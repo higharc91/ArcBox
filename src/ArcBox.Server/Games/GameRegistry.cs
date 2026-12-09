@@ -34,12 +34,17 @@ public sealed class GameRegistry : IGameRegistry
     {
         if (manifest.CardArt is not { Length: > 0 } path)
         {
-            return manifest with { CardArt = null };
+            return manifest with { CardArt = null, CardArtSha256 = null };
         }
         var pack = content?.For(manifest.Id).FirstOrDefault(p => p.PackId == "base");
-        return pack is not null && pack.Files.Any(f => f.Path == path)
-            ? manifest with { CardArt = $"/content/{Uri.EscapeDataString(manifest.Id)}/{pack.PackId}/{pack.Hash}/{path}" }
-            : manifest with { CardArt = null };
+        var file = pack?.Files.FirstOrDefault(f => f.Path == path);
+        return pack is not null && file is not null
+            ? manifest with
+            {
+                CardArt = $"/content/{Uri.EscapeDataString(manifest.Id)}/{pack.PackId}/{pack.Hash}/{path}",
+                CardArtSha256 = file.Sha256,
+            }
+            : manifest with { CardArt = null, CardArtSha256 = null };
     }
 
     public bool Contains(string gameId)

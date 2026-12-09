@@ -7,5 +7,7 @@ namespace ArcBox.Sdk;
 /// as <c>ui/logo.4f2a…png</c>. The server turns it into the file's URL before the TV sees it, or drops it if the pack has
 /// no such file; the TV draws the text card whenever there's no image to show. Null for a text card.
 /// </param>
+/// <param name="CardArtSha256">The expected digest of the card art, filled in by the server.</param>
 public sealed record GameManifest(string Id, string Name, string Description, int MinPlayers, int MaxPlayers,
-                                  bool UsesCampaigns = false, bool ResumesAfterRestart = false, string? CardArt = null);
+                                  bool UsesCampaigns = false, bool ResumesAfterRestart = false, string? CardArt = null,
+                                  string? CardArtSha256 = null);
