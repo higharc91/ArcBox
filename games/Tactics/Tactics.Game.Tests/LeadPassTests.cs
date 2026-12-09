@@ -68,7 +68,16 @@ public sealed class LeadPassTests
     [Fact]
     public void A_stationary_handoff_is_saved_immediately_and_survives_a_restart()
     {
-        var s = Settled();
+        // Isolate the handoff from roaming-mob saves that could accidentally persist it.
+        var world = ExplorationTests.Saved(StageBattleTests.Region.Spawns.Start) with
+        {
+            MobChapter = 1,
+            MobsBeaten = [.. Rules.Mobs.Values.SelectMany(m => m).Select(m => m.Id)],
+        };
+        var s = new Session(document: ExplorationTests.DocumentAt(world));
+        s.Harness.StartCampaign(s.Lease);
+        for (var p = 0; p < 4; p++) s.Send(p, "walk", new { dir = (string?)null });
+        s.Harness.Advance(TimeSpan.FromSeconds(5));
         var lead = StageBattleTests.Lead(s);
         var heir = (lead + 1) % 4;
         var next = ProfileOf(s, heir);
