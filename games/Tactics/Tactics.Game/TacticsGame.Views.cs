@@ -571,9 +571,8 @@ public sealed partial class TacticsGame
     }
 
     /// <summary>
-    /// The walk screen. It holds nothing that changes as the party walks (no tile, deadline or toast): the server mints a new
-    /// view only when this JSON changes, and a new view would drop whatever the pad is sending. The one exception is the leader's
-    /// <c>interact</c> (overworld 5d §2), which changes only on the step that brings a beat's spot into reach or takes it out of reach.
+    /// The walk screen omits the tile, deadline and toast to keep the pad's view stable during movement. Interaction and
+    /// suggestion targets update as beats and things come into or go out of reach.
     /// </summary>
     private CustomView WalkScreen(Player player, ProfileId profile)
     {
@@ -624,8 +623,8 @@ public sealed partial class TacticsGame
             if (QuestTracker() is { } tracker) data["pinned"] = JsonSerializer.SerializeToNode(new { tracker.Id, tracker.Name, tracker.Objective }, ArcJson.Options);
         }
         if (HasCampfires && _doc.World?.RestReady == true) data["restReady"] = true;
-        // #154: the leader can hand the lead on; a follower can point out what's in reach. The heirs are the members here (not
-        // whether they're silent, which a walk input changes), so a step never changes a phone; PassLead checks the rest.
+        // #154: the leader's handoff choices depend on connected members, so walk inputs keep them stable. Followers can
+        // suggest the things currently in reach.
         if (leads && _doc.Members.Keys.Where(m => m != profile.Value && _players.Any(p => p.Profile?.Value == m && _online.Contains(p.Id)))
                 .ToArray() is { Length: > 0 } heirs)
             data["passTo"] = JsonSerializer.SerializeToNode(heirs.Select(m => new

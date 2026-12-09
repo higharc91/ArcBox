@@ -270,8 +270,8 @@ public sealed partial class TacticsGame
             return;
         if (_dir is not null)
             Halt();
+        // Leave the saved leader unchanged until SaveWorld detects and persists this handoff.
         _sessionLead = next;
-        _doc = _doc with { World = _doc.World! with { LastLeader = next } };
         // As ReconsiderLeader changes hands, without waiting on the takeback: nobody is standing in, so nothing is owed back.
         _lead = next;
         (_questLogLeader, _mapOpen, _travelNote) = (null, null, null);
