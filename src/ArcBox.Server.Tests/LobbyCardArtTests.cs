@@ -1,5 +1,6 @@
 using System.Net;
 using System.Security.Cryptography;
+using System.Text.Json;
 using ArcBox.Sdk;
 using ArcBox.Server.Content;
 using ArcBox.Server.Games;
@@ -62,6 +63,7 @@ public sealed class LobbyCardArtTests
         Assert.Equal(0x89, bytes[0]);
         Assert.Equal((byte)'P', bytes[1]);
         Assert.Equal(Convert.ToHexStringLower(SHA256.HashData(bytes)), meridian.CardArtSha256);
+        Assert.Equal(meridian, JsonSerializer.SerializeToElement(meridian, ArcJson.Options).Deserialize<GameManifest>(ArcJson.Options));
     }
 
     private sealed class TempDir : IDisposable

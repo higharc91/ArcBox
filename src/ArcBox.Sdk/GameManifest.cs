@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace ArcBox.Sdk;
 
 /// <param name="UsesCampaigns">The game implements <see cref="Campaigns.ICampaignGame"/> and the lobby gets a campaign step.</param>
@@ -9,5 +11,6 @@ namespace ArcBox.Sdk;
 /// </param>
 /// <param name="CardArtSha256">The expected digest of the card art, filled in by the server.</param>
 public sealed record GameManifest(string Id, string Name, string Description, int MinPlayers, int MaxPlayers,
-                                  bool UsesCampaigns = false, bool ResumesAfterRestart = false, string? CardArt = null,
-                                  string? CardArtSha256 = null);
+    bool UsesCampaigns = false, bool ResumesAfterRestart = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? CardArt = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? CardArtSha256 = null);
