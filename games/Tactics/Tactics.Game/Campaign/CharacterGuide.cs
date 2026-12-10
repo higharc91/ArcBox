@@ -12,7 +12,8 @@ namespace Tactics.Game;
 public sealed record RaceGuide(string Name, ImmutableArray<string> Facts, ImmutableArray<string> Traits);
 
 /// <summary>What a class gains at one level: features by id, how many attacks an Attack makes from here, and the choices to make.</summary>
-public sealed record LevelGuide(int Level, ImmutableArray<string> Features, int? Attacks, ImmutableArray<ChoiceGuide> Choices,
+public sealed record LevelGuide(int Level, ImmutableArray<string> Features,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Attacks, ImmutableArray<ChoiceGuide> Choices,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? RangedAttacks = null);
 
 /// <summary>A "choose <paramref name="Choose"/> of" feature, its options by feature id.</summary>
@@ -124,11 +125,11 @@ public static class CharacterGuide
         var hpLevel = (cls.HitDie + 1) / 2 + 1;
         List<string> facts =
         [
-            $"Hit points: {cls.HitDie} + your CON modifier at level 1, then {hpLevel} + CON modifier each level (hit die d{cls.HitDie}).",
+            $"HP (d{cls.HitDie}): {cls.HitDie} + CON modifier at level 1, then {hpLevel} + CON modifier per level.",
             $"Saving throws: {Join(cls.Saves.Select(StatName))}.",
             cls.ArmorProf.IsDefaultOrEmpty ? $"Armour: none." : $"Armour: {Join(cls.ArmorProf.Select(Armor))}.",
             cls.WeaponProf.IsDefaultOrEmpty ? $"Weapons: none." : $"Weapons: {Join(cls.WeaponProf.Select(w => WeaponProf(w, rules)))}.",
-            $"Choose {Count(cls.SkillChoices.Count, "class skill", "class skills")} in the creator; background skills are additional.",
+            $"Choose {Count(cls.SkillChoices.Count, "class skill", "class skills")} in addition to background skills.",
         ];
         if (cls.CastingStat is { } casting)
             facts.Add($"Spellcasting: {StatName(casting)}. Spell attacks add its modifier, and your spells' save DC is 8 + proficiency + its modifier.");

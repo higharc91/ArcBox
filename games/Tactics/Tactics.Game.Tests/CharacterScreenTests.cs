@@ -337,12 +337,12 @@ public sealed class CharacterScreenTests
     {
         var cleric = CharacterGuide.Class(Rules.Classes["cleric"], upTo: 3, subclassesTo: 10, Rules);
         Assert.Equal("Healer: keeps the party standing.", cleric.Role);
-        Assert.Contains("Hit points: 8 + your CON modifier at level 1, then 5 + CON modifier each level (hit die d8).", cleric.Facts);
+        Assert.Contains("HP (d8): 8 + CON modifier at level 1, then 5 + CON modifier per level.", cleric.Facts);
         Assert.Contains("Saving throws: Wisdom and Charisma.", cleric.Facts);
         Assert.Contains("Armour: light armour, medium armour and shields.", cleric.Facts);
         Assert.Contains("Weapons: simple weapons.", cleric.Facts);
         Assert.Contains(cleric.Facts, f => f.StartsWith("Spellcasting: Wisdom.", StringComparison.Ordinal));
-        Assert.Contains(cleric.Facts, f => f == "Choose 2 class skills in the creator; background skills are additional.");
+        Assert.Contains("Choose 2 class skills in addition to background skills.", cleric.Facts);
         Assert.Equal([1, 2, 3], cleric.Levels.Select(l => l.Level));
         Assert.Contains("cleric.turn_undead", cleric.Levels[1].Features);
         Assert.Equal([3, 4], cleric.Levels[0].Choices.Select(c => c.Choose));

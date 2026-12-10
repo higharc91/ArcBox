@@ -11,7 +11,7 @@ import { Crest } from "./art";
 export type StatKey = "str" | "dex" | "con" | "int" | "wis" | "cha";
 export const STATS: StatKey[] = ["str", "dex", "con", "int", "wis", "cha"];
 
-export interface LevelGuide { level: number; features: string[]; attacks: number | null; rangedAttacks?: number; choices: { choose: number; from: string[] }[] }
+export interface LevelGuide { level: number; features: string[]; attacks?: number | null; rangedAttacks?: number; choices: { choose: number; from: string[] }[] }
 export interface PortalDetails {
   level: number;
   races: Record<string, { name: string; facts: string[]; traits: string[] }>;
