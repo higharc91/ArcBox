@@ -1,0 +1,200 @@
+{
+  "seedMin": 1,
+  "seedMax": 30,
+  "rows": [
+    {
+      "encounter": "hollow_diggings",
+      "level": 2,
+      "size": 5,
+      "battles": 180,
+      "winRate": 0.8,
+      "meanRounds": 8.022222222222222
+    },
+    {
+      "encounter": "hollow_diggings",
+      "level": 2,
+      "size": 6,
+      "battles": 180,
+      "winRate": 0.9388888888888889,
+      "meanRounds": 10.444444444444445
+    },
+    {
+      "encounter": "hollow_lair",
+      "level": 2,
+      "size": 3,
+      "battles": 180,
+      "winRate": 0.8388888888888889,
+      "meanRounds": 11.911111111111111
+    },
+    {
+      "encounter": "hollow_lair",
+      "level": 2,
+      "size": 4,
+      "battles": 180,
+      "winRate": 0.6777777777777778,
+      "meanRounds": 12.794444444444444
+    },
+    {
+      "encounter": "hollow_lair",
+      "level": 2,
+      "size": 5,
+      "battles": 180,
+      "winRate": 0.8277777777777777,
+      "meanRounds": 10.4
+    },
+    {
+      "encounter": "hollow_lair",
+      "level": 2,
+      "size": 6,
+      "battles": 180,
+      "winRate": 0.8888888888888888,
+      "meanRounds": 11.6
+    },
+    {
+      "encounter": "hollow_nest",
+      "level": 2,
+      "size": 5,
+      "battles": 180,
+      "winRate": 0.6444444444444445,
+      "meanRounds": 9.183333333333334
+    },
+    {
+      "encounter": "hollow_nest",
+      "level": 2,
+      "size": 6,
+      "battles": 180,
+      "winRate": 0.7722222222222223,
+      "meanRounds": 8.505555555555556
+    },
+    {
+      "encounter": "hollow_throat",
+      "level": 2,
+      "size": 5,
+      "battles": 180,
+      "winRate": 0.9166666666666666,
+      "meanRounds": 8.811111111111112
+    },
+    {
+      "encounter": "hollow_throat",
+      "level": 2,
+      "size": 6,
+      "battles": 180,
+      "winRate": 0.9333333333333333,
+      "meanRounds": 10.177777777777777
+    },
+    {
+      "encounter": "mob_hollow_bats",
+      "level": 1,
+      "size": 5,
+      "battles": 180,
+      "winRate": 0.8944444444444445,
+      "meanRounds": 7.433333333333334
+    },
+    {
+      "encounter": "mob_hollow_bats",
+      "level": 1,
+      "size": 6,
+      "battles": 180,
+      "winRate": 0.9111111111111111,
+      "meanRounds": 7.461111111111111
+    },
+    {
+      "encounter": "mob_hollow_kobolds",
+      "level": 1,
+      "size": 5,
+      "battles": 180,
+      "winRate": 0.9277777777777778,
+      "meanRounds": 6.261111111111111
+    },
+    {
+      "encounter": "mob_hollow_kobolds",
+      "level": 1,
+      "size": 6,
+      "battles": 180,
+      "winRate": 0.9333333333333333,
+      "meanRounds": 7.355555555555555
+    },
+    {
+      "encounter": "mob_kobold_scouts",
+      "level": 1,
+      "size": 5,
+      "battles": 180,
+      "winRate": 0.9277777777777778,
+      "meanRounds": 6.483333333333333
+    },
+    {
+      "encounter": "mob_kobold_scouts",
+      "level": 1,
+      "size": 6,
+      "battles": 180,
+      "winRate": 0.95,
+      "meanRounds": 7.238888888888889
+    },
+    {
+      "encounter": "mob_pine_wolves",
+      "level": 1,
+      "size": 5,
+      "battles": 180,
+      "winRate": 0.9444444444444444,
+      "meanRounds": 7.127777777777778
+    },
+    {
+      "encounter": "mob_pine_wolves",
+      "level": 1,
+      "size": 6,
+      "battles": 180,
+      "winRate": 0.9277777777777778,
+      "meanRounds": 7.25
+    },
+    {
+      "encounter": "mob_river_slimes",
+      "level": 1,
+      "size": 5,
+      "battles": 180,
+      "winRate": 0.9333333333333333,
+      "meanRounds": 7.944444444444445
+    },
+    {
+      "encounter": "mob_river_slimes",
+      "level": 1,
+      "size": 6,
+      "battles": 180,
+      "winRate": 0.8666666666666667,
+      "meanRounds": 7.105555555555555
+    },
+    {
+      "encounter": "mob_road_bandits",
+      "level": 1,
+      "size": 5,
+      "battles": 180,
+      "winRate": 0.9388888888888889,
+      "meanRounds": 7.038888888888889
+    },
+    {
+      "encounter": "mob_road_bandits",
+      "level": 1,
+      "size": 6,
+      "battles": 180,
+      "winRate": 0.9333333333333333,
+      "meanRounds": 7.533333333333333
+    },
+    {
+      "encounter": "mob_rooting_boars",
+      "level": 1,
+      "size": 5,
+      "battles": 180,
+      "winRate": 0.9444444444444444,
+      "meanRounds": 6.683333333333334
+    },
+    {
+      "encounter": "mob_rooting_boars",
+      "level": 1,
+      "size": 6,
+      "battles": 180,
+      "winRate": 0.9055555555555556,
+      "meanRounds": 7.6722222222222225
+    }
+  ],
+  "failures": [],
+  "passed": true
+}
