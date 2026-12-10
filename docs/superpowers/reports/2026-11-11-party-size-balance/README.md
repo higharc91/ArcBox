@@ -43,7 +43,7 @@ The reconciled rules restore nine profiles' signature moves and use the shipped 
 
 The [current acceptance table](dec10-acceptance.md) passes all **24 required cells** across **5,400 battles**, including six additional smaller-party Hollow diagnostic cells. Each cell uses 180 battles. Mobs win **86.7–95.0%** in **6.26–7.94 rounds**. Hollow chambers meet their size-five/six win and length bands. Ashmaw's level-two win rates at sizes three through six are **83.9%, 67.8%, 82.8%, 88.9%**, a maximum step of **16.11 percentage points**. The six-player scouts also passed the separate 31–60 seed range after the adjustment.
 
-Repeat the current acceptance audit with the three `raw/dec10-current-*.json.gz` files, using `--seed-max 30`. The mobs export is the simulator sweep with the scouts removed. The separate scouts export replaces those battles and includes the additional seeds. Both sweeps use the same six sampled compositions per party size.
+Repeat the current acceptance audit using `--seed-max 30` with `raw/dec10-current-mobs.json.gz`, `raw/dec10-current-scouts.json.gz` and `raw/dec10-current-hollow.json.gz`. The mobs export is the simulator sweep with the scouts removed. The separate scouts export replaces those battles and includes the additional seeds. Both sweeps use the same six sampled compositions per party size.
 
 The current [paired guard](dec10-small-party-guard.json) found identical battle records for all **690** solo through four-player fights across the seven roaming encounters and three non-boss Hollow chambers. It used the same three seeds and six sampled parties per size as the November guard, with the December merge as the baseline.
 
