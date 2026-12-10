@@ -1,0 +1,5 @@
+# Hooded Stranger art and voice validation
+
+The existing Alnilam recast needed four additional lines after integration with current dialogue. Scenario rendered those lines for six creative units. The regular voice import produced the four Ogg files and updated the cast manifest. All **1,649** expected clips are present and lore validation passes. The four takes decoded successfully, and an offline speech-recognition screen detected no spoken delivery instructions. The asset IDs are in `tools/tactics-lore/hooded-stranger-scenario.json`.
+
+The native Godot TV client ran against a local server with four bot phones. In a campaign seeded at the Emberwick docks, it showed the hooded world sprite and portrait, and selected `ch1_four_more_open_goal_1.9556bbdd.ogg` for the new line at the leader's choice. The [1280×720 frame](native-four-more.png) shows the scene. The TV run used the software renderer and dummy audio. A separate Chapter I run from Emberwick reached the Skarrow camp route before its time limit. The seeded run covers the Stranger scene directly.
