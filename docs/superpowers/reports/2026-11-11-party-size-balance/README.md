@@ -48,3 +48,5 @@ Repeat the current acceptance audit using `--seed-max 30` with `raw/dec10-curren
 The current [paired guard](dec10-small-party-guard.json) found identical battle records for all **690** solo through four-player fights across the seven roaming encounters and three non-boss Hollow chambers. It used the same three seeds and six sampled parties per size as the November guard, with the December merge as the baseline.
 
 The [environment audit](dec10-environment-coverage.json) still passes. Fresh 360-battle samples measured 1.972 reactions per battle at River Slimes, 2.094 at Rooting Boars and 11.694 at Hollow Diggings. The current audit combines these samples with the six unaffected encounter samples from the [environment policy report](../2026-11-11-environment-policy/README.md#december-10-integration).
+
+The full December integration gate passed with zero build warnings and zero skips. It ran **8,898 .NET tests**, **717 phone tests** and the production build, **24 Node tests**, and all Python asset, audio, simulator, lore and documentation checks.
