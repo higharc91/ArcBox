@@ -8,7 +8,7 @@ Decision 4: only connected members contribute passive scores; connection changes
 
 Decision 6: a shrine mends one existing minor (`mends: rest`) injury on its invoking member, once per shrine per campaign. Lasting injuries remain, and persisted `used` state prevents repeats after restart. Using it uninjured spends it. Wells and altars retain their existing words/flags. The trapped pier crate now contains one healing potion and 15 gold. No voices or audio change.
 
-Focused checks: 31 hidden-thing logic tests, 11 server discovery/search tests, 33 interaction tests, six shipped-campfire watch tests; zero skips and zero build warnings. Eight actual Chromium fixture/viewport checks (Search, walking/interactions and camp jobs at 320×844 and 390×844, reduced motion) report zero text-size, target-size, contrast or overflow failures. The strict full gate is also run; main's 13 missing recordings (ten lore lines plus [three encounter lines](missing-main-encounter-voices.json)) remain a merge blocker until resolved.
+Focused checks: 31 hidden-thing logic tests, 11 server discovery/search tests, 33 interaction tests, six shipped-campfire watch tests; zero skips and zero build warnings. Eight actual Chromium fixture/viewport checks (Search, walking/interactions and camp jobs at 320×844 and 390×844, reduced motion) report zero text-size, target-size, contrast or overflow failures. The original full gate found 13 missing main-branch recordings (ten lore lines plus [three encounter lines](missing-main-encounter-voices.json)).
 
 Reproduce:
 
@@ -17,3 +17,7 @@ dotnet run -c Release --project games/Tactics/Tactics.Sim -- --secret-audit --ou
 ```
 
 The full run completed 7,750 .NET cases: 7,742 passed, seven strict voice tests failed on the 13 missing main recordings, and the walking model exposed a caption-expiry assumption. The model now predicts only the expired caption removal and compares every other host field exactly; its focused replay passes. Underfoot active searching also preserves the prohibition on revealing blocking objects under the party. The corrected complete run passes **7,743/7,750 .NET tests**; all remaining seven failures are strict voice checks for the 13 missing recordings. Build warnings: zero; skips: zero. Phone: 601/601 plus production build; Node: 24/24; Python: 102/102 (62 assets, nine audio, five simulation audit, 26 lore), with lore validation and documentation checks also passing. See [machine-readable totals](full-check-summary.json) and the compressed [complete log](full-check.txt.gz).
+
+## December 10 integration
+
+The [current rules audit](dec10-default-party-audit.json) confirms the active-discovery share at levels 1, 2 and 3. At every level, five of eight Ashen Ford secrets and the one Cinder Hollow secret require active discovery. All 1,649 shipped voice clips pass the current asset audit. The complete integration check is recorded in the [environment report](../2026-11-11-environment-policy/README.md#december-10-integration).

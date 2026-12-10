@@ -8,4 +8,4 @@ All existing atlas cells are byte-identical. Existing overlays, sprites, ability
 
 Focused validation: 61 UnitArt tests, nine manifest cross-checks, zero build warnings. Native Godot 1920×1080 review uses `--tactics-demo=forest_ruins:statuses`; [native](native.png), actual Chromium [deuteranopia](deuteranopia.png) and [protanopia](protanopia.png) screenshots were visually inspected. This is automated desktop review, not a human usability or physical-TV test.
 
-The complete gate remains blocked by main's ten missing story recordings, as recorded in PR #301. This feature must remain unmerged until the full check passes.
+The original full gate reported ten missing story recordings. The December 10 integration passed the current voice audit. See the [environment report](../2026-11-11-environment-policy/README.md#december-10-integration) for the combined checks.
