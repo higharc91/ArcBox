@@ -6,7 +6,8 @@ using System.Text.Json;
 namespace Tactics.Logic;
 
 /// <summary>One option of a choice beat, and the flags choosing it sets.</summary>
-public sealed record ArcChoice(string Id, string Label, ImmutableArray<string> Sets);
+public sealed record ArcChoice(string Id, string Label, ImmutableArray<string> Sets,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] int Xp = 0);
 
 /// <summary>
 /// One beat of an arc, as <c>lore/arcs.json</c> writes it. <see cref="Kind"/> is <c>story</c>, <c>choice</c>, <c>battle</c>,
@@ -15,7 +16,8 @@ public sealed record ArcChoice(string Id, string Label, ImmutableArray<string> S
 /// (<c>ch4_pip_remembers</c> is a camp anywhere).
 /// </summary>
 public sealed record ArcBeat(string Id, string Kind, string? Place, string? Encounter, ImmutableArray<string> Requires,
-    ImmutableArray<string> Sets, ImmutableArray<ArcChoice> Choices)
+    ImmutableArray<string> Sets, ImmutableArray<ArcChoice> Choices,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] int Xp = 0)
 {
     /// <summary>The beat kind that's a fight.</summary>
     public const string Battle = "battle";
@@ -36,8 +38,11 @@ public sealed record Arc(string Id, int Chapter, string Region, string Title, Im
 /// needs to play: every field it reads is there and of the right type, and each scene's graph holds together (see
 /// <see cref="ReadScene"/>). A pack with no lore, or whose lore lists no <c>arcs.json</c>, has no arcs and no scenes.
 /// </summary>
+public sealed record BackgroundLore(string Id, string Hook, string? Secret, string? UnlockFlag, int? UnlockChapter);
+
 public sealed partial class LoreBook
 {
+    public ImmutableSortedDictionary<string, BackgroundLore> Backgrounds { get; private init; } = ImmutableSortedDictionary<string, BackgroundLore>.Empty;
     private readonly ImmutableSortedDictionary<string, Arc> _byRegion;
     private readonly ImmutableDictionary<string, ImmutableArray<SceneDef>> _scenesByBeat;
     private readonly ImmutableDictionary<string, LoreCharacter> _characters;
@@ -223,9 +228,12 @@ public sealed partial class LoreBook
         if (places.GroupBy(p => p.Id, StringComparer.Ordinal).FirstOrDefault(g => g.Count() > 1) is { } named)
             throw new InvalidDataException($"{regionsPath}: the place '{named.Key}' is listed twice.");
 
+        var backgrounds = files.Contains("backgrounds.json")
+            ? ReadFile(Path.Combine(lore, "backgrounds.json"), root => List(root, "backgrounds", "backgrounds", required: true).Select(ReadBackground).ToImmutableSortedDictionary(b => b.Id, b => b, StringComparer.Ordinal))
+            : ImmutableSortedDictionary<string, BackgroundLore>.Empty;
         var lines = scenes.SelectMany(s => s.Lines).Select(l => l.Id).Concat(barks.LineIds).ToImmutableHashSet(StringComparer.Ordinal);
         return new LoreBook(arcs, scenes.ToImmutable(), characters, Clips(Path.Combine(lore, "audio"), lines, source),
-            places.ToImmutableDictionary(p => p.Id, p => p.Name, StringComparer.Ordinal), warnings.ToImmutable()) { _source = source, Barks = barks, Conversations = conversations.ToImmutable(), Quests = quests };
+            places.ToImmutableDictionary(p => p.Id, p => p.Name, StringComparer.Ordinal), warnings.ToImmutable()) { _source = source, Barks = barks, Conversations = conversations.ToImmutable(), Quests = quests, Backgrounds = backgrounds };
     }
 
     /// <summary>What of <paramref name="scene"/> can never show (<see cref="Warnings"/>), node by node.</summary>
@@ -289,6 +297,19 @@ public sealed partial class LoreBook
         }
     }
 
+    private static BackgroundLore ReadBackground(JsonElement e)
+    {
+        var id = Required(e, "id", "a background"); var where = $"background '{id}'";
+        var hook = Required(e, "hook", where);
+        if (!e.TryGetProperty("secret", out var secret)) return new(id, hook, null, null, null);
+        var unlock = Field(secret, "unlock", where);
+        var flag = Optional(unlock, "flag", where);
+        int? chapter = unlock.TryGetProperty("chapter", out _) ? Whole(unlock, "chapter", where) : null;
+        if ((flag is null) == (chapter is null) || chapter is < 1)
+            throw new BadLore($"{where} secret needs one unlock flag or positive chapter.");
+        return new(id, hook, Required(secret, "text", where), flag, chapter);
+    }
+
     private static Arc ReadArc(JsonElement e)
     {
         var id = Required(e, "id", "an arc");
@@ -303,14 +324,14 @@ public sealed partial class LoreBook
         var id = Required(e, "id", "a beat");
         var where = $"the beat '{id}'";
         return new(id, Required(e, "kind", where), Optional(e, "place", where), Optional(e, "encounter", where),
-            Strings(e, "requires", where), Strings(e, "sets", where), [.. List(e, "choices", where, required: false).Select(c => ReadChoice(c, where))]);
+            Strings(e, "requires", where), Strings(e, "sets", where), [.. List(e, "choices", where, required: false).Select(c => ReadChoice(c, where))], RewardXp(e, where));
     }
 
     private static ArcChoice ReadChoice(JsonElement e, string beat)
     {
         var id = Required(e, "id", $"a choice of {beat}");
         var where = $"the choice '{id}'";
-        return new(id, Optional(e, "label", where) ?? "", Strings(e, "sets", where));
+        return new(id, Optional(e, "label", where) ?? "", Strings(e, "sets", where), RewardXp(e, where));
     }
 
     private static LoreCharacter ReadCharacter(JsonElement e)
@@ -428,6 +449,14 @@ public sealed partial class LoreBook
         { ValueKind: JsonValueKind.False } => false,
         _ => throw new BadLore($"{where} has a '{name}' that isn't true or false."),
     };
+
+    private static int RewardXp(JsonElement e, string where)
+    {
+        if (!e.TryGetProperty("xp", out _)) return 0;
+        var xp = Whole(e, "xp", where);
+        if (xp < 0) throw new BadLore($"{where} XP cannot be negative.");
+        return xp;
+    }
 
     private static int Gold(JsonElement e, string where)
     {

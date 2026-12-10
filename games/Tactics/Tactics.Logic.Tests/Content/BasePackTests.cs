@@ -46,21 +46,23 @@ public sealed class BasePackTests
         Assert.Equal(12, pack.Backgrounds.Count);
         Assert.Equal(["black_eye", "bruised_pride", "concussion", "cracked_ribs", "deep_cut", "scraped_hands", "shaken", "singed", "sprained_ankle",
             "twisted_knee", "wrenched_shoulder"], pack.Injuries.Keys.Select(i => i.Value));
-        Assert.Equal(["alchemists_fire", "greater_healing", "oil_flask", "potion_of_healing", "smoke_bomb"], pack.Items.Keys.Select(i => i.Value));
+        Assert.Equal(new string[] { "alchemists_fire", "gear_battleaxe", "gear_breastplate", "gear_chain_mail", "gear_chain_shirt", "gear_chain_shirt_plus_one", "gear_club", "gear_dagger", "gear_dart", "gear_flail", "gear_glaive", "gear_greataxe", "gear_greatclub", "gear_greatsword", "gear_halberd", "gear_half_plate", "gear_hand_crossbow", "gear_handaxe", "gear_heavy_crossbow", "gear_hide", "gear_javelin", "gear_lance", "gear_leather", "gear_leather_plus_one", "gear_light_crossbow", "gear_light_hammer", "gear_longbow", "gear_longsword", "gear_longsword_plus_one", "gear_mace", "gear_maul", "gear_morningstar", "gear_padded", "gear_pike", "gear_plate", "gear_quarterstaff", "gear_quarterstaff_plus_one", "gear_rapier", "gear_ring_mail", "gear_scale_mail", "gear_scimitar", "gear_shield", "gear_shortbow", "gear_shortbow_plus_one", "gear_shortsword", "gear_sickle", "gear_sling", "gear_spear", "gear_splint", "gear_studded_leather", "gear_trident", "gear_war_pick", "gear_warhammer", "gear_whip", "greater_healing", "oil_flask", "potion_of_healing", "smoke_bomb" }, pack.Items.Keys.Select(i => i.Value));
         string[] monsters =
         [
             "air_elemental", "ashmaw", "ashmaw_party", "bandit", "bandit_captain", "bandit_roamer",
             "bandit_roamer_gang", "bandit_roamer_lone", "bear", "black_knight", "boar", "boar_roamer",
-            "boar_roamer_lone", "boar_roamer_pair", "boar_roamer_sounder", "crypt_warden", "cult_leader", "cultist", "dark_elf",
-            "dire_wolf", "dragon", "drake", "earth_elemental", "elder_bear", "fire_elemental",
+            "boar_roamer_lone", "boar_roamer_pair", "boar_roamer_sounder", "crab", "crypt_warden", "cult_leader", "cultist",
+            "dark_elf", "dire_wolf", "dragon", "drake", "earth_elemental", "elder_bear",
+            "fire_elemental", "form_bear", "form_dire_wolf", "form_elder_bear", "form_wolf", "gargoyle",
             "giant_bat", "giant_spider", "goblin", "goblin_archer", "goblin_boss", "goblin_ford_shaman",
-            "goblin_shaman", "golem", "halvard", "hobgoblin", "hollow_bat", "hollow_bat_lone",
-            "hollow_bat_swarm", "hound", "imp", "ivo_rime", "kobold", "kobold_foreman",
-            "kobold_roamer", "kobold_roamer_diggers", "kobold_roamer_lone", "kobold_roamer_patrol", "kobold_roamer_slinger", "kobold_roamer_slinger_lone",
-            "kobold_roamer_slinger_patrol", "kobold_slinger", "lich", "maren_sorrel", "mimic", "mother_skarrow",
-            "necromancer", "orc_brute", "rime_spider", "river_slime", "river_slime_lone", "river_slime_pair",
-            "sapling", "skeleton", "skeleton_archer", "slime", "troll", "vorga",
-            "water_elemental", "wolf", "wolf_roamer", "wolf_roamer_lone", "wraith", "zombie",
+            "goblin_shaman", "golem", "halvard", "harpy", "hobgoblin", "hollow_bat",
+            "hollow_bat_lone", "hollow_bat_swarm", "hookbeak", "hound", "imp", "ivo_rime",
+            "kobold", "kobold_foreman", "kobold_roamer", "kobold_roamer_diggers", "kobold_roamer_lone", "kobold_roamer_patrol",
+            "kobold_roamer_slinger", "kobold_roamer_slinger_lone", "kobold_roamer_slinger_patrol", "kobold_slinger", "lich", "maren_sorrel",
+            "mimic", "mother_skarrow", "necromancer", "orc_brute", "rime_spider", "river_slime",
+            "river_slime_lone", "river_slime_pair", "sapling", "scorpion", "skeleton", "skeleton_archer",
+            "slime", "summon_wolf", "troll", "vorga", "warg", "water_elemental",
+            "wisp", "wolf", "wolf_roamer", "wolf_roamer_lone", "wraith", "zombie",
         ];
         Assert.Equal(monsters, pack.Monsters.Keys);
         Assert.Equal(XpTable.Default.Thresholds, pack.Xp.Thresholds);
@@ -191,7 +193,7 @@ public sealed class BasePackTests
             var enemies = setup.Units.Where(u => u.Sheet.Side == Side.Enemy).ToArray();
             Assert.Equal(6, enemies.Length);
             Assert.All(enemies, e => Assert.Contains("goblinoid", e.Sheet.Tags));
-            Assert.Equal(250, setup.Xp);
+            Assert.Equal(700, setup.Xp);
 
             var started = Battle.Start(setup, rules, seed: 7);
             Assert.Equal(1, started.State.Round);

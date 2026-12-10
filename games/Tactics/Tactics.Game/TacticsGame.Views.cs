@@ -15,7 +15,8 @@ public sealed record UnitView(UnitId Id, string Name, string Side, string? Sprit
     string Life, int Countdown, ImmutableArray<string> Conditions, string? Player,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Color = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? BaseAc = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Role = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Role = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? CompanionOwner = null);
 
 /// <summary>
 /// An ability on the phone's turn screen. <see cref="Targets"/> are the targets that affect someone (with their
@@ -51,7 +52,7 @@ public sealed record PhoneChoices(UnitId Unit, TurnEconomy Economy, ImmutableArr
         {
             bool Bare(TargetChoice t) => t.Target.Unit is null && t.Target.Tile == t.Aim && t.Affected.IsEmpty && t.Spread.IsDefaultOrEmpty;
             var def = rules is null ? null
-                : a.Item is { } item && rules.Items.TryGetValue(item, out var it) ? rules.Abilities.GetValueOrDefault(it.Use)
+                : a.Item is { } item && rules.Items.TryGetValue(item, out var it) ? it.Use is { } itemUse ? rules.Abilities.GetValueOrDefault(itemUse) : null
                 : rules.Abilities.GetValueOrDefault(a.Ability);
             var rolls = ImmutableArray.CreateBuilder<AimRoll>();
             PhonePreview Preview(UnitPreview p)
@@ -368,7 +369,8 @@ public sealed record StoryMarker(string Beat, Tile At, string? Sprite, string? E
 /// <param name="Mood">The portrait's mood.</param>
 /// <param name="Text">What's said.</param>
 /// <param name="Role">The speaker's role in the lore (<c>ally</c>, <c>npc</c>, <c>rival</c>, <c>villain</c>), for the portrait's backdrop; null for the narrator.</param>
-public sealed record StoryLineView(string Id, string Speaker, string? Name, string? Portrait, string Mood, string Text, string? Role = null);
+public sealed record StoryLineView(string Id, string Speaker, string? Name, string? Portrait, string Mood, string Text, string? Role = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? CompanionOwner = null);
 
 /// <summary>What a scene is doing, for the TV (overworld 5d §9). <see cref="Seq"/> is the line's: a new one is a line to say.</summary>
 /// <param name="Seq">The number of the line's showing; it only goes up, across a restart too.</param>
@@ -387,7 +389,8 @@ public sealed record StoryView(int Seq, string Scene, string Title, string State
     DateTimeOffset? Until, string? Campaign = null);
 
 /// <summary>An option of a question, for the TV, with who has voted for it: the tally is the TV's alone (5d flag 7).</summary>
-public sealed record StoryOptionView(string Id, string Label, string? Skill, int? Dc, ImmutableArray<string> Voters);
+public sealed record StoryOptionView(string Id, string Label, string? Skill, int? Dc, ImmutableArray<string> Voters,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Credit = null);
 
 /// <summary>A question open in a scene, for the TV.</summary>
 /// <param name="Party">True for a party vote; false for a choice that's the leader's.</param>
@@ -560,7 +563,7 @@ public sealed partial class TacticsGame
             TacticsPhase.Resuming => new WaitView($"Resuming… waiting for {string.Join(", ", Waiting())}"),
             _ => (ControllerView)new WaitView("Waiting…"),
         };
-        view = WithControlNotice(view, profile);
+        view = WithBackgroundSecret(WithControlNotice(view, profile), profile);
         // Recovery is rare and uses the existing header; it stays stable across walk presses/releases.
         if (_phase == TacticsPhase.Exploration && view is CustomView recovered && _worldRecoveryNotice is { } recovery)
             return recovered with { Header = recovery };
@@ -834,7 +837,7 @@ public sealed partial class TacticsGame
             ? _players.FirstOrDefault(p => p.Profile == owner)?.Name
             : null;
         return new UnitView(u.Id, u.Sheet.Name, u.Sheet.Side.ToString(), u.Sheet.Sprite, u.Pos, u.Hp, u.Sheet.MaxHp, u.TempHp,
-            u.Life.ToString(), u.Countdown, [.. u.Conditions.Select(c => c.Id.Value)], player);
+            u.Life.ToString(), u.Countdown, [.. u.Conditions.Select(c => c.Id.Value)], player, CompanionOwner: u.Sheet.CompanionOwner);
     }
 
     private string Banner()

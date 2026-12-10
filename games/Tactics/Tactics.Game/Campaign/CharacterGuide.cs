@@ -12,7 +12,8 @@ namespace Tactics.Game;
 public sealed record RaceGuide(string Name, ImmutableArray<string> Facts, ImmutableArray<string> Traits);
 
 /// <summary>What a class gains at one level: features by id, how many attacks an Attack makes from here, and the choices to make.</summary>
-public sealed record LevelGuide(int Level, ImmutableArray<string> Features, int? Attacks, ImmutableArray<ChoiceGuide> Choices,
+public sealed record LevelGuide(int Level, ImmutableArray<string> Features,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Attacks, ImmutableArray<ChoiceGuide> Choices,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? RangedAttacks = null);
 
 /// <summary>A "choose <paramref name="Choose"/> of" feature, its options by feature id.</summary>
@@ -32,7 +33,8 @@ public sealed record ClassGuide(string Name, string Role, ImmutableArray<string>
 
 /// <summary>A background: its ability boosts, its skills (by id) and its keepsake.</summary>
 public sealed record BackgroundGuide(string Name, ImmutableArray<string> Facts, ImmutableSortedDictionary<Stat, int> Boosts,
-    ImmutableArray<string> Skills);
+    ImmutableArray<string> Skills,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Hook = null);
 
 /// <summary>An ability or passive: its name, what it costs or limits (<paramref name="Tags"/>) and what it does.</summary>
 public sealed record FeatureGuide(string Name, ImmutableArray<string> Tags, string Text);
@@ -68,7 +70,7 @@ public static class CharacterGuide
     /// 10, so a subclass is chosen knowing all it gives; the others stop at <see cref="UpTo"/> too.
     /// </summary>
     public static PortalDetails For(IEnumerable<RaceDef> races, IEnumerable<ClassDef> classes, IEnumerable<BackgroundDef> backgrounds,
-        int level, RulesPack rules, string? fullSubclassesOf = null)
+        int level, RulesPack rules, string? fullSubclassesOf = null, string? ancestry = null)
     {
         var upTo = UpTo(level);
         var featureIds = new SortedSet<string>(StringComparer.Ordinal);
@@ -76,6 +78,7 @@ public static class CharacterGuide
         var classGuides = classes.ToImmutableSortedDictionary(c => c.Id,
             c => Class(c, upTo, c.Id == fullSubclassesOf ? 10 : upTo, rules, featureIds), StringComparer.Ordinal);
         var backgroundGuides = backgrounds.ToImmutableSortedDictionary(b => b.Id, Background, StringComparer.Ordinal);
+        if (ancestry is not null && ancestry != "fire") featureIds.Add(BuildChoices.Breath(ancestry).Value);
         var features = featureIds.Select(id => (id, Feature(id, level, rules))).Where(f => f.Item2 is not null)
             .ToImmutableSortedDictionary(f => f.id, f => f.Item2!, StringComparer.Ordinal);
         var skills = SkillCheck.Skills.ToImmutableSortedDictionary(s => s.Key, s => Skill(s.Key, s.Value, level), StringComparer.Ordinal);
@@ -96,7 +99,9 @@ public static class CharacterGuide
                 ? $"Darkvision: {Tiles(race.Darkvision)}. Battles have no darkness yet, so it doesn't change a fight."
                 : "Senses: normal sight.",
         ];
-        if (!race.Resist.IsEmpty)
+        if (race.Id == "dragonborn")
+            facts.Add("Your chosen dragon ancestry sets your breath damage and resistance (half damage taken).");
+        else if (!race.Resist.IsEmpty)
             facts.Add($"Resistant to {Join(race.Resist)} damage: takes half.");
         if (race.ExtraSkills > 0)
             facts.Add($"Skilled: {Count(race.ExtraSkills, "more skill", "more skills")} from your class's list.");
@@ -120,11 +125,11 @@ public static class CharacterGuide
         var hpLevel = (cls.HitDie + 1) / 2 + 1;
         List<string> facts =
         [
-            $"Hit points: {cls.HitDie} + your CON modifier at level 1, then {hpLevel} + CON modifier each level (hit die d{cls.HitDie}).",
+            $"HP (d{cls.HitDie}): {cls.HitDie} + CON modifier at level 1, then {hpLevel} + CON modifier per level.",
             $"Saving throws: {Join(cls.Saves.Select(StatName))}.",
-            cls.ArmorProf.IsDefaultOrEmpty ? $"Armour: none{NotInBattles}." : $"Armour: {Join(cls.ArmorProf.Select(Armor))}{NotInBattles}.",
-            cls.WeaponProf.IsDefaultOrEmpty ? $"Weapons: none{NotInBattles}." : $"Weapons: {Join(cls.WeaponProf.Select(w => WeaponProf(w, rules)))}{NotInBattles}.",
-            $"Skills: {Count(cls.SkillChoices.Count, "skill", "skills")} from {Join(cls.SkillChoices.From.Select(SkillName), "or")}, the first not already from your background.",
+            cls.ArmorProf.IsDefaultOrEmpty ? $"Armour: none." : $"Armour: {Join(cls.ArmorProf.Select(Armor))}.",
+            cls.WeaponProf.IsDefaultOrEmpty ? $"Weapons: none." : $"Weapons: {Join(cls.WeaponProf.Select(w => WeaponProf(w, rules)))}.",
+            $"Choose {Count(cls.SkillChoices.Count, "class skill", "class skills")} in addition to background skills.",
         ];
         if (cls.CastingStat is { } casting)
             facts.Add($"Spellcasting: {StatName(casting)}. Spell attacks add its modifier, and your spells' save DC is 8 + proficiency + its modifier.");
@@ -220,7 +225,7 @@ public static class CharacterGuide
         ];
         if (!string.IsNullOrEmpty(b.Trinket))
             facts.Add($"Keepsake: {b.Trinket}{NotInBattles}.");
-        return new BackgroundGuide(b.Name, [.. facts], b.Boosts, b.Skills.IsDefault ? [] : b.Skills);
+        return new BackgroundGuide(b.Name, [.. facts], b.Boosts, b.Skills.IsDefault ? [] : b.Skills, b.Hook);
     }
 
     // ---- Features -------------------------------------------------------------------------------------------------
@@ -232,7 +237,7 @@ public static class CharacterGuide
     public static FeatureGuide? Feature(string id, int level, RulesPack rules)
     {
         if (rules.Abilities.TryGetValue(new AbilityId(id), out var a))
-            return new FeatureGuide(a.Name, Cost(a), Tooltips.For(a, level, rules));
+            return new FeatureGuide(a.Name, Cost(a), Tooltips.For(a, level, rules) + (id == "dragonborn.breath_weapon" ? " Fire is the default; choosing another ancestry changes the damage type." : ""));
         if (rules.Passives.TryGetValue(id, out var p))
         {
             List<string> tags = ["Always on"];

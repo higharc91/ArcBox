@@ -4,7 +4,7 @@
                { "unit": "zombie", "zone": "watch_floor", "count": 3, "level": 7, "tag": "risen" },
                { "unit": "skeleton", "zone": "stair_landing", "count": 2, "level": 7, "tag": "risen" },
                { "unit": "kobold", "zone": "stair_landing", "count": 2, "level": 7, "aiProfile": "skirmisher", "tag": "diggers" } ],
-  "xp": 1300, "loot": ["crystal_hoard"],
+  "xp": 1300, "loot": ["crystal_hoard", "equipment_chain_shirt"],
   "objectives": { "win": { "any": ["defeat:ivo_rime", "defeat_all"] } },
   "triggers": [
     { "id": "ivo_plea", "when": { "round": 1 },

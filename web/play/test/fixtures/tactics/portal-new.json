@@ -22,109 +22,271 @@
     "races": [
       {
         "id": "aasimar",
-        "name": "Aasimar"
+        "name": "Aasimar",
+        "extraSkills": 0
       },
       {
         "id": "dragonborn",
-        "name": "Dragonborn"
+        "name": "Dragonborn",
+        "extraSkills": 0
       },
       {
         "id": "dwarf",
-        "name": "Dwarf"
+        "name": "Dwarf",
+        "extraSkills": 0
       },
       {
         "id": "elf",
-        "name": "Elf"
+        "name": "Elf",
+        "extraSkills": 0
       },
       {
         "id": "gnome",
-        "name": "Gnome"
+        "name": "Gnome",
+        "extraSkills": 0
       },
       {
         "id": "goliath",
-        "name": "Goliath"
+        "name": "Goliath",
+        "extraSkills": 0
       },
       {
         "id": "half_elf",
-        "name": "Half-Elf"
+        "name": "Half-Elf",
+        "extraSkills": 1
       },
       {
         "id": "half_orc",
-        "name": "Half-Orc"
+        "name": "Half-Orc",
+        "extraSkills": 0
       },
       {
         "id": "halfling",
-        "name": "Halfling"
+        "name": "Halfling",
+        "extraSkills": 0
       },
       {
         "id": "human",
-        "name": "Human"
+        "name": "Human",
+        "extraSkills": 1
       },
       {
         "id": "tiefling",
-        "name": "Tiefling"
+        "name": "Tiefling",
+        "extraSkills": 0
       }
     ],
     "classes": [
       {
         "id": "barbarian",
         "name": "Barbarian",
-        "role": "defender"
+        "role": "defender",
+        "skillChoices": {
+          "count": 2,
+          "from": [
+            "athletics",
+            "intimidation",
+            "nature",
+            "perception",
+            "survival",
+            "animal_handling"
+          ]
+        }
       },
       {
         "id": "bard",
         "name": "Bard",
-        "role": "healer"
+        "role": "healer",
+        "skillChoices": {
+          "count": 3,
+          "from": [
+            "performance",
+            "persuasion",
+            "deception",
+            "acrobatics",
+            "athletics",
+            "history",
+            "insight",
+            "intimidation",
+            "investigation",
+            "nature",
+            "perception",
+            "religion",
+            "sleight_of_hand",
+            "stealth"
+          ]
+        }
       },
       {
         "id": "cleric",
         "name": "Cleric",
-        "role": "healer"
+        "role": "healer",
+        "skillChoices": {
+          "count": 2,
+          "from": [
+            "medicine",
+            "religion",
+            "insight",
+            "history",
+            "persuasion"
+          ]
+        }
       },
       {
         "id": "druid",
         "name": "Druid",
-        "role": "control"
+        "role": "control",
+        "skillChoices": {
+          "count": 2,
+          "from": [
+            "nature",
+            "survival",
+            "perception",
+            "animal_handling",
+            "arcana",
+            "insight",
+            "medicine",
+            "religion"
+          ]
+        }
       },
       {
         "id": "fighter",
         "name": "Fighter",
-        "role": "defender"
+        "role": "defender",
+        "skillChoices": {
+          "count": 2,
+          "from": [
+            "athletics",
+            "perception",
+            "intimidation",
+            "acrobatics",
+            "animal_handling",
+            "history",
+            "insight",
+            "persuasion",
+            "survival"
+          ]
+        }
       },
       {
         "id": "monk",
         "name": "Monk",
-        "role": "striker"
+        "role": "striker",
+        "skillChoices": {
+          "count": 2,
+          "from": [
+            "acrobatics",
+            "stealth",
+            "athletics",
+            "history",
+            "insight",
+            "religion"
+          ]
+        }
       },
       {
         "id": "paladin",
         "name": "Paladin",
-        "role": "defender"
+        "role": "defender",
+        "skillChoices": {
+          "count": 2,
+          "from": [
+            "athletics",
+            "religion",
+            "insight",
+            "intimidation",
+            "medicine",
+            "persuasion"
+          ]
+        }
       },
       {
         "id": "ranger",
         "name": "Ranger",
-        "role": "striker"
+        "role": "striker",
+        "skillChoices": {
+          "count": 3,
+          "from": [
+            "perception",
+            "stealth",
+            "survival",
+            "animal_handling",
+            "athletics",
+            "insight",
+            "investigation",
+            "nature"
+          ]
+        }
       },
       {
         "id": "rogue",
         "name": "Rogue",
-        "role": "striker"
+        "role": "striker",
+        "skillChoices": {
+          "count": 4,
+          "from": [
+            "stealth",
+            "acrobatics",
+            "perception",
+            "sleight_of_hand",
+            "athletics",
+            "deception",
+            "insight",
+            "intimidation",
+            "investigation",
+            "persuasion"
+          ]
+        }
       },
       {
         "id": "sorcerer",
         "name": "Sorcerer",
-        "role": "striker"
+        "role": "striker",
+        "skillChoices": {
+          "count": 2,
+          "from": [
+            "arcana",
+            "deception",
+            "insight",
+            "intimidation",
+            "persuasion",
+            "religion"
+          ]
+        }
       },
       {
         "id": "warlock",
         "name": "Warlock",
-        "role": "striker"
+        "role": "striker",
+        "skillChoices": {
+          "count": 2,
+          "from": [
+            "arcana",
+            "deception",
+            "intimidation",
+            "history",
+            "investigation",
+            "nature",
+            "religion"
+          ]
+        }
       },
       {
         "id": "wizard",
         "name": "Wizard",
-        "role": "control"
+        "role": "control",
+        "skillChoices": {
+          "count": 2,
+          "from": [
+            "arcana",
+            "history",
+            "investigation",
+            "insight",
+            "medicine",
+            "religion"
+          ]
+        }
       }
     ],
     "backgrounds": [
@@ -385,7 +547,7 @@
           "Speed: 4 tiles a turn.",
           "Size: Medium (not used in battles yet).",
           "Darkvision: 6 tiles. Battles have no darkness yet, so it doesn\u0027t change a fight.",
-          "Resistant to fire damage: takes half.",
+          "Your chosen dragon ancestry sets your breath damage and resistance (half damage taken).",
           "Ability boosts come from your background, not your race."
         ],
         "traits": [
@@ -511,11 +673,11 @@
         "name": "Barbarian",
         "role": "Defender: stands in front and takes the hits.",
         "facts": [
-          "Hit points: 12 \u002B your CON modifier at level 1, then 7 \u002B CON modifier each level (hit die d12).",
+          "HP (d12): 12 \u002B CON modifier at level 1, then 7 \u002B CON modifier per level.",
           "Saving throws: Strength and Constitution.",
-          "Armour: light armour, medium armour and shields (not used in battles yet).",
-          "Weapons: simple weapons and martial weapons (not used in battles yet).",
-          "Skills: 2 skills from Athletics, Intimidation, Nature, Perception, Survival or Animal Handling, the first not already from your background.",
+          "Armour: light armour, medium armour and shields.",
+          "Weapons: simple weapons and martial weapons.",
+          "Choose 2 class skills in addition to background skills.",
           "Unarmoured defence: without armour, Armour Class adds your CON modifier.",
           "Rage: 3 per battle at level 4, 5 by level 10.",
           "Climbs 3 levels in one step (most climb 2).",
@@ -528,7 +690,6 @@
               "barbarian.rage",
               "barbarian.cleaving_blow"
             ],
-            "attacks": null,
             "choices": []
           },
           {
@@ -537,15 +698,21 @@
               "barbarian.reckless_attack",
               "barbarian.danger_sense"
             ],
-            "attacks": null,
-            "choices": []
+            "choices": [
+              {
+                "choose": 1,
+                "from": [
+                  "barbarian.technique_endurance",
+                  "barbarian.technique_hunter"
+                ]
+              }
+            ]
           },
           {
             "level": 3,
             "features": [
               "barbarian.savage_roar"
             ],
-            "attacks": null,
             "choices": []
           },
           {
@@ -553,7 +720,6 @@
             "features": [
               "barbarian.crushing_leap"
             ],
-            "attacks": null,
             "choices": []
           },
           {
@@ -576,7 +742,6 @@
                   "berserker.frenzy_strike",
                   "berserker.mindless_rage"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -591,7 +756,6 @@
                   "earthshaker.quake_slam",
                   "earthshaker.stone_hide"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -606,7 +770,6 @@
                   "spiritwarden.ancestral_ward",
                   "spiritwarden.ancestral_protectors"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -617,11 +780,11 @@
         "name": "Bard",
         "role": "Healer: keeps the party standing.",
         "facts": [
-          "Hit points: 8 \u002B your CON modifier at level 1, then 5 \u002B CON modifier each level (hit die d8).",
+          "HP (d8): 8 \u002B CON modifier at level 1, then 5 \u002B CON modifier per level.",
           "Saving throws: Dexterity and Charisma.",
-          "Armour: light armour (not used in battles yet).",
-          "Weapons: simple weapons, hand crossbow, longsword, rapier and shortsword (not used in battles yet).",
-          "Skills: 3 skills from Performance, Persuasion, Deception, Acrobatics, Athletics, History, Insight, Intimidation, Investigation, Nature, Perception, Religion, Sleight of Hand or Stealth, the first not already from your background.",
+          "Armour: light armour.",
+          "Weapons: simple weapons, hand crossbow, longsword, rapier and shortsword.",
+          "Choose 3 class skills in addition to background skills.",
           "Spellcasting: Charisma. Spell attacks add its modifier, and your spells\u0027 save DC is 8 \u002B proficiency \u002B its modifier.",
           "Inspiration: 3 per battle at level 4, 6 by level 10.",
           "Mana: 8 per battle at level 4, 12 by level 10.",
@@ -633,7 +796,6 @@
             "features": [
               "bard.bardic_inspiration"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 2,
@@ -662,7 +824,6 @@
               "bard.song_of_rest",
               "bard.jack_of_all_trades"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -680,7 +841,6 @@
           {
             "level": 3,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 2,
@@ -702,7 +862,6 @@
           {
             "level": 4,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -726,7 +885,6 @@
             "features": [
               "bard.font_of_inspiration"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 2,
@@ -760,7 +918,6 @@
                   "valor.combat_inspiration",
                   "valor.battle_readiness"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -775,7 +932,6 @@
                   "lore.cutting_words",
                   "lore.arcane_scholar"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -789,7 +945,6 @@
                 "features": [
                   "siren.alluring_verse"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -800,11 +955,11 @@
         "name": "Cleric",
         "role": "Healer: keeps the party standing.",
         "facts": [
-          "Hit points: 8 \u002B your CON modifier at level 1, then 5 \u002B CON modifier each level (hit die d8).",
+          "HP (d8): 8 \u002B CON modifier at level 1, then 5 \u002B CON modifier per level.",
           "Saving throws: Wisdom and Charisma.",
-          "Armour: light armour, medium armour and shields (not used in battles yet).",
-          "Weapons: simple weapons (not used in battles yet).",
-          "Skills: 2 skills from Medicine, Religion, Insight, History or Persuasion, the first not already from your background.",
+          "Armour: light armour, medium armour and shields.",
+          "Weapons: simple weapons.",
+          "Choose 2 class skills in addition to background skills.",
           "Spellcasting: Wisdom. Spell attacks add its modifier, and your spells\u0027 save DC is 8 \u002B proficiency \u002B its modifier.",
           "Devotion: 7 per battle at level 4, 16 by level 10.",
           "Starts with: mace, chain shirt, a shield."
@@ -812,8 +967,9 @@
         "levels": [
           {
             "level": 1,
-            "features": [],
-            "attacks": null,
+            "features": [
+              "cleric.steady_faith"
+            ],
             "choices": [
               {
                 "choose": 3,
@@ -845,7 +1001,6 @@
               "cleric.divine_spark",
               "cleric.turn_undead"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -865,7 +1020,6 @@
           {
             "level": 3,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -890,7 +1044,6 @@
           {
             "level": 4,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -926,7 +1079,6 @@
             "features": [
               "cleric.sear_undead"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 2,
@@ -963,7 +1115,6 @@
                 "features": [
                   "life.preserve_life"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -978,7 +1129,6 @@
                   "war.guided_strike",
                   "war.war_priest"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -992,7 +1142,6 @@
                 "features": [
                   "light.radiance_of_the_dawn"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1003,21 +1152,22 @@
         "name": "Druid",
         "role": "Control: shapes the fight with areas and conditions.",
         "facts": [
-          "Hit points: 8 \u002B your CON modifier at level 1, then 5 \u002B CON modifier each level (hit die d8).",
+          "HP (d8): 8 \u002B CON modifier at level 1, then 5 \u002B CON modifier per level.",
           "Saving throws: Intelligence and Wisdom.",
-          "Armour: light armour, medium armour and shields (not used in battles yet).",
-          "Weapons: simple weapons and scimitar (not used in battles yet).",
-          "Skills: 2 skills from Nature, Survival, Perception, Animal Handling, Arcana, Insight, Medicine or Religion, the first not already from your background.",
+          "Armour: light armour, medium armour and shields.",
+          "Weapons: simple weapons and scimitar.",
+          "Choose 2 class skills in addition to background skills.",
           "Spellcasting: Wisdom. Spell attacks add its modifier, and your spells\u0027 save DC is 8 \u002B proficiency \u002B its modifier.",
-          "Mana: 6 per battle at level 4, 11 by level 10.",
+          "Mana: 6 per battle at level 4, 12 by level 10.",
           "Wild: 2 per battle at level 4, 3 by level 10.",
           "Starts with: quarterstaff, leather armour, a shield."
         ],
         "levels": [
           {
             "level": 1,
-            "features": [],
-            "attacks": null,
+            "features": [
+              "druid.wild_shape_wolf"
+            ],
             "choices": [
               {
                 "choose": 2,
@@ -1042,10 +1192,7 @@
           },
           {
             "level": 2,
-            "features": [
-              "druid.wild_shape_wolf"
-            ],
-            "attacks": null,
+            "features": [],
             "choices": [
               {
                 "choose": 1,
@@ -1063,7 +1210,6 @@
           {
             "level": 3,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 2,
@@ -1088,7 +1234,6 @@
             "features": [
               "druid.wild_shape_bear"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -1111,7 +1256,6 @@
           {
             "level": 5,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 2,
@@ -1147,7 +1291,6 @@
                   "shapeshifter.dire_form",
                   "shapeshifter.primal_strike"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1161,7 +1304,6 @@
                 "features": [
                   "stormcaller.gale_burst"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1176,7 +1318,6 @@
                   "grovekeeper.companion",
                   "grovekeeper.bloom"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1187,11 +1328,11 @@
         "name": "Fighter",
         "role": "Defender: stands in front and takes the hits.",
         "facts": [
-          "Hit points: 10 \u002B your CON modifier at level 1, then 6 \u002B CON modifier each level (hit die d10).",
+          "HP (d10): 10 \u002B CON modifier at level 1, then 6 \u002B CON modifier per level.",
           "Saving throws: Strength and Constitution.",
-          "Armour: light armour, medium armour, heavy armour and shields (not used in battles yet).",
-          "Weapons: simple weapons and martial weapons (not used in battles yet).",
-          "Skills: 2 skills from Athletics, Perception, Intimidation, Acrobatics, Animal Handling, History, Insight, Persuasion or Survival, the first not already from your background.",
+          "Armour: light armour, medium armour, heavy armour and shields.",
+          "Weapons: simple weapons and martial weapons.",
+          "Choose 2 class skills in addition to background skills.",
           "Second wind: 1 per battle at level 4, 1 by level 10.",
           "Superiority: 2 per battle at level 4, 5 by level 10.",
           "Starts with: longsword, chain mail, a shield."
@@ -1202,7 +1343,6 @@
             "features": [
               "fighter.second_wind"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -1231,13 +1371,11 @@
             "features": [
               "fighter.action_surge"
             ],
-            "attacks": null,
             "choices": []
           },
           {
             "level": 3,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -1256,7 +1394,6 @@
           {
             "level": 4,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -1290,7 +1427,6 @@
                   "vanguard.charge",
                   "vanguard.challenge"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1305,7 +1441,6 @@
                   "weaponmaster.cleave",
                   "weaponmaster.keen_edge"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1320,7 +1455,6 @@
                   "warlord.commanders_strike",
                   "warlord.maneuvering_order"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1331,11 +1465,11 @@
         "name": "Monk",
         "role": "Striker: deals the most damage to one foe.",
         "facts": [
-          "Hit points: 8 \u002B your CON modifier at level 1, then 5 \u002B CON modifier each level (hit die d8).",
+          "HP (d8): 8 \u002B CON modifier at level 1, then 5 \u002B CON modifier per level.",
           "Saving throws: Strength and Dexterity.",
-          "Armour: none (not used in battles yet).",
-          "Weapons: simple weapons and light martial weapons (not used in battles yet).",
-          "Skills: 2 skills from Acrobatics, Stealth, Athletics, History, Insight or Religion, the first not already from your background.",
+          "Armour: none.",
+          "Weapons: simple weapons and light martial weapons.",
+          "Choose 2 class skills in addition to background skills.",
           "Spellcasting: Wisdom. Spell attacks add its modifier, and your spells\u0027 save DC is 8 \u002B proficiency \u002B its modifier.",
           "Unarmoured defence: without armour, Armour Class adds your WIS modifier.",
           "Ki: 4 per battle at level 4, 10 by level 10.",
@@ -1359,15 +1493,21 @@
               "monk.flurry_of_blows",
               "monk.step_of_the_wind"
             ],
-            "attacks": null,
-            "choices": []
+            "choices": [
+              {
+                "choose": 1,
+                "from": [
+                  "monk.technique_crane",
+                  "monk.technique_tiger"
+                ]
+              }
+            ]
           },
           {
             "level": 3,
             "features": [
               "monk.deflect_attacks"
             ],
-            "attacks": null,
             "choices": []
           },
           {
@@ -1375,7 +1515,6 @@
             "features": [
               "monk.patient_defense"
             ],
-            "attacks": null,
             "choices": []
           },
           {
@@ -1398,7 +1537,6 @@
                   "open_hand.palm_strike",
                   "open_hand.sweeping_kick"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1413,7 +1551,6 @@
                   "windstep.gale_leap",
                   "windstep.fleet_of_foot"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1428,7 +1565,6 @@
                   "iron_body.iron_skin",
                   "iron_body.mountain_stance"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1439,11 +1575,11 @@
         "name": "Paladin",
         "role": "Defender: stands in front and takes the hits.",
         "facts": [
-          "Hit points: 10 \u002B your CON modifier at level 1, then 6 \u002B CON modifier each level (hit die d10).",
+          "HP (d10): 10 \u002B CON modifier at level 1, then 6 \u002B CON modifier per level.",
           "Saving throws: Wisdom and Charisma.",
-          "Armour: light armour, medium armour, heavy armour and shields (not used in battles yet).",
-          "Weapons: simple weapons and martial weapons (not used in battles yet).",
-          "Skills: 2 skills from Athletics, Religion, Insight, Intimidation, Medicine or Persuasion, the first not already from your background.",
+          "Armour: light armour, medium armour, heavy armour and shields.",
+          "Weapons: simple weapons and martial weapons.",
+          "Choose 2 class skills in addition to background skills.",
           "Spellcasting: Charisma. Spell attacks add its modifier, and your spells\u0027 save DC is 8 \u002B proficiency \u002B its modifier.",
           "Lay on hands: 4 per battle at level 4, 10 by level 10.",
           "Oath: 4 per battle at level 4, 8 by level 10.",
@@ -1455,7 +1591,6 @@
             "features": [
               "paladin.lay_on_hands"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 2,
@@ -1475,7 +1610,6 @@
               "paladin.divine_smite",
               "paladin.smite_damage"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -1490,7 +1624,6 @@
           {
             "level": 3,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -1507,7 +1640,6 @@
           {
             "level": 4,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -1555,7 +1687,6 @@
                   "guardian.sanctuary_aegis",
                   "guardian.righteous_challenge"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1570,7 +1701,6 @@
                   "crusader.searing_smite",
                   "crusader.radiant_blades"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1585,7 +1715,6 @@
                   "avenger.vow_of_enmity",
                   "avenger.abjure_enemy"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1596,13 +1725,13 @@
         "name": "Ranger",
         "role": "Striker: deals the most damage to one foe.",
         "facts": [
-          "Hit points: 10 \u002B your CON modifier at level 1, then 6 \u002B CON modifier each level (hit die d10).",
+          "HP (d10): 10 \u002B CON modifier at level 1, then 6 \u002B CON modifier per level.",
           "Saving throws: Strength and Dexterity.",
-          "Armour: light armour, medium armour and shields (not used in battles yet).",
-          "Weapons: simple weapons and martial weapons (not used in battles yet).",
-          "Skills: 3 skills from Perception, Stealth, Survival, Animal Handling, Athletics, Insight, Investigation or Nature, the first not already from your background.",
+          "Armour: light armour, medium armour and shields.",
+          "Weapons: simple weapons and martial weapons.",
+          "Choose 3 class skills in addition to background skills.",
           "Spellcasting: Wisdom. Spell attacks add its modifier, and your spells\u0027 save DC is 8 \u002B proficiency \u002B its modifier.",
-          "Focus: 3 per battle at level 4, 5 by level 10.",
+          "Focus: 3 per battle at level 4, 7 by level 10.",
           "Starts with: longbow, studded leather."
         ],
         "levels": [
@@ -1612,7 +1741,6 @@
               "ranger.hunters_mark",
               "ranger.hunters_mark_bonus"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 2,
@@ -1630,13 +1758,11 @@
             "features": [
               "ranger.archery"
             ],
-            "attacks": null,
             "choices": []
           },
           {
             "level": 3,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -1652,7 +1778,6 @@
           {
             "level": 4,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -1696,7 +1821,6 @@
                   "sharpshooter.deadeye",
                   "sharpshooter.high_ground_mastery"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1711,7 +1835,6 @@
                   "beastmaster.companion",
                   "beastmaster.sic"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1726,7 +1849,6 @@
                   "warden.vine_snare",
                   "warden.tough_bark"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1737,11 +1859,11 @@
         "name": "Rogue",
         "role": "Striker: deals the most damage to one foe.",
         "facts": [
-          "Hit points: 8 \u002B your CON modifier at level 1, then 5 \u002B CON modifier each level (hit die d8).",
+          "HP (d8): 8 \u002B CON modifier at level 1, then 5 \u002B CON modifier per level.",
           "Saving throws: Dexterity and Intelligence.",
-          "Armour: light armour (not used in battles yet).",
-          "Weapons: simple weapons and martial weapons (not used in battles yet).",
-          "Skills: 4 skills from Stealth, Acrobatics, Perception, Sleight of Hand, Athletics, Deception, Insight, Intimidation, Investigation or Persuasion, the first not already from your background.",
+          "Armour: light armour.",
+          "Weapons: simple weapons and martial weapons.",
+          "Choose 4 class skills in addition to background skills.",
           "Edge: 3 per battle at level 4, 5 by level 10.",
           "Climbs 3 levels in one step (most climb 2).",
           "Starts with: rapier, leather armour."
@@ -1763,7 +1885,6 @@
             "features": [
               "rogue.cunning_dash"
             ],
-            "attacks": null,
             "choices": []
           },
           {
@@ -1771,13 +1892,11 @@
             "features": [
               "rogue.cunning_disengage"
             ],
-            "attacks": null,
             "choices": []
           },
           {
             "level": 4,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -1794,7 +1913,6 @@
             "features": [
               "rogue.uncanny_dodge"
             ],
-            "attacks": null,
             "choices": []
           }
         ],
@@ -1808,7 +1926,6 @@
                 "features": [
                   "shadow.shadowstep"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1823,7 +1940,6 @@
                   "trickster.caltrops",
                   "trickster.smoke_bomb"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1838,7 +1954,6 @@
                   "duelist.riposte",
                   "duelist.fancy_footwork"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -1849,11 +1964,11 @@
         "name": "Sorcerer",
         "role": "Striker: deals the most damage to one foe.",
         "facts": [
-          "Hit points: 6 \u002B your CON modifier at level 1, then 4 \u002B CON modifier each level (hit die d6).",
+          "HP (d6): 6 \u002B CON modifier at level 1, then 4 \u002B CON modifier per level.",
           "Saving throws: Constitution and Charisma.",
-          "Armour: none (not used in battles yet).",
-          "Weapons: simple weapons (not used in battles yet).",
-          "Skills: 2 skills from Arcana, Deception, Insight, Intimidation, Persuasion or Religion, the first not already from your background.",
+          "Armour: none.",
+          "Weapons: simple weapons.",
+          "Choose 2 class skills in addition to background skills.",
           "Spellcasting: Charisma. Spell attacks add its modifier, and your spells\u0027 save DC is 8 \u002B proficiency \u002B its modifier.",
           "Mana: 6 per battle at level 4, 8 by level 10.",
           "Sorcery: 2 per battle at level 4, 5 by level 10.",
@@ -1865,7 +1980,6 @@
             "features": [
               "sorcerer.innate_sorcery"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 4,
@@ -1897,7 +2011,6 @@
               "sorcerer.font_of_magic_mana",
               "sorcerer.font_of_magic_sorcery"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 2,
@@ -1924,7 +2037,6 @@
           {
             "level": 3,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -1947,7 +2059,6 @@
           {
             "level": 4,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -1981,7 +2092,6 @@
           {
             "level": 5,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -2018,7 +2128,6 @@
                   "draconic.dragon_scales",
                   "draconic.dragon_breath"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -2033,7 +2142,6 @@
                   "chaos.tides_of_chaos",
                   "chaos.wild_surge"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -2047,7 +2155,6 @@
                 "features": [
                   "runeborn.ember_rune"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -2058,11 +2165,11 @@
         "name": "Warlock",
         "role": "Striker: deals the most damage to one foe.",
         "facts": [
-          "Hit points: 8 \u002B your CON modifier at level 1, then 5 \u002B CON modifier each level (hit die d8).",
+          "HP (d8): 8 \u002B CON modifier at level 1, then 5 \u002B CON modifier per level.",
           "Saving throws: Wisdom and Charisma.",
-          "Armour: light armour (not used in battles yet).",
-          "Weapons: simple weapons (not used in battles yet).",
-          "Skills: 2 skills from Arcana, Deception, Intimidation, History, Investigation, Nature or Religion, the first not already from your background.",
+          "Armour: light armour.",
+          "Weapons: simple weapons.",
+          "Choose 2 class skills in addition to background skills.",
           "Spellcasting: Charisma. Spell attacks add its modifier, and your spells\u0027 save DC is 8 \u002B proficiency \u002B its modifier.",
           "Pact: 2 per battle at level 4, 4 by level 10.",
           "Starts with: quarterstaff, leather armour."
@@ -2076,7 +2183,6 @@
               "warlock.hex",
               "warlock.hex_damage"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -2098,8 +2204,9 @@
           },
           {
             "level": 2,
-            "features": [],
-            "attacks": null,
+            "features": [
+              "warlock.pact_resolve"
+            ],
             "choices": [
               {
                 "choose": 2,
@@ -2115,7 +2222,6 @@
           {
             "level": 3,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -2135,7 +2241,6 @@
           {
             "level": 4,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -2155,7 +2260,6 @@
           {
             "level": 5,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -2198,7 +2302,6 @@
                   "hexblade.hexblades_curse",
                   "hexblade.hex_warrior"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -2213,7 +2316,6 @@
                   "fiendbound.companion",
                   "fiendbound.dark_ones_blessing"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -2228,7 +2330,6 @@
                   "void.rift_step",
                   "void.gravitational_pull"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -2239,11 +2340,11 @@
         "name": "Wizard",
         "role": "Control: shapes the fight with areas and conditions.",
         "facts": [
-          "Hit points: 6 \u002B your CON modifier at level 1, then 4 \u002B CON modifier each level (hit die d6).",
+          "HP (d6): 6 \u002B CON modifier at level 1, then 4 \u002B CON modifier per level.",
           "Saving throws: Intelligence and Wisdom.",
-          "Armour: none (not used in battles yet).",
-          "Weapons: simple weapons (not used in battles yet).",
-          "Skills: 2 skills from Arcana, History, Investigation, Insight, Medicine or Religion, the first not already from your background.",
+          "Armour: none.",
+          "Weapons: simple weapons.",
+          "Choose 2 class skills in addition to background skills.",
           "Spellcasting: Intelligence. Spell attacks add its modifier, and your spells\u0027 save DC is 8 \u002B proficiency \u002B its modifier.",
           "Mana: 10 per battle at level 4, 16 by level 10.",
           "Starts with: quarterstaff."
@@ -2254,7 +2355,6 @@
             "features": [
               "wizard.arcane_recovery"
             ],
-            "attacks": null,
             "choices": [
               {
                 "choose": 3,
@@ -2286,7 +2386,6 @@
           {
             "level": 2,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -2307,7 +2406,6 @@
           {
             "level": 3,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -2335,7 +2433,6 @@
           {
             "level": 4,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 1,
@@ -2374,7 +2471,6 @@
           {
             "level": 5,
             "features": [],
-            "attacks": null,
             "choices": [
               {
                 "choose": 2,
@@ -2417,7 +2513,6 @@
                 "features": [
                   "evoker.sculpted_nova"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -2432,7 +2527,6 @@
                   "chronomancer.time_shift",
                   "chronomancer.temporal_awareness"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -2447,7 +2541,6 @@
                   "geomancer.raise_earth",
                   "geomancer.sink_earth"
                 ],
-                "attacks": null,
                 "choices": []
               }
             ]
@@ -2470,7 +2563,8 @@
         "skills": [
           "insight",
           "religion"
-        ]
+        ],
+        "hook": "You were raised in the Church of the Hearth. You have recited the Gift of the Flame a thousand times. Mother Aubrine wrote to you herself, asking you to come home to Emberwick."
       },
       "criminal": {
         "name": "Criminal",
@@ -2486,7 +2580,8 @@
         "skills": [
           "sleight_of_hand",
           "stealth"
-        ]
+        ],
+        "hook": "You ran with the river smugglers once. Rook remembers you, and remembers that you still owe the Ash Market for a job that went wrong."
       },
       "entertainer": {
         "name": "Entertainer",
@@ -2502,7 +2597,8 @@
         "skills": [
           "acrobatics",
           "performance"
-        ]
+        ],
+        "hook": "You learned your trade from Lark, the last songkeeper, who taught you the Warden songs and then vanished."
       },
       "folk_hero": {
         "name": "Folk Hero",
@@ -2518,7 +2614,8 @@
         "skills": [
           "animal_handling",
           "survival"
-        ]
+        ],
+        "hook": "You stood up for Emberwick once, and the town still tells the story. Now the town is going hungry, and they\u0027re looking at you again."
       },
       "guild_artisan": {
         "name": "Guild Artisan",
@@ -2534,7 +2631,8 @@
         "skills": [
           "insight",
           "persuasion"
-        ]
+        ],
+        "hook": "Tobin Fell taught you your craft at his ember-forge. His forge is going cold, and so is yours."
       },
       "hermit": {
         "name": "Hermit",
@@ -2550,7 +2648,8 @@
         "skills": [
           "medicine",
           "religion"
-        ]
+        ],
+        "hook": "You lived alone for years on the burned bank near Old Maud, and never once used ember-fire. Your memory is the sharpest in the Vale."
       },
       "noble": {
         "name": "Noble",
@@ -2566,7 +2665,8 @@
         "skills": [
           "history",
           "persuasion"
-        ]
+        ],
+        "hook": "Your family is minor gentry that owes everything to the Marrowbys. Lady Celandine has asked you, personally, to make sure the adventurers don\u0027t upset the town\u0027s arrangements."
       },
       "outlander": {
         "name": "Outlander",
@@ -2582,7 +2682,8 @@
         "skills": [
           "athletics",
           "survival"
-        ]
+        ],
+        "hook": "You weren\u0027t born in the Vale. You came over the Greywall as a child with no memory of the crossing, and you have always dreamed of a fire."
       },
       "sage": {
         "name": "Sage",
@@ -2598,7 +2699,8 @@
         "skills": [
           "arcana",
           "history"
-        ]
+        ],
+        "hook": "You came to Emberwick to study the ember under the ford. You\u0027ve noticed gaps in your own notes, in your own handwriting, about things you don\u0027t remember."
       },
       "sailor": {
         "name": "Sailor",
@@ -2614,7 +2716,8 @@
         "skills": [
           "athletics",
           "perception"
-        ]
+        ],
+        "hook": "You worked the river boats from Emberwick\u0027s docks. You\u0027ve seen what moves at night under the Ash Market\u0027s lanterns."
       },
       "soldier": {
         "name": "Soldier",
@@ -2630,7 +2733,8 @@
         "skills": [
           "athletics",
           "intimidation"
-        ]
+        ],
+        "hook": "You served in the ford garrison under Dagna Holt. You were on the bridge the day the goblins took it, and you lived."
       },
       "urchin": {
         "name": "Urchin",
@@ -2646,7 +2750,8 @@
         "skills": [
           "sleight_of_hand",
           "stealth"
-        ]
+        ],
+        "hook": "You grew up on Emberwick\u0027s streets with Pip, and you look out for her. Lately she\u0027s been remembering things that frighten you both."
       }
     },
     "features": {
@@ -2725,6 +2830,20 @@
           "Once per battle"
         ],
         "text": "Wis save, self, burst 2: target is Frightened for 1 round; taunts target for 1 round"
+      },
+      "barbarian.technique_endurance": {
+        "name": "Technique endurance",
+        "tags": [
+          "Always on"
+        ],
+        "text": "\u002B4 max HP"
+      },
+      "barbarian.technique_hunter": {
+        "name": "Technique hunter",
+        "tags": [
+          "Always on"
+        ],
+        "text": "\u002B1 Move"
       },
       "bard.bardic_inspiration": {
         "name": "Bardic Inspiration",
@@ -3148,6 +3267,13 @@
         ],
         "text": "Spell attack, 6 tiles: 1d8 \u002B casting modifier force"
       },
+      "cleric.steady_faith": {
+        "name": "Steady faith",
+        "tags": [
+          "Always on"
+        ],
+        "text": "\u002B1 Wis saves"
+      },
       "cleric.toll_the_dead": {
         "name": "Toll the Dead",
         "tags": [
@@ -3206,7 +3332,7 @@
           "Action",
           "2 uses per battle"
         ],
-        "text": "Dex save, self, cone 3: 1d10 fire; half damage on a save"
+        "text": "Dex save, self, cone 3: 1d10 fire; half damage on a save Fire is the default; choosing another ancestry changes the damage type."
       },
       "druid.barkskin": {
         "name": "Barkskin",
@@ -3234,7 +3360,7 @@
           "3 mana",
           "Concentration"
         ],
-        "text": "4 tiles: summons 2 \u00D7 wolf while you concentrate"
+        "text": "4 tiles: summons 2 \u00D7 summon wolf while you concentrate"
       },
       "druid.cure_wounds": {
         "name": "Cure Wounds",
@@ -3378,7 +3504,7 @@
           "Bonus action",
           "1 wild"
         ],
-        "text": "Self: transforms into a bear"
+        "text": "Self: transforms into a form bear"
       },
       "druid.wild_shape_wolf": {
         "name": "Wild Shape: Wolf",
@@ -3386,7 +3512,7 @@
           "Bonus action",
           "1 wild"
         ],
-        "text": "Self: transforms into a wolf"
+        "text": "Self: transforms into a form wolf"
       },
       "duelist.fancy_footwork": {
         "name": "Fancy footwork",
@@ -3746,6 +3872,20 @@
         ],
         "text": "Weapon attack, weapon range: 1d8 \u002B DEX modifier bludgeoning; if not the target is Stunned, Con save (target is Stunned for 1 round). With more than one attack, these bonuses and riders apply until the first hit; the rest are plain hits \u2014 Game balance: spend 2 Ki for the stunning rider, which applies on the first hit only; later attacks keep the unarmed strike damage."
       },
+      "monk.technique_crane": {
+        "name": "Technique crane",
+        "tags": [
+          "Always on"
+        ],
+        "text": "\u002B1 AC"
+      },
+      "monk.technique_tiger": {
+        "name": "Technique tiger",
+        "tags": [
+          "Always on"
+        ],
+        "text": "\u002B1 weapon damage"
+      },
       "monk.unarmed_strike": {
         "name": "Unarmed Strike",
         "tags": [
@@ -4060,7 +4200,7 @@
           "Bonus action",
           "1 wild"
         ],
-        "text": "Self: transforms into a dire wolf"
+        "text": "Self: transforms into a form dire wolf"
       },
       "shapeshifter.primal_strike": {
         "name": "Primal strike",
@@ -4608,6 +4748,13 @@
         ],
         "text": "At the start of each round, if the round is even, on yourself: target gains 1 pact"
       },
+      "warlock.pact_resolve": {
+        "name": "Pact resolve",
+        "tags": [
+          "Always on"
+        ],
+        "text": "\u002B1 Con saves"
+      },
       "warlock.poison_spray": {
         "name": "Poison Spray",
         "tags": [
@@ -5058,7 +5205,7 @@
         "name": "Strength",
         "drives": [
           "Its modifier is (score \u2212 10) \u00F7 2, rounded down: 8 is \u22121, 10 is \u002B0, 14 is \u002B2, 20 is \u002B5.",
-          "Attack and damage rolls with battleaxe, club, flail, glaive, greataxe, greatclub, greatsword, halberd, handaxe, javelin, lance, light hammer, longsword, mace, maul, morningstar, pike, quarterstaff, sickle, spear, trident, war pick and warhammer.",
+          "Attack and damage rolls with battleaxe, club, flail, glaive, greataxe, greatclub, greatsword, halberd, handaxe, javelin, lance, light hammer, longsword, longsword plus one, mace, maul, morningstar, pike, quarterstaff, quarterstaff plus one, sickle, spear, trident, war pick and warhammer.",
           "Finesse weapons (dagger, dart, rapier, scimitar, shortsword and whip) use whichever of STR and DEX is higher.",
           "STR saving throws, against effects that call for one; proficient for a Barbarian, Fighter, Monk or Ranger.",
           "Skill checks in the story: Athletics."
@@ -5068,7 +5215,7 @@
         "name": "Dexterity",
         "drives": [
           "Its modifier is (score \u2212 10) \u00F7 2, rounded down: 8 is \u22121, 10 is \u002B0, 14 is \u002B2, 20 is \u002B5.",
-          "Attack and damage rolls with hand crossbow, heavy crossbow, light crossbow, longbow, shortbow and sling.",
+          "Attack and damage rolls with hand crossbow, heavy crossbow, light crossbow, longbow, shortbow, shortbow plus one and sling.",
           "Finesse weapons (dagger, dart, rapier, scimitar, shortsword and whip) use whichever of STR and DEX is higher.",
           "Armour Class: all of the modifier in light armour or none, at most \u002B2 in medium, none in heavy.",
           "Initiative: 10 \u002B the modifier decides who acts first (heavy armour takes 2).",

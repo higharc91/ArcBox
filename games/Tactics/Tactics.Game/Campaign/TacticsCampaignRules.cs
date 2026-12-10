@@ -70,8 +70,8 @@ public sealed class TacticsCampaignRules(Lazy<RulesPack> pack) : ICampaignRules
         object? options = creating
             ? new
             {
-                races = rules.Races.Values.Select(r => new { id = r.Id, name = r.Name }),
-                classes = rules.Classes.Values.Select(c => new { id = c.Id, name = c.Name, role = c.Role }),
+                races = rules.Races.Values.Select(r => new { id = r.Id, name = r.Name, extraSkills = r.ExtraSkills }),
+                classes = rules.Classes.Values.Select(c => new { id = c.Id, name = c.Name, role = c.Role, skillChoices = c.SkillChoices }),
                 backgrounds = rules.Backgrounds.Values.Select(b => new { id = b.Id, name = b.Name, boosts = b.Boosts }),
                 pointBuy = CharacterRules.PointBuy,
                 colors = Colors(mine?.Color ?? NewMemberColor(doc, info, member), info.Members
@@ -85,7 +85,7 @@ public sealed class TacticsCampaignRules(Lazy<RulesPack> pack) : ICampaignRules
             creating ? rules.Races.Values : rules.Races.Values.Where(r => r.Id == own!.Race),
             creating ? rules.Classes.Values : rules.Classes.Values.Where(c => c.Id == own!.Class),
             creating ? rules.Backgrounds.Values : rules.Backgrounds.Values.Where(b => b.Id == own!.Background),
-            own?.Level ?? doc.PartyLevel, rules, own?.Class);
+            own?.Level ?? doc.PartyLevel, rules, own?.Class, own?.DragonAncestry);
         var view = JsonSerializer.SerializeToNode(new
         {
             level = doc.PartyLevel, completed = doc.Completed, party,
@@ -165,6 +165,33 @@ public sealed class TacticsCampaignRules(Lazy<RulesPack> pack) : ICampaignRules
                 id, trinket.Name, trinket.Text, trinket.Rarity, @class = trinket.Class,
                 className = rules.Classes[trinket.Class].Name, active = trinket.ActiveFor(c),
             }, ArcJson.Options);
+        if (c.Level >= 4 && BuildChoices.Feats(rules).Any())
+        {
+            view["feats"] = JsonSerializer.SerializeToNode(c.Feats.IsDefault ? [] : c.Feats, ArcJson.Options);
+            view["featChoices"] = JsonSerializer.SerializeToNode(BuildChoices.Feats(rules).Select(id => Option(id, c.Level, rules)), ArcJson.Options);
+        }
+        if (!c.ClassSkills.IsDefault) view["classSkills"] = JsonSerializer.SerializeToNode(c.ClassSkills, ArcJson.Options);
+        if (c.Race == "dragonborn") view["ancestry"] = c.DragonAncestry ?? "fire";
+        if (rules.Items.Values.Any(i => i.Equipment is not null))
+        {
+            var inventory = EquipmentRules.ClaimStarting(c, rules);
+            view["equipment"] = JsonSerializer.SerializeToNode(new
+            {
+                weapon = c.Weapon, armor = c.Armor, shield = c.Shield,
+                items = inventory.Bag.Where(s => s.Count > 0 && rules.Items[s.Item].Equipment is not null).Select(s =>
+                {
+                    var item = rules.Items[s.Item]; var gear = item.Equipment!;
+                    return new { id = item.Id.Value, item.Name, slot = gear.Weapon is not null ? "weapon" : gear.Armor is not null ? "armor" : "shield",
+                        can = EquipmentRules.Proficient(c, gear, rules), equipped = EquipmentRules.Reserved(c, item), detail = EquipmentRules.Describe(item, rules) };
+                }),
+            }, ArcJson.Options);
+        }
+        if (CompanionNames.Monster(c, rules) is { } monster)
+            view["companion"] = JsonSerializer.SerializeToNode(new
+            {
+                monster, name = c.CompanionName ?? rules.Monsters[monster].Name,
+                defaultName = rules.Monsters[monster].Name, suggestions = CompanionNames.Suggestions(monster),
+            }, ArcJson.Options);
         return view;
     }
 
@@ -217,8 +244,16 @@ public sealed class TacticsCampaignRules(Lazy<RulesPack> pack) : ICampaignRules
                         foreach (var p in s.EnumerateObject())
                             if (ParseStat(p.Name) is { } stat && p.Value.TryGetInt32(out var v))
                                 scores[stat] = v;
+                    IReadOnlyList<string>? classSkills = null;
+                    if (data.TryGetProperty("skills", out var skillList))
+                    {
+                        if (skillList.ValueKind != JsonValueKind.Array || skillList.EnumerateArray().Any(e => e.ValueKind != JsonValueKind.String))
+                            return new(null, "Choose your class skills.");
+                        classSkills = skillList.EnumerateArray().Select(e => e.GetString()!).ToArray();
+                    }
+                    var ancestry = data.TryGetProperty("ancestry", out var ancestryValue) && ancestryValue.ValueKind != JsonValueKind.Null ? Str(data, "ancestry") : null;
                     result = CharacterRules.Create(name, Str(data, "race"), Str(data, "class"), Str(data, "background"), scores,
-                        doc.PartyLevel, rules);
+                        doc.PartyLevel, rules, classSkills, ancestry);
                     if (data.TryGetProperty("color", out _))
                     {
                         if (PlayerColors.Readable(Str(data, "color")) is not { } picked)
@@ -250,6 +285,29 @@ public sealed class TacticsCampaignRules(Lazy<RulesPack> pack) : ICampaignRules
                     break;
                 case "chooseSubclass" when mine is not null:
                     result = CharacterRules.ChooseSubclass(mine.Character, Str(data, "subclass"), rules);
+                    if (result.Character is { } chosenCharacter)
+                    {
+                        var named = CompanionNames.Normalize(Str(data, "companionName"));
+                        if (named.Problem is not null) return new(null, named.Problem);
+                        result = (chosenCharacter with { CompanionName = CompanionNames.Monster(chosenCharacter, rules) is null ? null : named.Name }, null);
+                    }
+                    break;
+                case "nameCompanion" when mine is not null:
+                    if (doc.Battle is not null) return new(null, "Name your companion outside a battle.");
+                    if (data.TryGetProperty("member", out var target) && target.GetString() != member.Value)
+                        return new(null, "Only you can name your companion.");
+                    if (CompanionNames.Monster(mine.Character, rules) is null) return new(null, "Your subclass has no companion.");
+                    var normalized = CompanionNames.Normalize(Str(data, "name"));
+                    if (normalized.Problem is not null) return new(null, normalized.Problem);
+                    result = (mine.Character with { CompanionName = normalized.Name }, null);
+                    break;
+                case "equip" when mine is not null:
+                    if (doc.Battle is not null) return new(null, "Change equipment outside a battle.");
+                    result = EquipmentRules.Equip(mine.Character, Str(data, "slot"), Str(data, "item"), rules);
+                    break;
+                case "chooseFeat" when mine is not null:
+                    if (doc.Battle is not null) return new(null, "Choose feats outside a battle.");
+                    result = CharacterRules.ChooseFeat(mine.Character, Str(data, "feat"), rules);
                     break;
                 case "spendIncrease" when mine is not null:
                     var stats = data.TryGetProperty("stats", out var st) && st.ValueKind == JsonValueKind.Array
@@ -271,7 +329,7 @@ public sealed class TacticsCampaignRules(Lazy<RulesPack> pack) : ICampaignRules
                 : type == "createCharacter"
                     // Every remake keeps the existing inventory, injuries and purse. Starting kits are granted only
                     // on first creation, so selling a kit then remaking cannot refill it. Only post-battle remakes use the free one.
-                    ? mine with { Character = character with { Injuries = mine.Character.Injuries, Bag = mine.Character.Bag, Trinket = mine.Character.Trinket }, Remade = mine.Remade || mine.HasFought }
+                    ? mine with { Character = character with { Injuries = mine.Character.Injuries, Bag = mine.Character.Bag, Trinket = mine.Character.Trinket, EquipmentClaimed = mine.Character.EquipmentClaimed }, Remade = mine.Remade || mine.HasFought }
                     : mine with { Character = character };
             if (color is not null)
                 record = record with { Color = color };

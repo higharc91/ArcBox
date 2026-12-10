@@ -17648,5 +17648,11 @@
   },
   "pending": [],
   "notes": "Distinct structural forms retain their original authored art instead of losing riders, ribs, crystals or other identifying features.",
-  "scalePolicy": "Reviewed beside the 36-world-pixel human fighter. Species scales are shared by every facing and action. Giant species remain larger; ordinary wildlife does not use giant proportions."
+  "scalePolicy": "Reviewed beside the 36-world-pixel human fighter. Species scales are shared by every facing and action. Giant species remain larger; ordinary wildlife does not use giant proportions.",
+  "animations": [
+    "attack",
+    "roar",
+    "shake",
+    "shout"
+  ]
 }

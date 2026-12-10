@@ -1139,3 +1139,14 @@ body:has(.screen[data-game="tactics"]), body:has(.tx-portal) {
   .tx-muster .tx-classes, .tx-portal .tx-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .tx-hp-text .tx-sheet { text-align: left; font: 400 16px/1.5 var(--wf-sans); color: var(--wf-ink); }
+
+.tx-opt.has-companion { flex-wrap: wrap; }
+.tx-opt.has-companion > .tx-block { flex-basis: 100%; min-width: 0; padding: 12px; box-sizing: border-box; }
+.tx-companion-input { display: block; width: 100%; min-width: 0; box-sizing: border-box; min-height: 48px; font: inherit; }
+.tx-equipment-slot { display: block; margin-block: 12px; min-width: 0; }
+.tx-equipment-slot select { max-width: 100%; }
+.tx-background-hook, .tx-background-secret { line-height: 1.5; overflow-wrap: anywhere; }
+.tx-background-hook { padding: 12px; border-left: 3px solid currentColor; }
+.tx-personal-credit { display: block; font-weight: 700; line-height: 1.4; }
+.tx-class-skills { min-width: 0; border: 1px solid var(--wf-line); border-radius: var(--wf-radius); padding: 12px; margin-block: 16px; }
+.tx-class-skills .tx-pick { min-height: 48px; }

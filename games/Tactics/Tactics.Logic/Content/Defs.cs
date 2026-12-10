@@ -363,7 +363,8 @@ public sealed record RaceDef(string Id, string Name, string Size, int Move,
 /// </summary>
 public sealed record BackgroundDef(string Id, string Name, ImmutableSortedDictionary<Stat, int> Boosts, ImmutableArray<string> Skills,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Trinket = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Replaces = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Replaces = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Hook = null);
 
 /// <summary>
 /// A boss phase: the abilities and passives the monster gains when an encounter trigger's <c>phase</c> action says so (spec
@@ -405,10 +406,13 @@ public sealed record MonsterDef(string Id, string Name, string Cr, int Xp, Immut
 /// A consumable item (<c>items.json</c>): using it runs the ability <see cref="Use"/>. <see cref="Tags"/> such as
 /// <c>"healing"</c> guide the AI. <see cref="Replaces"/> lets a later pack override an id.
 /// </summary>
-public sealed record ItemDef(ItemId Id, string Name, AbilityId Use,
+public sealed record EquipmentDef(string? Weapon = null, string? Armor = null, bool Shield = false);
+
+public sealed record ItemDef(ItemId Id, string Name, AbilityId? Use,
     [property: JsonConverter(typeof(OrdinalJsonConverter))] ImmutableSortedSet<string> Tags,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ItemId? Replaces = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Price = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Price = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] EquipmentDef? Equipment = null);
 
 /// <summary>
 /// A suit of armour (<c>armor.json</c>): its <see cref="Kind"/> caps the DEX bonus (light: none, medium: +2, heavy: DEX
