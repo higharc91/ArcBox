@@ -76,7 +76,9 @@
         "natural"
       ]
     },
-    "abilities": [],
+    "abilities": [
+      "river_slime.slip"
+    ],
     "passives": [],
     "resist": [
       "acid",
@@ -118,7 +120,9 @@
         "natural"
       ]
     },
-    "abilities": [],
+    "abilities": [
+      "river_slime.slip"
+    ],
     "passives": [],
     "resist": [
       "acid",
@@ -160,7 +164,9 @@
         "light"
       ]
     },
-    "abilities": [],
+    "abilities": [
+      "kobold.dirty_trick"
+    ],
     "passives": [],
     "tags": [
       "humanoid",
@@ -200,7 +206,9 @@
         "light"
       ]
     },
-    "abilities": [],
+    "abilities": [
+      "kobold.dirty_trick"
+    ],
     "passives": [],
     "tags": [
       "humanoid",
@@ -274,7 +282,7 @@
     "ac": 12,
     "weapon": {
       "id": "tusk",
-      "damage": "1d10+1",
+      "damage": "1d10+2",
       "damageType": "slashing",
       "stat": "str",
       "finesse": false,
@@ -326,7 +334,9 @@
         "natural"
       ]
     },
-    "abilities": [],
+    "abilities": [
+      "hollow_bat.dart"
+    ],
     "passives": [],
     "skills": [
       "perception"
@@ -368,7 +378,9 @@
         "natural"
       ]
     },
-    "abilities": [],
+    "abilities": [
+      "hollow_bat.dart"
+    ],
     "passives": [],
     "skills": [
       "perception"
@@ -397,7 +409,7 @@
     "armor": "Light",
     "weapon": {
       "id": "dagger",
-      "damage": "1d8+7",
+      "damage": "1d8+13",
       "damageType": "piercing",
       "stat": "dex",
       "finesse": true,
@@ -409,7 +421,9 @@
         "light"
       ]
     },
-    "abilities": [],
+    "abilities": [
+      "kobold.dirty_trick"
+    ],
     "passives": [],
     "tags": [
       "humanoid",
@@ -438,7 +452,7 @@
     "armor": "Light",
     "weapon": {
       "id": "sling",
-      "damage": "1d6+7",
+      "damage": "1d6+13",
       "damageType": "bludgeoning",
       "stat": "dex",
       "finesse": false,
@@ -449,7 +463,9 @@
         "simple"
       ]
     },
-    "abilities": [],
+    "abilities": [
+      "kobold.dirty_trick"
+    ],
     "passives": [],
     "skills": [
       "stealth"
@@ -509,7 +525,7 @@
       "ashmaw"
     ],
     "aiProfile": "ashmaw",
-    "sprite": "monsters.ashmaw",
+    "sprite": "creatures.ashmaw_bounty",
     "resources": {
       "roar": 1
     },
@@ -574,7 +590,7 @@
       "ashmaw"
     ],
     "aiProfile": "ashmaw",
-    "sprite": "monsters.ashmaw",
+    "sprite": "creatures.ashmaw_bounty",
     "resources": {
       "roar": 1
     },
@@ -639,7 +655,7 @@
       "ashmaw"
     ],
     "aiProfile": "ashmaw",
-    "sprite": "monsters.ashmaw",
+    "sprite": "creatures.ashmaw_bounty",
     "resources": {
       "roar": 1
     },
@@ -784,7 +800,7 @@
       "grisk"
     ],
     "aiProfile": "brute",
-    "sprite": "monsters.kobold_foreman",
+    "sprite": "creatures.grisk_bounty",
     "level": 2,
     "resources": {}
   },
@@ -869,7 +885,9 @@
         "light"
       ]
     },
-    "abilities": [],
+    "abilities": [
+      "kobold.dirty_trick"
+    ],
     "passives": [],
     "tags": [
       "humanoid",

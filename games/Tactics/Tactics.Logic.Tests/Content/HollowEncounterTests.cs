@@ -88,7 +88,7 @@ public sealed class HollowEncounterTests
             var setup = Encounters.Setup("hollow_lair", BasePackTests.Party(size, Rules), Difficulty.Normal, Rules);
             var boss = Assert.Single(setup.Units, u => u.Sheet.Side == Side.Enemy);
             Assert.Equal(new UnitId("ashmaw"), boss.Id);
-            Assert.Equal("monsters.ashmaw", boss.Sheet.Sprite);
+            Assert.Equal(Rules.MonsterSheet("ashmaw", 2)?.Sprite, boss.Sheet.Sprite);
             Assert.Contains("ashmaw", boss.Sheet.Tags);
             Assert.Contains(Maul(size), boss.Sheet.Abilities);
             Assert.InRange(boss.Sheet.Ac - previousAc, 0, 1);
