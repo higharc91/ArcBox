@@ -19,7 +19,8 @@
     "harpy": "The existing harpy atlas has no authored harpy voice; do not substitute a humanoid or animal voice.",
     "hookbeak": "The existing hookbeak atlas has no authored hookbeak call; no new audio is generated.",
     "scorpion": "The existing scorpion atlas has no authored scorpion sound; retain silence.",
-    "wisp": "The existing wisp atlas has no authored wisp sound; retain silence."
+    "wisp": "The existing wisp atlas has no authored wisp sound; retain silence.",
+    "bandit_roamer_gang_size6": "Shares bandit_roamer_gang's existing silent humanoid family; its attack, hurt and death grunts remain unrecorded."
   },
   "borrowed": {
     "boar": "Dedicated boar family is silent; currently borrows bear and needs boar attack, hurt and death grunts.",
@@ -32,6 +33,7 @@
     "hound": "Dedicated hound family is silent; currently borrows wolf and needs hound attack, hurt and death calls.",
     "ivo_rime": "Dedicated Ivo family is silent; currently borrows undead through the necromancer sprite and needs Ivo attack, hurt and death voice.",
     "vorga": "Dedicated Vorga family is silent; currently borrows goblin through the goblin spear sprite and needs Vorga attack, hurt and death voice.",
-    "warg": "Uses the existing wolf attack, hurt and death family for this wolf-like creature; no new audio."
+    "warg": "Uses the existing wolf attack, hurt and death family for this wolf-like creature; no new audio.",
+    "boar_roamer_sounder_size6": "Size-six sounder keeps the existing boar/bear fallback; dedicated boar attack, hurt and death grunts remain unrecorded."
   }
 }

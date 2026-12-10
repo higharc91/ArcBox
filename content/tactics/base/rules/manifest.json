@@ -102,6 +102,10 @@
     "monsters/player_forms.json",
     "monsters/bestiary.json",
     "abilities/bestiary.json",
-    "abilities/equipment.json"
-  , "abilities/build-choices.json", "abilities/feats.json"]
+    "abilities/equipment.json",
+    "abilities/build-choices.json",
+    "abilities/feats.json",
+    "monsters/party-size.json",
+    "abilities/party-size.json"
+  ]
 }
