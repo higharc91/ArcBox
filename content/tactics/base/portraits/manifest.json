@@ -488,12 +488,7 @@
       "surprised": "hermit_surprised.png"
     },
     "stranger": {
-      "idle": "stranger_idle.png",
-      "hurt": "stranger_hurt.png",
-      "happy": "stranger_happy.png",
-      "angry": "stranger_angry.png",
-      "sad": "stranger_sad.png",
-      "surprised": "stranger_surprised.png"
+      "idle": "stranger_idle.png"
     },
     "minstrel": {
       "idle": "lark_idle.png",
@@ -1304,12 +1299,7 @@
     "skeleton_refresh_surprised.png",
     "skeleton_sad.png",
     "skeleton_surprised.png",
-    "stranger_angry.png",
-    "stranger_happy.png",
-    "stranger_hurt.png",
     "stranger_idle.png",
-    "stranger_sad.png",
-    "stranger_surprised.png",
     "tamsin_angry.png",
     "tamsin_happy.png",
     "tamsin_hurt.png",
@@ -1346,13 +1336,15 @@
     "grisk",
     "kobold",
     "kobold_foreman",
-    "kobold_slinger"
+    "kobold_slinger",
+    "stranger"
   ],
   "singleMoodNotes": {
     "ashmaw": "The standalone Ashmaw portrait has one authored expression; dialogue moods use the existing idle fallback.",
     "grisk": "The standalone Grisk portrait has one authored expression; dialogue moods use the existing idle fallback.",
     "kobold_foreman": "Legacy Grisk portrait alias; retains the same single authored expression as grisk.",
     "kobold": "The retained kobold portrait uses one authored image for every mood.",
-    "kobold_slinger": "The retained kobold slinger portrait uses one authored image for every mood."
+    "kobold_slinger": "The retained kobold slinger portrait uses one authored image for every mood.",
+    "stranger": "The opaque mask has one authored expression; other moods use the idle portrait."
   }
 }

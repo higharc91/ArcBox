@@ -210,7 +210,7 @@ class ManifestCrosscheckTests(unittest.TestCase):
     def test_character_layer_aliases_are_resolvable_and_no_duplicate_bytes_ship(self):
         manifest = json.loads((BASE / "characters/manifest.json").read_text())
         aliases = manifest["layerAliases"]
-        self.assertEqual(165, len(aliases))
+        self.assertEqual(168, len(aliases))
         for source, target in aliases.items():
             self.assertNotIn(target, aliases, "Aliases must resolve in one hop")
             self.assertFalse((BASE / "characters" / source).exists())

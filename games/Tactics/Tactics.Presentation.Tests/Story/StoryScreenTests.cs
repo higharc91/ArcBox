@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Text.Json;
 using Tactics.Game;
 using Tactics.Logic;
 using Tactics.Presentation.Board;
@@ -66,6 +67,8 @@ public sealed class StoryScreenTests
     [Fact]
     public void Every_speaker_in_the_lore_has_a_face_in_every_mood_they_speak_in()
     {
+        using var manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(Pack.Root, "portraits", "manifest.json")));
+        var singleMood = manifest.RootElement.GetProperty("singleMood").EnumerateArray().Select(entry => entry.GetString()).ToHashSet();
         var speakers = 0;
         foreach (var (_, line) in AllLines())
         {
@@ -77,8 +80,8 @@ public sealed class StoryScreenTests
                 continue;
             }
             Assert.True(face is not null, $"{line.Id}: {line.Speaker} has no portrait");
-            // Named aliases may share a preset's face; still require the authored mood, not idle fallback.
-            Assert.EndsWith($"_{view.Mood}.png", face.Path);
+            var expectedMood = singleMood.Contains(view.Portrait) ? "idle" : view.Mood;
+            Assert.EndsWith($"_{expectedMood}.png", face.Path);
             Assert.True(File.Exists(Path.Combine(Pack.Root, face.Path)), face.Path);
             Assert.True(File.Exists(Path.Combine(Pack.Root, face.Backdrop)), face.Backdrop);
             speakers++;

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import shutil
 from dataclasses import replace
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
@@ -28,6 +29,9 @@ SIZE = CROP * SCALE
 SKIP = ("weapon", "offhand")             # held items crowd the frame
 MOODS = {"idle": ANIMS["idle"][2][0], "hurt": ANIMS["hurt"][2][0],
          **{m: replace(ANIMS["idle"][2][0], expression=m) for m in ("happy", "angry", "sad", "surprised")}}
+
+STRANGER_PORTRAIT = Path(__file__).resolve().parents[1] / "scenario" / "hooded-stranger-portrait.png"
+SINGLE_MOOD_NOTES = {"stranger": "The opaque mask has one authored expression; other moods use the idle portrait."}
 
 BACKDROPS = {                              # backdrop ramps: allies warm-neutral, enemies red, neutral navy
     "ally": ramp("#3a4a7a", shift=0.05),
@@ -73,6 +77,11 @@ def backdrop(kind: str) -> Image.Image:
 
 def portrait(recipe, mood: str = "idle", kind: str | None = None) -> Image.Image:
     kind = kind or ("enemy" if "enemy" in recipe.tags else "ally")
+    if recipe.id == "stranger":
+        out = backdrop("neutral").resize((SIZE, SIZE), Image.Resampling.NEAREST)
+        with Image.open(STRANGER_PORTRAIT) as source:
+            out.alpha_composite(source.convert("RGBA"))
+        return out
     out = backdrop(kind)
     out.alpha_composite(bust(recipe, mood))
     return out.resize((SIZE, SIZE), Image.NEAREST)
@@ -86,7 +95,8 @@ def build() -> None:
     entries = {}
     for r in ALL:
         files = {}
-        for mood in MOODS:
+        moods = ("idle",) if r.id in SINGLE_MOOD_NOTES else MOODS
+        for mood in moods:
             rel = f"{r.id}_{mood}.png"
             save(portrait(r, mood), out / rel)
             files[mood] = rel
@@ -101,6 +111,8 @@ def build() -> None:
                      for m in ("happy", "angry", "sad", "surprised")}},
         "backdrops": {k: f"backdrops/{k}.png" for k in BACKDROPS},
         "presets": entries,
+        "singleMood": list(SINGLE_MOOD_NOTES),
+        "singleMoodNotes": SINGLE_MOOD_NOTES,
         "howTo": "compose the character's layers (except skipLayers) for the front facing in the mood's pose, "
                  "crop to crop[build], draw over a backdrop, then scale by `scale` (nearest)",
     }, out / "manifest.json")
