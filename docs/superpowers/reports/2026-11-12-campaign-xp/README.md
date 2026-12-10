@@ -1,6 +1,6 @@
 # Campaign XP audit (#131, #144)
 
-144 authored choice combinations, each checked story-only and with all Chapter-I optional XP. Later optional sources are not invented; outleveled roaming groups pay zero. Full optional assumes doing Chapter-I quests, bounty and seven groups before leaving the chapter.
+432 authored choice combinations, including the three Emberwick outcomes. Each runs with story-only XP and with Chapter-I quests, the bounty and seven roaming groups completed. Outleveled roaming groups award zero XP.
 
 | Encounter | Story arrival (XP) | Full optional arrival (XP) | Tuned |
 | --- | --- | --- | --- |

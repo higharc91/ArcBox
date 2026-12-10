@@ -27,9 +27,9 @@ for choices in itertools.product(*(b['choices'] for b in choice_beats)):
    flags.update(b.get('sets',[]));xp+=b.get('xp',0)
    if full and b['id']=='ch1_the_ember':xp+=optional
   rows.append({'choices':[c['id'] for c in choices],'fullOptional':full,'fights':fights,'finalXp':xp})
-assert len(rows)==288
+assert len(rows)==864
 (OUT/'all-branches.json').write_text(json.dumps(rows,indent=2)+'\n')
-lines=['# Campaign XP audit (#131, #144)','','144 authored choice combinations, each checked story-only and with all Chapter-I optional XP. Later optional sources are not invented; outleveled roaming groups pay zero. Full optional assumes doing Chapter-I quests, bounty and seven groups before leaving the chapter.','', '| Encounter | Story arrival (XP) | Full optional arrival (XP) | Tuned |','| --- | --- | --- | --- |']
+lines=['# Campaign XP audit (#131, #144)','',f'{len(rows)//2} authored choice combinations, including the three Emberwick outcomes. Each runs with story-only XP and with Chapter-I quests, the bounty and seven roaming groups completed. Outleveled roaming groups award zero XP.','', '| Encounter | Story arrival (XP) | Full optional arrival (XP) | Tuned |','| --- | --- | --- | --- |']
 for name in dict.fromkeys(f['encounter'] for row in rows for f in row['fights']):
  def cells(full):
   values=sorted({(f['arrival'],f['xp']) for row in rows if row['fullOptional']==full for f in row['fights'] if f['encounter']==name})
@@ -38,4 +38,4 @@ for name in dict.fromkeys(f['encounter'] for row in rows for f in row['fights'])
  lines.append(f'| {name} | {cells(False)} | {cells(True)} | {tuned} |')
 lines+=['','All story-only fights arrive within one level of their authored tuning. Optional completion can put the party ahead of story-only progression; the table reports this rather than claiming those cases were retuned.','','## Hollow arrival without roaming','','| Source | Force | Parley |','| --- | ---: | ---: |','| Ford victory | 700 | 700 |','| Three local quests | 300 | 300 |','| Three Hollow chambers before Ashmaw | 0 | 0 |','| XP on entering Ashmaw | 1,000 | 1,000 |','| Arrival level / tuned level | 2 / 2 | 2 / 2 |','','The bounty’s 300 XP still arrives after the kill/turn-in. The report assumes no Chapter-I closing milestone before this optional descent. The separate paired battle report measures the same four default heroes at levels 1 and 2; no human playtest is claimed.']
 (OUT/'README.md').write_text('\n'.join(lines)+'\n')
-print('288 branch/scenario walks pass; Hollow route reaches level 2 at 1,000 XP')
+print(f'{len(rows)} campaign walks pass. The Hollow route reaches level 2 at 1,000 XP.')

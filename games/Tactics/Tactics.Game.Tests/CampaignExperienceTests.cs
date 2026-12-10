@@ -39,7 +39,7 @@ public sealed class CampaignExperienceTests
             }
         }
         Walk(0, []);
-        Assert.Equal(144, paths);
+        Assert.Equal(432, paths); // The three Emberwick outcomes extend the original 144 choice combinations.
         Assert.Equal(arcs.SelectMany(a => a.Beats).Where(b => b.Encounter is not null).Select(b => b.Encounter!).Distinct().Order(), visited.Order());
     }
 
