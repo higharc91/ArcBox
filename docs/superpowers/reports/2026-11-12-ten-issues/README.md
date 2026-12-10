@@ -1,5 +1,13 @@
 # Ten-issue implementation and validation
 
+## December 10 merge review
+
+The Wardenflame changes were integrated with the released Emberwick story, portraits, maps and voice picker. The Release build passed with zero warnings. The full run passed 8,878 of 8,880 .NET tests, 717 phone tests and the production build, the Node and Python tools, and the lore and documentation checks. The two .NET failures were an old campaign branch count and stale build-choice fixtures. The updated [XP audit](../2026-11-12-campaign-xp/README.md) covers 432 choices with and without optional XP. All 946 gameplay tests passed after updating those expectations, with zero skips. The character portal also stays within its original packet budgets.
+
+The native companion HUD and phone captures are retained. The named companion still needs its TV battle-log capture for #95.
+
+## November integration
+
 Implemented #25, #95, #124, #126, #127, #131, #144, #150, #191 and #208 across draft PRs 305–313. All ten issues remain open; no PR is merged. The final integration fixes in PR 313 are prerequisites to landing the earlier Tactics branches independently.
 
 The complete mandatory `bash tools/check-all.sh --full` run at code head `8860ed614aebdd62de4c994c15a5c6dd2015c7ba` exits 1. .NET build: zero warnings. .NET tests: 7,807 total, 7,796 passed, 11 failed, zero skipped. Phone: all 613 tests pass and production build completes. Node: all 24 pass. Python: all 99 pass (63 assets, 9 audio, 27 lore), alongside lore and documentation drift checks. The phone build retains two existing upstream SignalR annotation warnings. See validation.json and full-check.txt.gz.
