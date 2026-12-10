@@ -185,6 +185,16 @@ public sealed class BaseSceneTests
         Assert.Equal(["undeclared_scene_probe"], UndeclaredSceneFlags(Book.Arcs, [forged]));
     }
 
+    [Fact]
+    public void Scene_flags_are_loaded_as_declarations_without_becoming_automatic_beat_rewards()
+    {
+        var arc = Assert.Single(Book.Arcs, a => a.Chapter == 1 && !a.SideAdventure);
+        Assert.Contains("ch1_halden_suspected", arc.SceneFlags);
+        Assert.Contains("ch1_skarrow_song_clue", arc.SceneFlags);
+        var emitted = arc.Beats.SelectMany(b => b.Sets.Concat(b.Choices.SelectMany(c => c.Sets))).ToHashSet();
+        Assert.All(arc.SceneFlags, flag => Assert.DoesNotContain(flag, emitted));
+    }
+
     /// <summary>
     /// Every flag the story waits on is set before it's read, in the order the campaign plays: a beat's <c>requires</c> by an earlier beat,
     /// and a scene's <c>requires</c> and <c>unless</c>, and an option's <c>requires</c>, by an earlier beat or by the beat's own choices

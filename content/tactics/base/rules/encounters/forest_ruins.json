@@ -3,7 +3,7 @@
   "name": "Forest Ruins",
   "map": "forest_ruins",
   "level": 3,
-  "environment": true,
+  "environment": false,
   "party": {
     "min": 4,
     "max": 6
