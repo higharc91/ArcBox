@@ -318,6 +318,12 @@ public sealed partial class TacticsGame(Lazy<RulesPack> pack, TacticsTiming? tim
             case TacticsPhase.Exploration when custom.Action == "search":
                 Search(player);
                 break;
+            case TacticsPhase.Exploration when custom.Action == "passLead":
+                PassLead(player, custom.Data);
+                break;
+            case TacticsPhase.Exploration when custom.Action == "point":
+                Point(player, custom.Data);
+                break;
             case TacticsPhase.Story when custom.Action == "pickClass":
                 PickClass(player, profile, custom.Data);
                 break;
@@ -649,6 +655,8 @@ public sealed partial class TacticsGame(Lazy<RulesPack> pack, TacticsTiming? tim
         KeepWorld();
         _lease.Checkpoint(_doc.ToJson(), $"After {name}");
         _resultLeveledUp = leveledUp;
+        if (leveledUp)
+            LevelUpBark();
         _resultGold = goldWon;
         _resultLoot = rewards;
         (_result, _resultEncounter, _resultMembers, _phase) = (result, name, save.Members, TacticsPhase.Results);

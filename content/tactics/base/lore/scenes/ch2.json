@@ -901,39 +901,42 @@
               "id": "ch2_bree_open_1",
               "speaker": "narrator",
               "mood": "idle",
-              "text": "The Last Coal, late. The common room is empty, and the hearth burns low on its old shard, red at the edges."
-            },
-            {
-              "id": "ch2_bree_open_2",
-              "speaker": "bree_tallow",
-              "mood": "idle",
-              "text": "Sit. Eat. Then you can tell me how bad it is. Mirewood, of all places. Were the stories true?",
-              "direction": "brisk and kind, wiping down a table"
+              "text": "Back in Emberwick, at the Last Coal, late. The common room is empty, and the hearth burns low on its old shard, red at the edges."
             }
           ],
           "options": [
             {
-              "id": "paid",
-              "label": "One of us paid with a memory.",
-              "to": "paid",
+              "id": "taken",
+              "label": "It's colder in here than it used to be.",
+              "to": "taken",
               "requires": [
-                "ch2_paid_memory"
+                "ch1_ember_taken"
               ]
             },
             {
-              "id": "tricked",
-              "label": "We tricked the Court.",
-              "to": "tricked",
+              "id": "guarded",
+              "label": "Are Dagna's guards still on the pier?",
+              "to": "guarded",
               "requires": [
-                "ch2_court_tricked"
+                "ch1_ember_guarded"
               ]
             },
             {
-              "id": "left",
-              "label": "We left the ember with them.",
-              "to": "left",
+              "id": "bargained",
+              "label": "Rook's shards are in every hearth now.",
+              "to": "bargained",
               "requires": [
-                "ch2_ember_left"
+                "ch1_ember_bargained"
+              ]
+            },
+            {
+              "id": "home",
+              "label": "It's good to be home.",
+              "to": "mirewood",
+              "unless": [
+                "ch1_ember_taken",
+                "ch1_ember_guarded",
+                "ch1_ember_bargained"
               ]
             }
           ]
@@ -1170,6 +1173,198 @@
             }
           ],
           "end": true
+        },
+        {
+          "id": "taken",
+          "lines": [
+            {
+              "id": "ch2_bree_taken_1",
+              "speaker": "bree_tallow",
+              "text": "Colder everywhere. The dockside fields froze the night you left with it. Folk are blaming the weather. I'm not.",
+              "mood": "sad",
+              "direction": "brisk, tired"
+            },
+            {
+              "id": "ch2_bree_taken_2",
+              "speaker": "bree_tallow",
+              "text": "I'm not saying you were wrong. I'm saying somebody's paying for it, and it's not the ones who decided.",
+              "mood": "idle",
+              "direction": "plain, kind but firm"
+            }
+          ],
+          "next": "mirewood"
+        },
+        {
+          "id": "guarded",
+          "lines": [
+            {
+              "id": "ch2_bree_guarded_1",
+              "speaker": "bree_tallow",
+              "text": "Still there. I send them soup at midnight. One of them cried, last week. Said the glow reminds him of his mother's kitchen.",
+              "mood": "sad",
+              "direction": "soft, brisk"
+            },
+            {
+              "id": "ch2_bree_guarded_2",
+              "speaker": "bree_tallow",
+              "text": "Town's warmer for it. For now. Everyone knows it won't last, so nobody says so.",
+              "mood": "idle",
+              "direction": "plain"
+            }
+          ],
+          "next": "mirewood"
+        },
+        {
+          "id": "bargained",
+          "lines": [
+            {
+              "id": "ch2_bree_bargained_1",
+              "speaker": "bree_tallow",
+              "text": "Next to nothing, apiece. Everyone's warm and cheerful, and half of them can't remember what they had for breakfast.",
+              "mood": "angry",
+              "direction": "brisk, uneasy"
+            },
+            {
+              "id": "ch2_bree_bargained_2",
+              "speaker": "bree_tallow",
+              "text": "I won't buy one. I've lost enough to Gran's old shard. I'll not hurry the rest along.",
+              "mood": "sad",
+              "direction": "quiet, stubborn"
+            }
+          ],
+          "next": "mirewood"
+        },
+        {
+          "id": "mirewood",
+          "lines": [
+            {
+              "id": "ch2_bree_open_2",
+              "speaker": "bree_tallow",
+              "mood": "idle",
+              "text": "Sit. Eat. Then you can tell me how bad it is. Mirewood, of all places. Were the stories true?",
+              "direction": "brisk and kind, wiping down a table"
+            }
+          ],
+          "options": [
+            {
+              "id": "paid",
+              "label": "One of us paid with a memory.",
+              "to": "paid",
+              "requires": [
+                "ch2_paid_memory"
+              ]
+            },
+            {
+              "id": "tricked",
+              "label": "We tricked the Court.",
+              "to": "tricked",
+              "requires": [
+                "ch2_court_tricked"
+              ]
+            },
+            {
+              "id": "left",
+              "label": "We left the ember with them.",
+              "to": "left",
+              "requires": [
+                "ch2_ember_left"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2_lark_inn",
+      "beat": "ch2_bree_journal",
+      "title": "A Tune in the Corner",
+      "cast": [
+        "narrator",
+        "lark"
+      ],
+      "start": "corner",
+      "nodes": [
+        {
+          "id": "corner",
+          "lines": [
+            {
+              "id": "ch2_lark_inn_corner_1",
+              "speaker": "narrator",
+              "text": "When Bree goes back to the bar, a tune drifts over from the corner table, where a travelling minstrel has been listening the whole time.",
+              "mood": "idle"
+            },
+            {
+              "id": "ch2_lark_inn_corner_2",
+              "speaker": "lark",
+              "text": "Lark. Songkeeper. I keep the Warden songs, the only history the fire can't burn.",
+              "mood": "happy",
+              "direction": "a little bow, pleased to be asked"
+            },
+            {
+              "id": "ch2_lark_inn_corner_3",
+              "speaker": "lark",
+              "text": "She's writing him down so the fire can't have him. That's all a song is, really. Writing someone down where nothing can burn them.",
+              "mood": "sad",
+              "direction": "gentle, half to themself"
+            },
+            {
+              "id": "ch2_lark_inn_corner_4",
+              "speaker": "lark",
+              "text": "So. Mirewood. Did the Court sing for you? Half the Warden songs ended up in those reeds. I can hear my own verses in them.",
+              "mood": "idle"
+            }
+          ],
+          "options": [
+            {
+              "id": "verse",
+              "label": "Did you find your last verse in Mirewood?",
+              "to": "verse"
+            },
+            {
+              "id": "following",
+              "label": "Why are you really here?",
+              "to": "following"
+            }
+          ]
+        },
+        {
+          "id": "verse",
+          "lines": [
+            {
+              "id": "ch2_lark_inn_verse_1",
+              "speaker": "lark",
+              "text": "Ysolde offered me a verse for a memory. I said no. She wasn't pleased. The fey aren't used to hearing it.",
+              "mood": "happy",
+              "direction": "proud and a little shaken"
+            },
+            {
+              "id": "ch2_lark_inn_verse_2",
+              "speaker": "lark",
+              "text": "It wasn't the last verse anyway. The fey don't have it either. Whoever kept that one never used the fire.",
+              "mood": "idle"
+            }
+          ],
+          "end": true
+        },
+        {
+          "id": "following",
+          "lines": [
+            {
+              "id": "ch2_lark_inn_following_1",
+              "speaker": "lark",
+              "text": "Not here. Ask me again somewhere colder. Some things you only say where your breath shows.",
+              "mood": "idle",
+              "direction": "lightly deflecting"
+            },
+            {
+              "id": "ch2_lark_inn_following_2",
+              "speaker": "lark",
+              "text": "But watch the hooded one by the door. They've been a step ahead of you since the ford, and a step ahead of me for twenty years.",
+              "mood": "idle",
+              "direction": "low, serious for once"
+            }
+          ],
+          "end": true
         }
       ]
     },
@@ -1190,7 +1385,7 @@
               "id": "ch2_corvin_open_1",
               "speaker": "narrator",
               "mood": "idle",
-              "text": "Emberwick's archive is two rooms above the chandler's, stacked to the rafters. Corvin Ashby meets you at the door, very pale."
+              "text": "Emberwick's archive is two rooms above the chandler's, stacked to the rafters. Corvin Ashby, the town archivist, meets you at the door, very pale."
             },
             {
               "id": "ch2_corvin_open_2",
@@ -1328,6 +1523,12 @@
               "mood": "hurt",
               "text": "The Wardens must have known. They tended the flame three centuries. Somewhere there are records the fire never touched.",
               "direction": "quiet and fast, begging"
+            },
+            {
+              "id": "ch2_corvin_beg_crypt_1",
+              "speaker": "corvin_ashby",
+              "text": "There's a Warden crypt in the Sunscar, sealed before the Fall. And they say the third ember came down in the crater beside it.",
+              "mood": "sad"
             },
             {
               "id": "ch2_corvin_beg_3",
