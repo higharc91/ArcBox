@@ -81,6 +81,13 @@ describe("tactics portal", () => {
     expect(data.voice).toBe("steady.low");     // the first voice, until one is picked
   });
 
+  it("introduces the chosen race's place in the Vale", () => {
+    show(fresh);
+    const races = within(screen.getByRole("group", { name: "Race" }));
+    fireEvent.click(races.getByRole("button", { name: "Halfling", exact: true }));
+    expect(screen.getByText(/Farmers and millers of the low fields/)).toBeTruthy();
+  });
+
   it("the creator sends the voice picked (#206)", () => {
     const send = show(fresh);
     fireEvent.click(within(screen.getByRole("group", { name: "Voice" })).getByRole("button", { name: "Wry, higher" }));

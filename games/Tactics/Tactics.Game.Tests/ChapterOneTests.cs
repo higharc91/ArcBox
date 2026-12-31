@@ -423,7 +423,8 @@ public abstract class ChapterOne
         Assert.Equal(TacticsPhase.Story, play.Game.Phase);
         Assert.Equal("Chapter I · The Ashen Ford", play.Host.Chapter);
         Assert.Equal("End of Chapter I", play.Lease.Checkpoints[^1].Label);
-        play.Harness.Advance(StoryTiming.Default.Card);
+        for (var i = 0; i < 120 && play.Game.Phase == TacticsPhase.Story; i++)
+            play.Harness.Advance(TimeSpan.FromSeconds(1));
         play.WalksAfter();
         // Each line came up once, in an order the scenes allow: never one from a scene that wasn't played.
         Assert.Equal(play.Lines.Count, play.Lines.Distinct().Count());

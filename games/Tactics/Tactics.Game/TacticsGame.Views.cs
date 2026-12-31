@@ -295,7 +295,14 @@ public sealed record QuestEntryView(string Id, string Name, string Status, strin
 /// party holds a key, so a journal with none is as it was.
 /// </summary>
 public sealed record QuestLogView(ImmutableArray<QuestEntryView> Quests, string? Selected, string? Pinned, bool CanPin, string? Reading,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ImmutableArray<KeyInfo>? Keys = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ImmutableArray<KeyInfo>? Keys = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] JournalKnowledgeView? Knowledge = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool KnowledgeAvailable = false);
+
+public sealed record JournalEntryView(string Id, string Title, string Category, string Body, string? Date, bool IsNew);
+public sealed record JournalKnowledgeView(ImmutableArray<JournalEntryView> Codex, ImmutableArray<ChronicleLine> Chronicle);
+public sealed record ChronicleLine(string Id, int Chapter, string Text, bool Choice);
+public sealed record ChapterTeaserView(string Chapter, string Region, string Title, string Text);
 
 public sealed record TrinketGiftView(string Member, string Name, string Class, string Trinket, string Title, bool Here);
 public sealed record QuestEventView(int Seq, string Quest, string Name, string Kind, DateTimeOffset Until, int Gold, int Xp,
@@ -369,8 +376,11 @@ public sealed record StoryMarker(string Beat, Tile At, string? Sprite, string? E
 /// <param name="Mood">The portrait's mood.</param>
 /// <param name="Text">What's said.</param>
 /// <param name="Role">The speaker's role in the lore (<c>ally</c>, <c>npc</c>, <c>rival</c>, <c>villain</c>), for the portrait's backdrop; null for the narrator.</param>
+/// <param name="CompanionOwner">The party member whose companion is speaking, if any.</param>
+/// <param name="Synthesize">Use the narrator's live voice for a summary without authored audio.</param>
 public sealed record StoryLineView(string Id, string Speaker, string? Name, string? Portrait, string Mood, string Text, string? Role = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? CompanionOwner = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? CompanionOwner = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool Synthesize = false);
 
 /// <summary>What a scene is doing, for the TV (overworld 5d §9). <see cref="Seq"/> is the line's: a new one is a line to say.</summary>
 /// <param name="Seq">The number of the line's showing; it only goes up, across a restart too.</param>
@@ -464,7 +474,8 @@ public sealed record TacticsHostView(string Phase, string Banner, string? Notice
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ShopView? Shop = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] CampView? Camp = null,
     bool LeveledUp = false, int Gold = 0,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ImmutableArray<LootDef>? Loot = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ImmutableArray<LootDef>? Loot = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ChapterTeaserView? Teaser = null);
 
 /// <summary>The TV shop panel, sent separately from the walking packet.</summary>
 public sealed record ShopView(string Id, string Name, string Keeper, string Greeting, long Gold, int Seq, ImmutableArray<ShopItemView> Items, ImmutableArray<string> Feed, string? Portrait = null,
@@ -504,7 +515,7 @@ public sealed partial class TacticsGame
         _phase == TacticsPhase.Results ? _lastBattle : null, ExploreViewOf(), Coloured(StoryViewOf()), _card, _phase == TacticsPhase.Results ? _resultNote : null, ShopViewOf(), CampViewOf(),
         _phase == TacticsPhase.Results && _resultLeveledUp,
         _phase == TacticsPhase.Results ? _resultGold : 0,
-        _phase == TacticsPhase.Results && !_resultLoot.IsDefaultOrEmpty ? _resultLoot : null);
+        _phase == TacticsPhase.Results && !_resultLoot.IsDefaultOrEmpty ? _resultLoot : null, _teaser);
 
     /// <summary>The player's colour: the one kept with them (every member has one, <see cref="PlayerColors.Assign"/>).</summary>
     private string ColorOf(string member) => _doc.Members.GetValueOrDefault(member)?.Color ?? PlayerColors.Default(0);
@@ -605,12 +616,13 @@ public sealed partial class TacticsGame
         if (_giving.Contains(profile.Value)) data["give"] = JsonSerializer.SerializeToNode(GiveScreen(profile), ArcJson.Options);
         if (_doc.World?.MobAmbush is { } ambush) data["ambush"] = Rules.Mobs.Values.SelectMany(m => m).Where(m => m.Id == ambush).Select(m => Rules.Encounters[m.Encounter].Name).FirstOrDefault();
         if (leads && NearbyMob() is { } danger) data["danger"] = danger;
-        // Everything in reach, for the phone's list (interactables design §2.5): it changes only as things come into reach or go. Only in a
-        // region that has things, so a walk screen anywhere else is exactly as it was.
-        if (HasJournal)
+        // The phone gets its own journal, including unlocked lore and that member's read markers.
+        var canPin = leads && HasJournal;
+        if (HasJournal || HasKnowledge)
         {
-            data["journal"] = JsonSerializer.SerializeToNode(Journal(leads), ArcJson.Options);
-            if (leads) data["canOpenLog"] = true;
+            data["journal"] = JsonSerializer.SerializeToNode(
+                Journal(canPin, _knowledgeReaders.Contains(profile.Value) ? profile : null, HasKnowledge), ArcJson.Options);
+            if (canPin) data["canOpenLog"] = true;
             if (_questEvent is { } notice && notice.Until > _ctx.Now)
             {
                 var quest = RegionQuests.FirstOrDefault(q => q.Id == notice.Quest)?.State(StoryFlags());

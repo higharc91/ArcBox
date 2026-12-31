@@ -12,7 +12,10 @@ export interface QuestEntry {
 }
 /** A key on the party's key ring (the owner's decision 8, 2026-11-03): its name, where it was found, and whether it has opened a lock. */
 export interface KeyEntry { id: string; name: string; found: string | null; used: boolean }
-export interface JournalData { quests: QuestEntry[]; selected?: string; pinned?: string; canPin: boolean; reading?: string; keys?: KeyEntry[] }
+interface CodexEntry { id: string; title: string; category: string; body: string; date?: string; isNew: boolean }
+interface ChronicleLine { id: string; chapter: number; text: string }
+interface JournalKnowledge { codex: CodexEntry[]; chronicle: ChronicleLine[] }
+export interface JournalData { quests: QuestEntry[]; selected?: string; pinned?: string; canPin: boolean; reading?: string; keys?: KeyEntry[]; knowledge?: JournalKnowledge; knowledgeAvailable?: boolean }
 
 /** The party's key ring, as a list: only shown once the party holds a key. */
 export function KeyRing({ keys }: { keys?: KeyEntry[] }) {
@@ -24,13 +27,65 @@ export function KeyRing({ keys }: { keys?: KeyEntry[] }) {
 }
 type Send = CustomScreenProps["send"];
 
+function Codex({ entries, send }: { entries: CodexEntry[]; send: Send }) {
+  const [selection, setSelection] = useState<string>();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const entry = entries.find(item => item.id === selection);
+  useEffect(() => { if (selection) heading.current?.focus(); }, [selection]);
+
+  if (entry) return <article class="tx-journal-entry tx-codex-page">
+    <button type="button" class="tx-btn ghost" onClick={() => setSelection(undefined)}>Back to entries</button>
+    <small class="tx-eyebrow">{entry.date ?? entry.category}</small>
+    <h2 ref={heading} tabIndex={-1}>{entry.title}</h2>
+    <p>{entry.body}</p>
+  </article>;
+
+  return <nav class="tx-codex-page" aria-label="Codex entries">
+    {entries.length === 0 && <p>Discovered lore will appear here.</p>}
+    {entries.map(item => (
+      <button type="button" class="tx-journal-card" key={item.id} onClick={() => {
+        setSelection(item.id);
+        if (item.isNew) send("codexRead", { id: item.id });
+      }}>
+        <span><b>{item.title}</b><small class="tx-codex-category">{item.category}</small></span>
+        {item.isNew && <span class="tx-codex-new">New</span>}
+      </button>
+    ))}
+  </nav>;
+}
+
+function Chronicle({ lines }: { lines: ChronicleLine[] }) {
+  const chapters = [...new Set(lines.map(line => line.chapter))];
+  return <article class="tx-journal-entry tx-chronicle">
+    {chapters.length === 0 && <p>Completed story events will appear here.</p>}
+    {chapters.map(chapter => <section key={chapter}>
+      <h2>Chapter {chapter}</h2>
+      <ol>{lines.filter(line => line.chapter === chapter).map(line => <li key={line.id}>{line.text}</li>)}</ol>
+    </section>)}
+  </article>;
+}
+
 export function Journal({ journal, send, shared = false, onClose, initial }: {
   journal: JournalData; send: Send; shared?: boolean; onClose?: () => void; initial?: string;
 }) {
+  const [page, setPage] = useState<"quests" | "codex" | "chronicle">("quests");
+  const knowledge = journal.knowledge;
+  const hasKnowledge = !!knowledge || !!journal.knowledgeAvailable;
+  const activePage = hasKnowledge ? page : "quests";
+  const unread = knowledge?.codex.filter(entry => entry.isNew).length ?? 0;
   const [selection, setSelection] = useState(initial ?? journal.selected ?? journal.quests[0]?.id);
   const sfx = useSfx();
   const latestSend = useRef(send);
   latestSend.current = send;
+  const requested = useRef(false);
+  const showPage = (next: typeof page) => {
+    setPage(next);
+    if (next !== "quests" && !knowledge && !requested.current) {
+      requested.current = true;
+      send("journalKnowledge", { open: true });
+    }
+  };
+  useEffect(() => () => { if (requested.current) latestSend.current("journalKnowledge", { open: false }); }, []);
   useEffect(() => {
     if (!shared || !journal.canPin) return;
     const timer = setInterval(() => latestSend.current("questLog", { action: "keepOpen" }), 2500);
@@ -42,7 +97,15 @@ export function Journal({ journal, send, shared = false, onClose, initial }: {
     <header class="tx-journal-cover"><span aria-hidden="true">✦</span><h2>Wayfarer's Journal</h2>
       {!shared || journal.canPin ? <button type="button" class="tx-btn ghost" onClick={close}>Close</button> : null}</header>
     {shared && journal.reading ? <p class="tx-journal-reading">{journal.canPin ? "Open on the TV · Your selections guide the room" : `${journal.reading} is reading the quest log`}</p> : null}
-    <div class="tx-journal-pages"><nav aria-label="Quests">{(["active", "done", "failed"] as const).map(status => {
+    {hasKnowledge && <nav class="tx-journal-tabs" aria-label="Journal sections">
+      <button type="button" aria-pressed={activePage === "quests"} onClick={() => showPage("quests")}>Quests</button>
+      <button type="button" aria-pressed={activePage === "codex"} onClick={() => showPage("codex")}>Codex{unread ? ` · ${unread} new` : ""}</button>
+      <button type="button" aria-pressed={activePage === "chronicle"} onClick={() => showPage("chronicle")}>Chronicle</button>
+    </nav>}
+    {!knowledge && activePage !== "quests" && <p role="status" class="tx-codex-page">Loading journal…</p>}
+    {knowledge && activePage === "codex" && <Codex entries={knowledge.codex} send={send} />}
+    {knowledge && activePage === "chronicle" && <Chronicle lines={knowledge.chronicle} />}
+    {activePage === "quests" && <><div class="tx-journal-pages"><nav aria-label="Quests">{(["active", "done", "failed"] as const).map(status => {
       const entries = journal.quests.filter(q => q.status === status);
       return entries.length ? <section key={status}><h3>{status === "active" ? "Active" : status === "done" ? "Done" : "Failed"}</h3>
         {entries.map(q => <button type="button" class="tx-journal-card" aria-pressed={selected?.id === q.id} key={q.id}
@@ -65,7 +128,7 @@ export function Journal({ journal, send, shared = false, onClose, initial }: {
         onClick={() => { sfx("questlogPin"); send("questLog", { action: journal.pinned === selected.id ? "unpin" : "pin", quest: selected.id }); }}>
         {journal.pinned === selected.id ? "Unpin quest" : "Pin quest"}</button> : null}
     </article> : <p class="tx-journal-empty">Every journey begins with a question.<br />Speak to the people of Ashen Ford to find work.</p>}</div>
-    {!shared && journal.canPin ? <button type="button" class="tx-btn gold" onClick={() => { sfx("questlogOpen"); send("questLog", { action: "open", quest: selected?.id }); }}>Open on TV</button> : null}
+    {!shared && journal.canPin ? <button type="button" class="tx-btn gold" onClick={() => { sfx("questlogOpen"); send("questLog", { action: "open", quest: selected?.id }); }}>Open on TV</button> : null}</>}
   </section>;
 }
 

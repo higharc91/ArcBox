@@ -267,6 +267,7 @@ public sealed class StageEndTests
         var doc = TacticsDocument.Read(s.Lease.Document);
         var again = new Session(document: (doc with { World = doc.World! with { At = from } }).ToJson(), game: WithLore(null));
         again.Harness.StartCampaign(again.Lease);
+        StoryVoteTests.Until(again, () => again.Game.Phase == TacticsPhase.Exploration, "walking after the recap");
         again.Send(Lead(again), "walk", new { dir = Name(dir) });
 
         Assert.Equal(TacticsPhase.Exploration, again.Game.Phase);

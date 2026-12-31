@@ -30,7 +30,8 @@
     "selected": "sq_missing_grain",
     "pinned": "sq_missing_grain",
     "canPin": false,
-    "reading": "Player1"
+    "reading": "Player1",
+    "knowledgeAvailable": true
   },
   "viewId": "v1",
   "deadlineUtc": null,

@@ -434,6 +434,15 @@ public sealed class StoryBattleTests
 
         s.Harness.Advance(StoryTiming.Default.Card);
 
+        Assert.Equal("chapter_chronicle", s.Host.Story!.Scene);
+        Assert.Null(s.Host.Chapter);
+        Until(s, () => s.Host.Teaser is not null, "Mirewood teaser");
+        Assert.Equal("Chapter II", s.Host.Teaser!.Chapter);
+        Assert.Equal("mirewood", s.Host.Teaser.Region);
+        Assert.Contains("Glimmer Court", Data(s, 0).GetProperty("text").GetString());
+
+        s.Harness.Advance(StoryTiming.Default.Card);
+
         Assert.Equal(TacticsPhase.Exploration, s.Game.Phase);
         Assert.Null(s.Host.Chapter);
     }
@@ -442,7 +451,7 @@ public sealed class StoryBattleTests
     public void After_the_chapter_there_are_no_markers_and_walking_works()
     {
         var s = ToTheCard();
-        s.Harness.Advance(StoryTiming.Default.Card);
+        Until(s, () => s.Game.Phase == TacticsPhase.Exploration, "walking after the teaser");
 
         Assert.Empty(s.Host.Explore!.Markers!.Value);
         Assert.Equal("Chapter II isn't here yet", Data(s, 0).GetProperty("objective").GetString());

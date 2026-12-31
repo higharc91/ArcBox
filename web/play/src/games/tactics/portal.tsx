@@ -1,4 +1,4 @@
-import { classLore, subclassLore } from "./worldLore";
+import { classLore, raceLore, subclassLore } from "./worldLore";
 import { ClassGuidance, classGuideId } from "./onboarding";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
@@ -239,7 +239,7 @@ function Create({ options, readOnly, send, onCancel, freeRemake, start, explainW
 
       <Section>Race</Section>
       <Options label="Race" kind="race" items={options.races} value={race} onPick={setRace} readOnly={readOnly} explain={explain} />
-      {r ? <Summary title={r.name} lines={[r.facts.slice(0, 2).join(" "), traitNames.length ? `Traits: ${traitNames.join(", ")}.` : ""].filter(Boolean)}
+      {r ? <Summary title={r.name} lines={[raceLore(race) ?? "", r.facts.slice(0, 2).join(" "), traitNames.length ? `Traits: ${traitNames.join(", ")}.` : ""].filter(Boolean)}
         onMore={explain && (() => explain({ kind: "race", id: race }))} /> : null}
 
       <Section>Class</Section>

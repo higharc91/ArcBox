@@ -86,7 +86,8 @@
       "selected": "sq_ashmaw",
       "pinned": null,
       "canPin": true,
-      "reading": null
+      "reading": null,
+      "knowledgeAvailable": true
     },
     "canOpenLog": true,
     "questNotice": {

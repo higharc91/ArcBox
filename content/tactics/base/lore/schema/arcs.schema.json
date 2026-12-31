@@ -8,6 +8,7 @@
       "type": "object",
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/id" },
+        "recap": { "$ref": "common.schema.json#/$defs/text", "description": "One player-facing line spoken after this event is complete." },
         "label": { "$ref": "common.schema.json#/$defs/text", "description": "The option as the party votes on it." },
         "summary": { "$ref": "common.schema.json#/$defs/text", "description": "What follows, for writers." },
         "sets": { "$ref": "common.schema.json#/$defs/flags" },
@@ -32,6 +33,7 @@
           "title": { "$ref": "common.schema.json#/$defs/text" },
           "levels": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "description": "[first, last] character level." },
           "sceneFlags": { "$ref": "common.schema.json#/$defs/flags", "description": "Flags earned only by scene checks; declared here without granting them at beat completion." },
+          "teaser": { "$ref": "common.schema.json#/$defs/text", "description": "An invitation shown on this chapter’s card at the end of the preceding chapter." },
           "summary": { "$ref": "common.schema.json#/$defs/text" },
           "beats": {
             "type": "array",
@@ -41,6 +43,7 @@
               "properties": {
                 "id": { "$ref": "common.schema.json#/$defs/id" },
                 "kind": { "enum": ["story", "choice", "battle", "discovery", "camp"] },
+                "recap": { "$ref": "common.schema.json#/$defs/text", "description": "One player-facing line spoken after this event is complete." },
                 "summary": { "$ref": "common.schema.json#/$defs/text" },
                 "place": { "$ref": "common.schema.json#/$defs/id" },
                 "encounter": { "$ref": "common.schema.json#/$defs/id", "description": "A rules encounter id." },

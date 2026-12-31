@@ -31,6 +31,7 @@
     "pinned": "sq_missing_grain",
     "canPin": true,
     "reading": "Player1",
+    "knowledgeAvailable": true,
     "backgroundSecret": {
       "id": "soldier",
       "background": "Soldier",

@@ -260,6 +260,10 @@ public sealed class StoryModelTests
             foreach (var seat in Enumerable.Range(0, _players.Count).Where(s => !HasCharacter(s) || _r.Next(5) == 0))
                 Connect(seat, false);
             (_sceneOf, _played, _question) = (null, [], null);
+            var end = _context.Now + TimeSpan.FromMinutes(2);
+            while (Host.Story?.Scene == "campaign_recap" && _context.Now < end)
+                _context.Advance(TimeSpan.FromSeconds(1), Fire);
+            Must(Host.Story?.Scene != "campaign_recap", "the recap did not end");
             if (_game.Phase == TacticsPhase.Exploration && LeaderSeat() is >= 0 and var lead)
                 Send(lead, new { action = "interact" });
             if (_game.Phase == TacticsPhase.Exploration)
@@ -538,6 +542,7 @@ public sealed class StoryModelTests
             var host = Host;
             var saved = _lease.Read().World;
             var cursor = saved?.Story;
+            var summary = host.Story?.Line?.Synthesize == true;
             if (_log.Count == 0)
                 _log.Add(what);
             _log[^1] += $" [{_game.Phase} {host.Story?.State} {cursor?.Scene}/{cursor?.Node}/{cursor?.Line} {string.Join(",", _context.Timers.Keys)}]";
@@ -546,13 +551,15 @@ public sealed class StoryModelTests
             {
                 Must(!_context.Timers.Keys.Intersect(StageBattleTests.WalkingTimers).Any(), $"a walking timer in a scene ({what})");
                 Must(!host.Explore!.Held && !host.Explore.Blocked, "the party is held in a scene");
-                if (host.Chapter is null)
+                if (summary)
+                    Must(cursor is null && host.Story is { Ask: null, Check: null }, "a summary changed the active scene");
+                else if (host.Chapter is not null || host.Teaser is not null)
+                    Must(cursor is null && host.Story is null, "a chapter card over a scene");
+                else
                 {
                     Must(cursor is { Stage: StorySave.Lead or StorySave.After }, "a scene with no lead-in or aftermath cursor saved");
                     Must(host.Story is not null, "a scene with no story view");
                 }
-                else
-                    Must(cursor is null && host.Story is null, "a chapter card over a scene");
             }
             else
                 Must(_game.Phase switch
@@ -587,7 +594,14 @@ public sealed class StoryModelTests
             }
             if (cursor is not null)
                 CheckCursor(cursor, saved!);
-            if (host.Story is { } story)
+            if (summary)
+            {
+                var seq = host.Story!.Seq;
+                Must(seq >= _lastSeq && seq == saved?.StorySeq, "a summary line does not match the saved sequence");
+                _lastSeq = seq;
+                _question = null;
+            }
+            else if (host.Story is { } story)
                 CheckView(story, cursor!);
             else
                 _question = null;

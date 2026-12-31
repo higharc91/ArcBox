@@ -45,6 +45,7 @@
         },
         {
           "id": "shards_traded",
+          "unlock": {"flag": "truth_cost"},
           "when": "c. 110 HR",
           "title": "Ember Shards Sold",
           "summary": "The Wardens began selling small shards of the flame to lords and guilds to pay for the Keep. Ember-lamps and ember-forges spread across the Vale. So, quietly, did the forgetting."
@@ -99,12 +100,14 @@
         },
         {
           "id": "sunscar_made",
+          "unlock": {"chapter": 3},
           "when": "300 HR",
           "title": "The Sunscar Made",
           "summary": "One ember struck the dry uplands and burned the best farmland in the Vale into desert in a season."
         },
         {
           "id": "frostpeak_freezes",
+          "unlock": {"chapter": 4},
           "when": "c. 330 HR",
           "title": "The Pass Freezes",
           "summary": "The ember in Frostpeak Pass went out. The mountain froze around it, the goliath holds were lost, and the dead of the pass began to walk."

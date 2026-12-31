@@ -125,6 +125,7 @@ public sealed partial class TacticsGame(Lazy<RulesPack> pack, TacticsTiming? tim
             _doc = seed.SeedInto(_doc, Rules);
         _doc = Coloured(_doc);
         _questLogLeader = null;
+        _knowledgeReaders.Clear();
         _giving.Clear();
         _questObservedFlags = null;
         EnterWorld();
@@ -143,6 +144,8 @@ public sealed partial class TacticsGame(Lazy<RulesPack> pack, TacticsTiming? tim
             ContinueBattle();
             return;
         }
+        // An interrupted scene, camp or shop resumes on its own saved line.
+        _recapOnMuster = seed is null && _doc.World is { StorySeq: > 0, Story: null, Shop: null, Camp: null, Loot: null };
         ToMusterOrPick();
     }
 
@@ -159,6 +162,7 @@ public sealed partial class TacticsGame(Lazy<RulesPack> pack, TacticsTiming? tim
         (_ctx, _players, _lease) = (ctx, players, campaign ?? new MemoryLease(TacticsDocument.New.ToJson()));
         _doc = Coloured(TacticsDocument.Read(_lease.Document, Rules));
         _questLogLeader = null;
+        _knowledgeReaders.Clear();
         _giving.Clear();
         _questObservedFlags = null;
         EnterWorld();
@@ -275,6 +279,8 @@ public sealed partial class TacticsGame(Lazy<RulesPack> pack, TacticsTiming? tim
         if (_doc.World?.MobAmbush is not null && custom.Action != "endSession") return;
         HeardFrom(profile);
         if (custom.Action == "difficulty") { if (IsVip(player)) SetDifficulty(custom.Data); return; }
+        if (custom.Action == "journalKnowledge") { ReadJournalKnowledge(profile, custom.Data); return; }
+        if (custom.Action == "codexRead") { ReadCodex(profile, Str(custom.Data, "id")); return; }
         if (custom.Action == "questLog") { QuestLogInput(player, profile, custom.Data); return; }
         if (QuestLogOpen && custom.Action is not ("endSession" or "pickClass")) return;
         if (custom.Action is "chooseSubclass" or "spendIncrease" or "setPicks")
@@ -470,13 +476,23 @@ public sealed partial class TacticsGame(Lazy<RulesPack> pack, TacticsTiming? tim
         if (_phase == TacticsPhase.Muster && _players.Where(p => _online.Contains(p.Id)).All(p => _doc.For(p.Profile!.Value) is not null))
         {
             _toasts.Clear();
-            if (_region is not null && (_doc.World?.Story is not null || _doc.World?.Shop is not null || _doc.World?.Camp is not null || _doc.World?.Loot is not null))
-                ResumeStory();
-            else if (_region is not null)
-                ToExploration();
-            else
-                _phase = TacticsPhase.EncounterPick;
+            if (_recapOnMuster)
+            {
+                _recapOnMuster = false;
+                if (_region is not null && ShowRecap()) return;
+            }
+            AfterMuster();
         }
+    }
+
+    private void AfterMuster()
+    {
+        if (_region is not null && (_doc.World?.Story is not null || _doc.World?.Shop is not null || _doc.World?.Camp is not null || _doc.World?.Loot is not null))
+            ResumeStory();
+        else if (_region is not null)
+            ToExploration();
+        else
+            _phase = TacticsPhase.EncounterPick;
     }
 
     private void PickClass(Player player, ProfileId profile, JsonElement? data)

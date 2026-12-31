@@ -628,11 +628,14 @@ public sealed class StoryTests
         var doc = TacticsDocument.Read(s.Lease.Document);
         var moved = doc with { World = doc.World! with { At = NearSpot(FordChoice) } };
         var again = new Session(document: moved.ToJson(), game: new TacticsGame(Rules, lore: Lore));
-        again.ToWalking();
+        again.Harness.StartCampaign(again.Lease);
+        Assert.Equal(last + 1, Story(again).Seq);
+        StoryVoteTests.Until(again, () => again.Game.Phase == TacticsPhase.Exploration, "walking after the recap");
+        var recapped = again.Game.Document.World!.StorySeq;
         again.Send(StageBattleTests.Lead(again), "interact");
 
         Assert.Equal(FordChoice, Cursor(again)!.Beat);
-        Assert.Equal(last + 1, Story(again).Seq);
+        Assert.Equal(recapped + 1, Story(again).Seq);
     }
 
     [Fact]

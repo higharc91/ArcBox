@@ -21,6 +21,7 @@
     },
     {
       "id": "the_kindled",
+      "unlock": {"flag": "truth_cost"},
       "name": "The Kindled",
       "summary": "A cult gathering the embers to relight the Hearthflame by feeding it lives. Its followers are mostly the hungry and the desperate, and many are genuinely kind.",
       "goals": ["Gather all five embers in Ember Keep.", "Relight the Hearthflame, whatever it costs.", "Save the Vale."],
@@ -31,6 +32,7 @@
     },
     {
       "id": "the_last_watch",
+      "unlock": {"chapter": 5},
       "name": "The Last Watch",
       "summary": "All that is left of the Wardens: the undead Warden-Keeper and his oath-bound champion, holding a ruined keep against everyone for a hundred years.",
       "goals": ["Keep the embers out of anyone's hands.", "Finish what Oswin started on the night of the Fall."],
@@ -51,6 +53,7 @@
     },
     {
       "id": "vorgas_host",
+      "unlock": {"chapter": 3},
       "name": "Vorga's Host",
       "summary": "A war band of goblins and hobgoblins who broke from the clans and took the Sunscar canyon bridge. They believe the Vale's towns will never share, so they mean to take.",
       "goals": ["Hold the canyon road.", "Raid the river towns before winter.", "Prove the clans' old ways are dead."],
@@ -60,6 +63,7 @@
     },
     {
       "id": "the_ash_market",
+      "unlock": {"flag": "ch1_ember_found"},
       "name": "The Ash Market",
       "summary": "The black market in ember shards, run from Emberwick's river docks. Everyone uses it; nobody admits to it.",
       "goals": ["Buy shards cheap and sell them dear.", "Stay useful to whoever wins."],
@@ -70,6 +74,7 @@
     },
     {
       "id": "glimmer_court",
+      "unlock": {"chapter": 2},
       "name": "The Glimmer Court",
       "summary": "The fey of Mirewood, who grew bright and strange around the ember that sank into the marsh. They think the ember is theirs now, and in a sense they are right.",
       "goals": ["Keep the Mirewood ember.", "Collect debts, favours and names.", "Learn what mortals are willing to forget."],
@@ -80,6 +85,7 @@
     },
     {
       "id": "scarwalkers",
+      "unlock": {"chapter": 3},
       "name": "The Scarwalkers",
       "summary": "Nomads of the Sunscar, descended from the farmers whose fields the ember burned. They worship the crater where it fell and guard it from outsiders.",
       "goals": ["Guard the Sunscar ember.", "Never be driven out again."],

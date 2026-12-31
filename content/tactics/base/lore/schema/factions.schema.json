@@ -14,6 +14,7 @@
           "replaces": { "$ref": "common.schema.json#/$defs/replaces" },
           "name": { "$ref": "common.schema.json#/$defs/text" },
           "crest": { "$ref": "common.schema.json#/$defs/artKey" },
+          "unlock": { "$ref": "common.schema.json#/$defs/unlock" },
           "summary": { "$ref": "common.schema.json#/$defs/text" },
           "goals": { "$ref": "common.schema.json#/$defs/texts" },
           "methods": { "$ref": "common.schema.json#/$defs/text" },

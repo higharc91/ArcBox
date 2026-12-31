@@ -11,18 +11,21 @@
       "beats": [
         {
           "id": "ch1_mayors_request",
+          "recap": "In Emberwick, Mayor Halden asked you to reopen the ford before the town ate its seed grain.",
           "kind": "story",
           "place": "emberwick_town",
           "summary": "In Emberwick's square at dusk, Mayor Halden asks the party to reopen the ford before the new moon: \"Will you clear them out, or will you talk to their chief?\" The Hooded Stranger watches from the inn door."
         },
         {
           "id": "ch1_the_ford_choice",
+          "recap": "You decided how to reopen the Ashen Ford.",
           "kind": "choice",
           "place": "ford_bridge",
           "summary": "The party vote that opens the campaign, as in mockup 02. A Persuasion check can win more pay from the mayor first.",
           "choices": [
             {
               "id": "ch1_force",
+              "recap": "At the Ashen Ford, you chose to take the bridge by force.",
               "label": "We'll clear the ford by force.",
               "summary": "The party storms the bridge. Mother Skarrow dies there, and the clan never forgives Emberwick.",
               "sets": [
@@ -31,6 +34,7 @@
             },
             {
               "id": "ch1_parley",
+              "recap": "At the Ashen Ford, you made peace with Mother Skarrow in exchange for a share of the town's grain.",
               "label": "We'll go and parley with the chief.",
               "summary": "The party walks up the hill to Mother Skarrow's camp, finds starving children, and brokers a deal: the bridge for a share of the town's grain.",
               "sets": [
@@ -41,6 +45,7 @@
         },
         {
           "id": "ch1_ford_assault",
+          "recap": "You took the bridge at dawn. Mother Skarrow died on the planks.",
           "kind": "battle",
           "place": "ford_bridge",
           "encounter": "ford_assault",
@@ -54,6 +59,7 @@
         },
         {
           "id": "ch1_river_crossing",
+          "recap": "Vorga's hotheads refused the truce. You cleared the crossing and held to Skarrow's bargain.",
           "kind": "battle",
           "place": "ford_bridge",
           "encounter": "river_crossing",
@@ -67,6 +73,7 @@
         },
         {
           "id": "ch1_old_maud",
+          "recap": "Old Maud saw the ember fall a hundred years ago. She remembered the Hooded Stranger standing on the bank that night.",
           "kind": "discovery",
           "place": "maud_hut",
           "summary": "On the burned bank the party meets Old Maud, who watched the ember fall a hundred years ago. \"It didn't fall, dearie. It was thrown.\" She points at the Stranger and says she saw that face that night.",
@@ -76,6 +83,7 @@
         },
         {
           "id": "ch1_granary",
+          "recap": "Halden admitted that the warm fields had been cooling for six years. The council opened the granaries.",
           "kind": "story",
           "place": "emberwick_town",
           "summary": "The town council meets over the granaries. On the parley path, feeding the clan means opening them; on the force path, Bree brings in goblin children found under the bridge. Either way Halden is pressed into admitting he has known for six years that the ember under the ford is fading, and the warm fields with it.",
@@ -83,20 +91,22 @@
         },
         {
           "id": "ch1_skarrow_song",
+          "recap": "In the hills, you heard of seven people who crossed the Greywall and came back running.",
           "kind": "camp",
           "place": "skarrow_hills",
           "summary": "Night in the hills. If the clan was spared, Mother Skarrow sings the first verses of its oldest song, about seven people who went over the Greywall and came back running. If she fell at the bridge, the party climbs to the empty camp with Dagna to bury her where she can see the ford."
         },
         {
           "id": "ch1_the_ember",
+          "recap": "Under the docks you found one of five embers. The Stranger said there was another in Mirewood.",
           "kind": "choice",
           "place": "river_docks",
           "summary": "Under the docks, the party finds the ford's ember in the riverbed, dim as a coal. The Ash Market has been chipping shards off it. A Kindled preacher named Maren Sorrel arrives in town offering to save it. The Stranger tells the party there are four more, that the next lies in Mirewood, and that this one will keep better near its sisters. The party votes on the ember, the warmth Emberwick lives on: carry it to its sisters, leave it under Dagna's guard, or let Rook ration it to the town. From here on, the party carries every ember it takes.",
           "sets": ["ch1_ember_found"],
           "choices": [
-            { "id": "ch1_take_ember", "label": "We take it with us.", "summary": "The party carries the ember away. Its warmth goes with it: the dockside fields frost over that night.", "sets": ["ch1_ember_taken"] },
-            { "id": "ch1_guard_ember", "label": "Leave it here, under Dagna's guard.", "summary": "The ember stays in the riverbed for Emberwick's sake, with two of Dagna's guards freezing on the pier.", "sets": ["ch1_ember_guarded"] },
-            { "id": "ch1_bargain_ember", "label": "Let Rook ration it to the town.", "summary": "Rook chips the ember slowly and sells the shards cheap. The town keeps warm, and forgets a little faster.", "sets": ["ch1_ember_bargained"] }
+            { "id": "ch1_take_ember", "recap": "You carried the ford's ember away. Frost came to Emberwick's docks that night.", "label": "We take it with us.", "summary": "The party carries the ember away. Its warmth goes with it: the dockside fields frost over that night.", "sets": ["ch1_ember_taken"] },
+            { "id": "ch1_guard_ember", "recap": "You left the ford's ember in the riverbed under Dagna's guard.", "label": "Leave it here, under Dagna's guard.", "summary": "The ember stays in the riverbed for Emberwick's sake, with two of Dagna's guards freezing on the pier.", "sets": ["ch1_ember_guarded"] },
+            { "id": "ch1_bargain_ember", "recap": "You let Rook ration the ember. Emberwick kept its warmth, and its people forgot a little faster.", "label": "Let Rook ration it to the town.", "summary": "Rook chips the ember slowly and sells the shards cheap. The town keeps warm, and forgets a little faster.", "sets": ["ch1_ember_bargained"] }
           ],
           "xp": 1300
         }
@@ -104,6 +114,7 @@
     },
     {
       "id": "arc_mirewood",
+      "teaser": "Under Mirewood’s drowned paths, the Glimmer Court has a price for the next ember.",
       "chapter": 2,
       "region": "mirewood",
       "title": "The Price of a Memory",
@@ -115,6 +126,7 @@
       "beats": [
         {
           "id": "ch2_drowned_waystation",
+          "recap": "At a drowned Warden waystation, a Kindled journal showed that the Glimmer Court had turned away a bid for the ember.",
           "kind": "battle",
           "place": "warden_waystation",
           "encounter": "forest_ruins",
@@ -125,6 +137,7 @@
         },
         {
           "id": "ch2_court_audience",
+          "recap": "Ysolde of the Glimmer Court granted you an audience beneath the living willow.",
           "kind": "story",
           "place": "glimmer_court_hall",
           "summary": "Ysolde grants the party an audience under the living willow. The Court will part with nothing for free.",
@@ -134,12 +147,14 @@
         },
         {
           "id": "ch2_the_bargain",
+          "recap": "The Glimmer Court offered the ember in exchange for a memory.",
           "kind": "choice",
           "place": "the_heartpool",
           "summary": "Ysolde's price for the ember is a memory: something the payer would hate to forget. Each player privately decides whether to offer one, and the party votes on the bargain.",
           "choices": [
             {
               "id": "ch2_pay",
+              "recap": "You paid the Glimmer Court with a memory and took the Mirewood ember.",
               "label": "We'll pay what the Court asks.",
               "summary": "Someone gives up a memory and the party takes the ember. The Court eats the memory, so it is never restored, even if the fire goes out. Part of the Court fades with the ember, and Ysolde thanks them anyway.",
               "sets": [
@@ -149,6 +164,7 @@
             },
             {
               "id": "ch2_trick",
+              "recap": "You tricked the Glimmer Court with a memory that was not yours and took the Mirewood ember.",
               "label": "Find a loophole in the bargain.",
               "summary": "An Arcana or Deception check: the party pays with a memory that isn't theirs, and takes the ember. It works, and the Court never forgets it.",
               "sets": [
@@ -158,6 +174,7 @@
             },
             {
               "id": "ch2_leave",
+              "recap": "You left the ember with the Glimmer Court. Ysolde owed you a favour.",
               "label": "Leave the ember with the Court.",
               "summary": "The party walks away and the ember stays with the Court. The Court owes them a favour, and pays it in Chapter V: Ysolde brings the ember to Ember Keep herself. The Kindled will try again.",
               "sets": [
@@ -168,6 +185,7 @@
         },
         {
           "id": "ch2_bree_journal",
+          "recap": "Bree showed you the journal where she writes down what she remembers of her husband.",
           "kind": "camp",
           "place": "the_last_coal",
           "summary": "Back at the Last Coal, Bree shows the party the journal where she writes down her husband, because her hearth shard is burning him away.",
@@ -177,6 +195,7 @@
         },
         {
           "id": "ch2_corvin_page",
+          "recap": "Corvin found a page in his own hand that he could not remember writing. He asked you to find the Wardens' records.",
           "kind": "discovery",
           "place": "emberwick_town",
           "summary": "Corvin finds a page in his own notebook, in his own handwriting, describing the cost of ember-fire. He doesn't remember writing it. He begs the party to find the Wardens' own records.",
@@ -199,12 +218,14 @@
       "beats": [
         {
           "id": "ch3_guest_right",
+          "recap": "Under the Scarwalkers' guest right, you heard how the ember burned the Sunscar.",
           "kind": "story",
           "place": "scarwalker_camp",
           "summary": "The Scarwalkers take the party in under guest-right and tell them that Vorga's Host holds the only bridge to the crater. Breaking guest-right in this camp is never forgiven."
         },
         {
           "id": "ch3_skarrow_messenger",
+          "recap": "Word from the Skarrow clan reached you on the Sunscar road.",
           "kind": "story",
           "place": "scarwalker_camp",
           "requires": [
@@ -217,6 +238,7 @@
         },
         {
           "id": "ch3_the_bridge",
+          "recap": "You overcame Vorga's band on the canyon bridge.",
           "kind": "battle",
           "place": "canyon_bridge",
           "encounter": "warlord_bridge",
@@ -227,12 +249,14 @@
         },
         {
           "id": "ch3_vorgas_fate",
+          "recap": "You decided what to do with Vorga after the fight for the bridge.",
           "kind": "choice",
           "place": "canyon_bridge",
           "summary": "Vorga is beaten and on his knees in the shallows.",
           "choices": [
             {
               "id": "ch3_spare_vorga",
+              "recap": "You spared Vorga after taking the bridge.",
               "label": "Send him home to his grandmother.",
               "summary": "Vorga goes back to the clan, and if Mother Skarrow lives, the Host breaks up. He'll remember who spared him.",
               "sets": [
@@ -241,6 +265,7 @@
             },
             {
               "id": "ch3_kill_vorga",
+              "recap": "You killed Vorga after taking the bridge.",
               "label": "End it here.",
               "summary": "The Host scatters into the canyons. If Mother Skarrow lives, the clan's truce with Emberwick is in danger.",
               "sets": [
@@ -251,6 +276,7 @@
         },
         {
           "id": "ch3_buried_crypt",
+          "recap": "You entered the buried crypt and saw what the Scarwalkers had been guarding.",
           "kind": "battle",
           "place": "buried_crypt",
           "encounter": "crypt_hall",
@@ -262,6 +288,7 @@
         },
         {
           "id": "ch3_maren_parley",
+          "recap": "Maren Sorrel came to parley in the Sunscar.",
           "kind": "story",
           "place": "the_crater",
           "summary": "At the crater's edge Maren Sorrel meets the party under a flag of truce. She knows the cost and thinks it worth paying. She asks the party to bring the embers to Ember Keep with her, and lets slip that she can't always tell her own memories from the ones the fire gave her. She lets the party take the crater's ember, which the Scarwalkers would never let her touch.",
@@ -284,18 +311,21 @@
       "beats": [
         {
           "id": "ch4_pilgrim_road",
+          "recap": "You followed the pilgrim road into Frostpeak Pass.",
           "kind": "story",
           "place": "pilgrim_road",
           "summary": "The Pilgrim Road up the pass, where the risen dead walk the routes they walked in life. Pip, who insisted on coming, starts singing songs she was never taught."
         },
         {
           "id": "ch4_greyhold",
+          "recap": "The records at Greyhold preserved memories the Vale had lost.",
           "kind": "discovery",
           "place": "greyhold",
           "summary": "In the frozen dwarven hold, records of the Keep's building show the Hearthflame hall was designed as a cage, not a hearth."
         },
         {
           "id": "ch4_crystal_caves",
+          "recap": "You fought through the crystal caves in Frostpeak.",
           "kind": "battle",
           "place": "cold_ember_caves",
           "encounter": "crystal_cave",
@@ -306,12 +336,14 @@
         },
         {
           "id": "ch4_ivos_choice",
+          "recap": "You faced Ivo Rime and judged his work with the dead.",
           "kind": "choice",
           "place": "rime_tower",
           "summary": "Ivo Rime has found a way to put burned memories back, and wants to try it on his dead wife.",
           "choices": [
             {
               "id": "ch4_help_ivo",
+              "recap": "You chose to help Ivo Rime.",
               "label": "Let him try.",
               "summary": "It half works. She remembers him for a minute, then is gone for good. Ivo leaves the Kindled, gives the party the cold ember, and owes them everything.",
               "sets": [
@@ -321,6 +353,7 @@
             },
             {
               "id": "ch4_stop_ivo",
+              "recap": "You chose to stop Ivo Rime.",
               "label": "Stop him.",
               "summary": "The party fights Ivo and takes his research. The cold ember is theirs, and Maren loses her scholar.",
               "sets": [
@@ -331,6 +364,7 @@
         },
         {
           "id": "ch4_rime_tower",
+          "recap": "You overcame the risen at the Rime Tower.",
           "kind": "battle",
           "place": "rime_tower",
           "encounter": "rime_tower",
@@ -341,6 +375,7 @@
         },
         {
           "id": "ch4_pip_remembers",
+          "recap": "Pip remembered a piece of the night the Keep fell.",
           "kind": "camp",
           "summary": "At camp in the snow, Pip wakes screaming with a memory that isn't hers: she was Oswin Hale, on the night of the Fall, putting out the Hearthflame, until a hooded figure stopped his hand and the flame shattered. Afterwards she insists on coming to Ember Keep: she knows the way in, because Oswin did.",
           "sets": [
@@ -363,12 +398,14 @@
       "beats": [
         {
           "id": "ch5_the_gate",
+          "recap": "At the gate of Ember Keep you gave Halvard your answer.",
           "kind": "choice",
           "place": "keep_gate",
           "summary": "Ser Halvard holds the broken gate as he has for a hundred years.",
           "choices": [
             {
               "id": "ch5_fight_halvard",
+              "recap": "You challenged Halvard at the gate of Ember Keep.",
               "label": "Fight our way past.",
               "summary": "A duel at the gate. Halvard falls, still courteous.",
               "sets": [
@@ -378,6 +415,7 @@
             },
             {
               "id": "ch5_release_halvard",
+              "recap": "You spoke Halvard's name and released him from his oath.",
               "label": "Ask the Keeper to release him.",
               "summary": "Needs the party to know what Oswin did (truth_fall). Halvard carries their message in; Oswin releases him, and Halvard thanks them and turns to dust.",
               "sets": [
@@ -390,6 +428,7 @@
         },
         {
           "id": "ch5_gate_duel",
+          "recap": "You defeated Halvard at the gate of Ember Keep.",
           "kind": "battle",
           "place": "keep_gate",
           "encounter": "keep_gate",
@@ -400,6 +439,7 @@
         },
         {
           "id": "ch5_the_archive",
+          "recap": "In the archive of Ember Keep, you read the Wardens' account of the Fall.",
           "kind": "story",
           "place": "warden_archive",
           "requires": [
@@ -412,6 +452,7 @@
         },
         {
           "id": "ch5_the_stranger",
+          "recap": "In the Keep you heard what the Hooded Stranger had carried since the Fall.",
           "kind": "story",
           "place": "warden_archive",
           "summary": "The Hooded Stranger comes out of the shadows of the archive and admits it: they stopped Oswin a century ago, because a dead flame could never go home. They want it carried back over the Greywall. They won't say who they are.",
@@ -421,6 +462,7 @@
         },
         {
           "id": "ch5_the_ritual",
+          "recap": "You survived the ritual in the Hall of the Hearthflame.",
           "kind": "battle",
           "place": "flame_hall",
           "encounter": "hall_of_the_flame",
@@ -431,12 +473,14 @@
         },
         {
           "id": "ch5_the_last_vote",
+          "recap": "You decided the fate of the Hearthflame.",
           "kind": "choice",
           "place": "flame_hall",
           "summary": "The embers are together in the hall for the first time in a century. The party votes on what becomes of the Hearthflame. These choices lead to the campaign's endings.",
           "choices": [
             {
               "id": "ch5_choose_rekindle",
+              "recap": "You chose to rekindle the Hearthflame.",
               "label": "Rekindle it.",
               "summary": "The Vale stays warm and keeps paying in memory.",
               "sets": [
@@ -445,6 +489,7 @@
             },
             {
               "id": "ch5_choose_return",
+              "recap": "You chose to return the Hearthflame.",
               "label": "Return it over the Greywall.",
               "summary": "The party carries the flame home with the Stranger.",
               "sets": [
@@ -453,6 +498,7 @@
             },
             {
               "id": "ch5_choose_extinguish",
+              "recap": "You chose to extinguish the Hearthflame.",
               "label": "Let it die.",
               "summary": "Oswin finishes his work at last, and the Vale faces the cold on its own.",
               "sets": [

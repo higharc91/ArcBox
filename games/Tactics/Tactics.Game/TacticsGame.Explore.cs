@@ -334,6 +334,7 @@ public sealed partial class TacticsGame
     /// <summary>Out of the world, to anywhere: everything walking runs on ends here, and the place is saved at once.</summary>
     private void LeaveExploration()
     {
+        _knowledgeReaders.Clear();
         _ctx.CancelTimer(MobTimer);
         _ctx.CancelTimer(MobAmbushTimer);
         Halt();
@@ -805,7 +806,9 @@ public sealed partial class TacticsGame
         {
             World = (_doc.World ?? new WorldSave(_region!.Def.Id, _at, _facing, null, [], [])) with
             {
-                Region = _region!.Def.Id, At = _at, Facing = _facing, LastLeader = _sessionLead ?? _doc.World?.LastLeader,
+                Region = _region!.Def.Id,
+                ChapterReached = Math.Max(_doc.World?.ChapterReached ?? 0, _region.Def.Chapter),
+                At = _at, Facing = _facing, LastLeader = _sessionLead ?? _doc.World?.LastLeader,
             },
         };
     }
