@@ -27,6 +27,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -249,8 +250,33 @@ def _features(ogg: Path) -> tuple[float, float]:
     return (float(np.median(pitches)) if pitches else math.nan), centroid
 
 
+def _duration(path: Path) -> float:
+    return float(subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+        text=True))
+
+
+def _speech_seconds(text: str) -> float:
+    words = re.findall(r"\b\w+(?:['’]\w+)*", text)
+    return .6 + len(words) / 2.7
+
+
+def duration_findings(job: dict, seconds: float) -> list[str]:
+    """Spot slow takes and takes consistent with reading the inline direction."""
+    line = _speech_seconds(job["text"])
+    request = _speech_seconds(job["renderText"])
+    reasons = []
+    if seconds > max(2 * line, line + 4):
+        reasons.append("longer than the caption limit")
+    # A direction that adds only a few words can put normal pacing past the midpoint.
+    # Require a material slowdown before counting proximity to the full request.
+    if request > line and seconds >= 1.7 * line and abs(seconds - request) < abs(seconds - line):
+        reasons.append("closer to the full directed request")
+    return reasons
+
+
 def check(report_path: Path | None = None) -> int:
-    """Measure pitch AND brightness, including new-versus-existing identity drift; cache unchanged clips."""
+    """Screen for spoken instructions and voice drift, caching audio measurements."""
     import statistics
     cache_path = ROOT / ".cache" / "tactics-voice-features.json"
     cache_path.parent.mkdir(exist_ok=True)
@@ -259,19 +285,24 @@ def check(report_path: Path | None = None) -> int:
     records = assets.get("npcsAndQuests", []) + assets.get("ashmawBounty", []) + assets.get("voiceRecasts", []) + assets.get("ashenFordSecrets", [])
     new_raws = {r["raw"] for r in records}
     by = {}
+    flagged = []
     for j in jobs():
         if not j["done"]: continue
         path = AUDIO / j["file"]
         key = f"{j['file']}:{path.stat().st_size}"
         if key not in cache:
             p, c = _features(path)
-            dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], text=True))
+            dur = _duration(path)
             cache[key] = [p if math.isfinite(p) else None, c, dur]
             if len(cache) % 25 == 0: cache_path.write_text(json.dumps(cache))
         p, c, dur = cache[key]
+        reasons = duration_findings(j, dur)
+        if reasons:
+            flagged.append(dict(speaker=j["speaker"], line=j["id"], kind="delivery_length", seconds=round(dur, 2),
+                                captionSeconds=round(_speech_seconds(j["text"]), 2), reasons=reasons))
         by.setdefault(f"{j['speaker']}.{j['cast']}", []).append(dict(id=j["id"], pitch=p, centroid=c, duration=dur, new=j["raw"] in new_raws))
     cache_path.write_text(json.dumps(cache))
-    flagged, comparisons = [], []
+    comparisons = []
     for who, rows in sorted(by.items()):
         voiced = [r["pitch"] for r in rows if r["pitch"] and r["duration"] >= 1.2]
         if not voiced: continue

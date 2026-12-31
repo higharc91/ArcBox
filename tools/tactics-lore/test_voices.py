@@ -1,9 +1,31 @@
 """Recast planning must invalidate recordings without disturbing other speakers."""
 import copy
+import shutil
+import tempfile
 import unittest
+import wave
+from pathlib import Path
 from unittest.mock import patch
 
 import voices
+
+
+class DeliveryLengthTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("ffprobe"), "ffprobe is required to measure a WAV")
+    def test_synthetic_overlong_audio_is_flagged(self):
+        job = {"text": "You came home.", "renderText": "You came home."}
+        with tempfile.TemporaryDirectory() as tmp:
+            clip = Path(tmp) / "long.wav"
+            with wave.open(str(clip), "wb") as wav:
+                wav.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
+                wav.writeframes(bytes(2 * 8000 * 8))
+            self.assertEqual(["longer than the caption limit"], voices.duration_findings(job, voices._duration(clip)))
+
+    def test_full_request_can_flag_a_clip_below_the_caption_limit(self):
+        job = {"text": "Tonight we cross the ford together.",
+               "renderText": "<Speak this softly, as if warning a friend.> Tonight we cross the ford together."}
+        self.assertEqual(["closer to the full directed request"], voices.duration_findings(job, 5.5))
+        self.assertEqual([], voices.duration_findings(job, 4))
 
 
 class RecastPlanningTests(unittest.TestCase):
