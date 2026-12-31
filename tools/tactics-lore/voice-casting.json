@@ -39,15 +39,111 @@
   "characters": {
     "narrator": {
       "preset": "Algieba",
-      "note": "warm storyteller"
+      "note": "warm storyteller",
+      "approvedRenderText": {
+        "sq_narrator_005": {
+          "text": "Ink, date, and countermark. Enough to ask a direct question.",
+          "preset": "Algieba",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Quiet, clear storyteller; intimate and grounded, leave room for the cold.",
+            "mood": "idle"
+          },
+          "renderText": "Ink, date, and countermark. <short pause> Enough to ask a direct question."
+        },
+        "sq_narrator_007": {
+          "text": "Under an oiled cover, a store of charcoal has stayed dry. The dockmaster's mark releases one bundle for the town forge.",
+          "preset": "Algieba",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Quiet, clear storyteller; intimate and grounded, leave room for the cold.",
+            "mood": "idle"
+          },
+          "renderText": "Under an oiled cover, a store of charcoal has stayed dry. <short pause> The dockmaster's mark releases one bundle for the town forge."
+        },
+        "sq_narrator_008": {
+          "text": "Ordinary charcoal, carefully kept. Enough to put heat back into Tobin's work.",
+          "preset": "Algieba",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Quiet, clear storyteller; intimate and grounded, leave room for the cold.",
+            "mood": "idle"
+          },
+          "renderText": "Ordinary charcoal, carefully kept. <short pause> Enough to put heat back into Tobin's work."
+        },
+        "sq_narrator_010": {
+          "text": "Annet's whistle rests beside her stone, its cord tucked out of the mud. There is no need to sound it.",
+          "preset": "Algieba",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Quiet, clear storyteller; intimate and grounded, leave room for the cold.",
+            "mood": "idle"
+          },
+          "renderText": "Annet's whistle rests beside her stone, its cord tucked out of the mud. <short pause> There is no need to sound it."
+        }
+      }
     },
     "halden_varrow": {
       "preset": "Charon",
-      "note": "warm baritone, hoarse"
+      "note": "warm baritone, hoarse",
+      "approvedRenderText": {
+        "sq_halden_varrow_007": {
+          "text": "I will have the sacks counted in daylight, with witnesses. Your payment comes from my purse. Let us begin with that much honesty.",
+          "preset": "Charon",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Measured, respectable civic baritone; warm by habit, tired pauses; never an oily villain.",
+            "mood": "idle"
+          },
+          "renderText": "I will have the sacks counted in daylight, with witnesses. <short pause> Your payment comes from my purse. Let us begin with that much honesty."
+        },
+        "sq_halden_varrow_008": {
+          "text": "Then take the tally. She respects a written account, even when she dislikes the sum.",
+          "preset": "Charon",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Measured, respectable civic baritone; warm by habit, tired pauses; never an oily villain.",
+            "mood": "idle"
+          },
+          "renderText": "Then take the tally. <short pause> She respects a written account, even when she dislikes the sum."
+        },
+        "sq_halden_varrow_009": {
+          "text": "The seed has been counted. This time the town saw the count. Thank you.",
+          "preset": "Charon",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Measured, respectable civic baritone; warm by habit, tired pauses; never an oily villain.",
+            "mood": "idle"
+          },
+          "renderText": "The seed has been counted. <short pause> This time the town saw the count. Thank you."
+        }
+      }
     },
     "corvin_ashby": {
       "preset": "Sadachbia",
-      "note": "light, quick, anxious"
+      "note": "light, quick, anxious",
+      "approvedRenderText": {
+        "sq_corvin_ashby_004": {
+          "text": "Watch what changes. The waterline, the birds, the heat in a stone. Memory is useful; measurements are kinder to an argument.",
+          "preset": "Sadachbia",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Light, quick, a little anxious; precise educated words with warm, distracted curiosity.",
+            "mood": "idle"
+          },
+          "renderText": "Watch what changes. <short pause> The waterline, the birds, the heat in a stone. Memory is useful; measurements are kinder to an argument."
+        },
+        "sq_corvin_ashby_005": {
+          "text": "If you find a warm stone where it should be cold, bring it. Carefully.",
+          "preset": "Sadachbia",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Light, quick, a little anxious; precise educated words with warm, distracted curiosity.",
+            "mood": "idle"
+          },
+          "renderText": "If you find a warm stone where it should be cold, bring it. <short pause> Carefully."
+        }
+      }
     },
     "tobin_fell": {
       "preset": "Orus",
@@ -56,7 +152,49 @@
     },
     "rook": {
       "preset": "Umbriel",
-      "note": "dry, low, unhurried"
+      "note": "dry, low, unhurried",
+      "approvedRenderText": {
+        "sq_rook_001": {
+          "text": "Tobin sent you? I have charcoal. Dry, counted, and quite ordinary. He can mend my cart axle when the forge is hot.",
+          "preset": "Umbriel",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Low, easy, confidential dockside voice; a smile kept just out of sight.",
+            "mood": "idle"
+          },
+          "renderText": "Tobin sent you? <short pause> I have charcoal. Dry, counted, and quite ordinary. He can mend my cart axle when the forge is hot."
+        },
+        "sq_rook_002": {
+          "text": "Take the marked bundle. Tell Tobin I remember my debts, and his. No shards in this bargain.",
+          "preset": "Umbriel",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Low, easy, confidential dockside voice; a smile kept just out of sight.",
+            "mood": "idle"
+          },
+          "renderText": "Take the marked bundle. <short pause> Tell Tobin I remember my debts, and his. No shards in this bargain."
+        },
+        "sq_rook_003": {
+          "text": "The bundle went to the forge. I will bring the cart when the road lets me.",
+          "preset": "Umbriel",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Low, easy, confidential dockside voice; a smile kept just out of sight.",
+            "mood": "idle"
+          },
+          "renderText": "The bundle went to the forge. <short pause> I will bring the cart when the road lets me."
+        },
+        "sq_rook_004": {
+          "text": "Fair enough. Mind the boards. They are older than my promises.",
+          "preset": "Umbriel",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Low, easy, confidential dockside voice; a smile kept just out of sight.",
+            "mood": "idle"
+          },
+          "renderText": "Fair enough. <short pause> Mind the boards. They are older than my promises."
+        }
+      }
     },
     "vorga": {
       "preset": "Iapetus",
@@ -86,7 +224,10 @@
     "lark": {
       "preset": "Callirrhoe",
       "pitch": 3,
-      "linePitch": { "ch3_guest_right_arrive_3": -2, "bark_lark_ally_down_1": 0 },
+      "linePitch": {
+        "ch3_guest_right_arrive_3": -2,
+        "bark_lark_ally_down_1": 0
+      },
       "note": "androgynous, musical; recast 2026-11-13 from Aoede (rejected: read as a generic thirties woman). Approved audition: Callirrhoe -2 at median 190 Hz, kept as ch3_guest_right_arrive_3's clip. Batch renders sit lower (raw ~158 Hz), so the cast pitch is +3 to match it (~190 Hz), approved 2026-11-14"
     },
     "bree_tallow": {
@@ -119,7 +260,19 @@
     "pip_ashdown": {
       "preset": "Leda",
       "pitch": 3,
-      "note": "a child; shares earnest.high, pitched up"
+      "note": "a child; shares earnest.high, pitched up",
+      "approvedRenderText": {
+        "sq_pip_ashdown_005": {
+          "text": "It is heavier than I thought. I will take it back when I visit her. Promise.",
+          "preset": "Leda",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "Bright, quick child voice; curious and earnest, small pauses when something hurts.",
+            "mood": "idle"
+          },
+          "renderText": "It is heavier than I thought. <short pause> I will take it back when I visit her. Promise."
+        }
+      }
     },
     "old_maud": {
       "preset": "Gacrux",
@@ -132,7 +285,7 @@
           "direction": "A woman aged105. Ancient, dry, papery voice with age-cracked creak, light breathy quaver and frail breath support. Soft low-mid register. Unhurried short phrases with small natural pauses. Warm, wry rural English manner; perfectly lucid and self-possessed. Clearly very elderly, not a young actress speaking slowly, not the firm resonant guard captain. No cartoon witch or theatrical croak. Speak only the dialogue.",
           "text": "Sit down, dearie. I've waited a hundred years, I can wait while you sit.",
           "lineDelivery": null,
-          "renderText": "<A woman aged105. Ancient, dry, papery voice with age-cracked creak, light breathy quaver and frail breath support. Soft low-mid register. Unhurried short phrases with small natural pauses. Warm, wry rural English manner; perfectly lucid and self-possessed. Clearly very elderly, not a young actress speaking slowly, not the firm resonant guard captain. No cartoon witch or theatrical croak. Speak only the dialogue.> Sit down, dearie. I\u2019ve waited a hundred years, I can wait while you sit."
+          "renderText": "<A woman aged105. Ancient, dry, papery voice with age-cracked creak, light breathy quaver and frail breath support. Soft low-mid register. Unhurried short phrases with small natural pauses. Warm, wry rural English manner; perfectly lucid and self-possessed. Clearly very elderly, not a young actress speaking slowly, not the firm resonant guard captain. No cartoon witch or theatrical croak. Speak only the dialogue.> Sit down, dearie. I’ve waited a hundred years, I can wait while you sit."
         },
         "ch1_maud_who_1": {
           "preset": "Gacrux",
@@ -302,7 +455,29 @@
     "townsfolk_goblin_cutthroat": {
       "preset": "Iapetus",
       "pitch": -3,
-      "note": "goblin cutthroat: shares Iapetus with a distinct -3 semitone register; rasping, narrow throat, hungry and wary; distinct from Mother Skarrow"
+      "note": "goblin cutthroat: shares Iapetus with a distinct -3 semitone register; rasping, narrow throat, hungry and wary; distinct from Mother Skarrow",
+      "approvedRenderText": {
+        "town_goblin_cutthroat_1": {
+          "text": "Fine boots. Must be warm having two good ones.",
+          "preset": "Iapetus",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "sly, scratchy goblin voice, dry amusement",
+            "mood": "idle"
+          },
+          "renderText": "Fine boots. <short pause> Must be warm having two good ones."
+        },
+        "town_goblin_cutthroat_2": {
+          "text": "Town locks its grain. Calls us thieves. Clever town.",
+          "preset": "Iapetus",
+          "direction": null,
+          "lineDelivery": {
+            "direction": "sly, scratchy goblin voice, dry amusement",
+            "mood": "idle"
+          },
+          "renderText": "Town locks its grain. <short pause> Calls us thieves. Clever town."
+        }
+      }
     },
     "townsfolk_goblin_spear": {
       "preset": "Orus",

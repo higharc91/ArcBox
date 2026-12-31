@@ -15486,5 +15486,141 @@
       "job": "job_TtSD572rwKbvrSCLfzfB1ChW",
       "issue": 81
     }
+  ],
+  "reviewedDelivery": {
+    "bark_old_maud_town_5.6bb37cf4.ogg": {
+      "sha256": "36c4456dbd035aefdf7fdaf691c40aed50075aacbe6a9276d0f36deac4c6af76",
+      "reason": "The 9.60-second clip contains the caption at Maud’s deliberately slow pace, as confirmed by speech recognition."
+    }
+  },
+  "promptRepairs": [
+    {
+      "line": "sq_halden_varrow_007",
+      "asset": "asset_9XcWkEAtacAhLpaJPQq71E8u",
+      "cost": 2,
+      "job": "job_8XYmiyPW6W4GpXhomzixv6Qn",
+      "raw": "Charon.fd6935f5",
+      "issue": 279
+    },
+    {
+      "line": "sq_halden_varrow_008",
+      "asset": "asset_vTyZtYVEZG45xFDnEbZS4NEm",
+      "cost": 1,
+      "job": "job_SWQuaxLn6DGm3HoebfpPd2zB",
+      "raw": "Charon.38bc2c96",
+      "issue": 279
+    },
+    {
+      "line": "sq_halden_varrow_009",
+      "asset": "asset_W2YXjcQuLNH9inCUsiTjsSo2",
+      "cost": 1,
+      "job": "job_q8KcRQAwSbCzm1RDntPdAd1W",
+      "raw": "Charon.313f2c2a",
+      "issue": 279
+    },
+    {
+      "line": "sq_corvin_ashby_004",
+      "asset": "asset_gL4z3RWsDSkA1DL6MP34gRqM",
+      "cost": 2,
+      "job": "job_gDJhVE3Zer9u82kwPE5aaK2J",
+      "raw": "Sadachbia.ec18da0e",
+      "issue": 279
+    },
+    {
+      "line": "sq_corvin_ashby_005",
+      "asset": "asset_9LvCJrCTB4tpkb5qk2VQeZiB",
+      "cost": 1,
+      "job": "job_KxHTQwCfcxmH461iUUJFFjGx",
+      "raw": "Sadachbia.16d8f815",
+      "issue": 279
+    },
+    {
+      "line": "sq_pip_ashdown_005",
+      "asset": "asset_KXqmc3iQUmfn6qA2nU8oaJBw",
+      "cost": 1,
+      "job": "job_YkY3YtAYFfZibGoiUHRFyGUQ",
+      "raw": "Leda.4318d024",
+      "issue": 279
+    },
+    {
+      "line": "sq_rook_001",
+      "asset": "asset_4R8M3Lua5v24qV5ksv82wiAy",
+      "cost": 2,
+      "job": "job_QwtNag9cBaE7Zs8BJwgAkQgZ",
+      "raw": "Umbriel.5641ce99",
+      "issue": 279
+    },
+    {
+      "line": "sq_rook_002",
+      "asset": "asset_UjGMgbs5mi3jFwDjft1rjQUA",
+      "cost": 1,
+      "job": "job_1SFN6SXU5Sw6bSaww8pUv6UF",
+      "raw": "Umbriel.a8535ae0",
+      "issue": 279
+    },
+    {
+      "line": "sq_rook_003",
+      "asset": "asset_NEx36cJMqw21V5Cw4V23BYf9",
+      "cost": 1,
+      "job": "job_8q9s14Zp3MnrVrB7ph3yajjE",
+      "raw": "Umbriel.dbf2c090",
+      "issue": 279
+    },
+    {
+      "line": "sq_rook_004",
+      "asset": "asset_TVTn8QyFhsVpg2SnqqiVGkXu",
+      "cost": 1,
+      "job": "job_2ZEr124i3TEEy5T2BwdWq8aw",
+      "raw": "Umbriel.52f69402",
+      "issue": 279
+    },
+    {
+      "line": "sq_narrator_005",
+      "asset": "asset_Zz3fbQn2aYWbUkRPePsKSzn2",
+      "cost": 1,
+      "job": "job_r1rqjAGqBfGLmgCSisNMRqHY",
+      "raw": "Algieba.652b808b",
+      "issue": 279
+    },
+    {
+      "line": "sq_narrator_007",
+      "asset": "asset_CkY67vmeVCaAQzSK455Ai3GD",
+      "cost": 2,
+      "job": "job_TBck6QHQoGiYeg3ZFN5U5sd8",
+      "raw": "Algieba.90f9b879",
+      "issue": 279
+    },
+    {
+      "line": "sq_narrator_008",
+      "asset": "asset_QTF3z57EbXqM8EvkCpR2STVi",
+      "cost": 1,
+      "job": "job_uD1QGVyBieoWRsEUTRk6ZE2y",
+      "raw": "Algieba.3d0d28e6",
+      "issue": 279
+    },
+    {
+      "line": "sq_narrator_010",
+      "asset": "asset_TnSUJno7sbv5EJqNKvLr1Y3X",
+      "cost": 2,
+      "job": "job_EK23FkKfea1U3681qw1RAJrJ",
+      "raw": "Algieba.47d7ce90",
+      "issue": 279
+    },
+    {
+      "line": "town_goblin_cutthroat_1",
+      "asset": "asset_Wdc2uTCGWkusoLiHio7Cq4aF",
+      "cost": 1,
+      "job": "job_CT14L7Ht74cAZT2hpBYQRAQT",
+      "raw": "Iapetus.b8a86ed2",
+      "issue": 279
+    },
+    {
+      "line": "town_goblin_cutthroat_2",
+      "asset": "asset_8A3od8EfXmE8GoyXSf64rRAU",
+      "cost": 1,
+      "job": "job_wNYXNipvgb45yW77QSV2SGVj",
+      "raw": "Iapetus.ac881ca0",
+      "issue": 279
+    }
   ]
 }
