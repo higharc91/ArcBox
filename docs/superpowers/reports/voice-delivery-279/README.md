@@ -30,3 +30,5 @@ The four borderline clips listed in the issue were checked with offline transcri
 The first import hit an FFmpeg filter-graph abort. The importer now uses its split-filter retry for that error and stages encoding before publishing the result. The same WAV then imported successfully.
 
 The final pack-wide voice check passed with zero findings. The full repository run caught a portrait test that still required a separate image for every Hooded Stranger mood. The assertion now uses the portrait catalogue’s explicit idle fallback for single-mood speakers. All 1,672 Tactics logic tests passed on replay.
+
+The repository build reported zero warnings. The full run recorded 8,897 of 8,898 .NET tests passing with zero skips, and the corrected logic-suite replay passed all 1,672 tests. The 717 phone tests, production build, 24 Node tests, 184 Python tests, lore validation, and documentation checks passed.
