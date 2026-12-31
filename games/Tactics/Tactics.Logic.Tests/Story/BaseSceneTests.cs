@@ -80,17 +80,22 @@ public sealed class BaseSceneTests
         using var manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(ContentPaths.ContentBase, "portraits", "manifest.json")));
         var moods = manifest.RootElement.GetProperty("moods").EnumerateObject().Select(m => m.Name).ToHashSet();
         var presets = manifest.RootElement.GetProperty("presets");
+        var singleMood = manifest.RootElement.GetProperty("singleMood").EnumerateArray().Select(p => p.GetString()).ToHashSet();
 
         Assert.Equal(["idle", "hurt", "happy", "angry", "sad", "surprised"], moods);
         var speakers = Book.Scenes.SelectMany(s => s.Lines).Select(l => l.Speaker).Where(s => s != SceneDef.Narrator).Distinct().Order().ToList();
         Assert.Equal(19, speakers.Count);
         foreach (var speaker in speakers)
         {
-            var preset = Book.Character(speaker)!.Preset;
+            var character = Book.Character(speaker)!;
+            var preset = character.Portrait ?? character.Preset;
             Assert.True(presets.TryGetProperty(preset, out var art), $"'{speaker}' has the preset '{preset}', which has no portraits.");
             foreach (var mood in moods)
-                Assert.True(art.TryGetProperty(mood, out var file) && File.Exists(Path.Combine(ContentPaths.ContentBase, "portraits", file.GetString()!)),
-                    $"'{speaker}' ({preset}) has no '{mood}' portrait.");
+            {
+                var requiredMood = singleMood.Contains(preset) ? "idle" : mood;
+                Assert.True(art.TryGetProperty(requiredMood, out var file) && File.Exists(Path.Combine(ContentPaths.ContentBase, "portraits", file.GetString()!)),
+                    $"'{speaker}' ({preset}) has no '{requiredMood}' portrait.");
+            }
         }
         foreach (var line in Book.Scenes.SelectMany(s => s.Lines))
             Assert.Contains(line.Mood, moods);
