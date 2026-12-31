@@ -28,8 +28,10 @@ import hashlib
 import json
 import math
 import re
+import signal
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -193,23 +195,22 @@ def encode(wav: Path, ogg: Path, pitch: float = 0, filt: str = "") -> None:
         chain.append(FILTERS[filt])
     trim = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05"
     level = ["loudnorm=I=-16:TP=-1.5:LRA=11", f"aresample={RATE}"]
-    out = ["-ac", "1", "-c:a", "libvorbis", "-q:a", "5", "-map_metadata", "-1", "-fflags", "+bitexact",
-           "-flags:a", "+bitexact", str(ogg)]
     ff = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
-    try:
-        subprocess.run(ff + ["-i", str(wav), "-af", ",".join(chain + [trim, "areverse", trim, "areverse"] + level)]
-                       + out, check=True, timeout=60)
-    except subprocess.TimeoutExpired:
-        # On rare clips ffmpeg's graph deadlocks when the reverse-trim feeds loudnorm (idle CPU, no output). Split it:
-        # shape and trim to a lossless float WAV, then level and encode. Still deterministic: a clip that hangs always
-        # hangs, so it always takes this path.
-        mid = ogg.with_suffix(".trim.wav")
+    shape = ",".join(chain + [trim, "areverse", trim, "areverse"])
+    with tempfile.TemporaryDirectory(dir=ogg.parent) as temp:
+        staged = Path(temp) / ogg.name
+        out = ["-ac", "1", "-c:a", "libvorbis", "-q:a", "5", "-map_metadata", "-1", "-fflags", "+bitexact",
+               "-flags:a", "+bitexact", str(staged)]
         try:
-            subprocess.run(ff + ["-i", str(wav), "-af", ",".join(chain + [trim, "areverse", trim, "areverse"]),
-                                 "-c:a", "pcm_f32le", str(mid)], check=True, timeout=60)
+            subprocess.run(ff + ["-i", str(wav), "-af", ",".join([shape, *level])] + out, check=True, timeout=60)
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
+            # Some ffmpeg builds hang or abort when loudnorm follows the reverse trims in one graph.
+            if isinstance(exc, subprocess.CalledProcessError) and exc.returncode != -signal.SIGABRT:
+                raise
+            mid = Path(temp) / "trimmed.wav"
+            subprocess.run(ff + ["-i", str(wav), "-af", shape, "-c:a", "pcm_f32le", str(mid)], check=True, timeout=60)
             subprocess.run(ff + ["-i", str(mid), "-af", ",".join(level)] + out, check=True, timeout=60)
-        finally:
-            mid.unlink(missing_ok=True)
+        staged.replace(ogg)
 
 
 def write_manifest() -> dict:
@@ -268,9 +269,9 @@ def duration_findings(job: dict, seconds: float) -> list[str]:
     reasons = []
     if seconds > max(2 * line, line + 4):
         reasons.append("longer than the caption limit")
-    # A direction that adds only a few words can put normal pacing past the midpoint.
-    # Require a material slowdown before counting proximity to the full request.
-    if request > line and seconds >= 1.7 * line and abs(seconds - request) < abs(seconds - line):
+    # A short direction can put normal pacing past the midpoint. For this second
+    # signal, require time to read the full request and a material slowdown.
+    if request > line and seconds >= max(1.8 * line, request):
         reasons.append("closer to the full directed request")
     return reasons
 
@@ -284,6 +285,7 @@ def check(report_path: Path | None = None) -> int:
     assets = json.loads((ROOT / "tools/tactics-lore/voice-assets.json").read_text())
     records = assets.get("npcsAndQuests", []) + assets.get("ashmawBounty", []) + assets.get("voiceRecasts", []) + assets.get("ashenFordSecrets", [])
     new_raws = {r["raw"] for r in records}
+    reviewed_delivery = assets.get("reviewedDelivery", {})
     by = {}
     flagged = []
     for j in jobs():
@@ -297,7 +299,7 @@ def check(report_path: Path | None = None) -> int:
             if len(cache) % 25 == 0: cache_path.write_text(json.dumps(cache))
         p, c, dur = cache[key]
         reasons = duration_findings(j, dur)
-        if reasons:
+        if reasons and reviewed_delivery.get(j["file"], {}).get("sha256") != hashlib.sha256(path.read_bytes()).hexdigest():
             flagged.append(dict(speaker=j["speaker"], line=j["id"], kind="delivery_length", seconds=round(dur, 2),
                                 captionSeconds=round(_speech_seconds(j["text"]), 2), reasons=reasons))
         by.setdefault(f"{j['speaker']}.{j['cast']}", []).append(dict(id=j["id"], pitch=p, centroid=c, duration=dur, new=j["raw"] in new_raws))

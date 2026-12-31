@@ -1,6 +1,8 @@
 """Recast planning must invalidate recordings without disturbing other speakers."""
 import copy
 import shutil
+import signal
+import subprocess
 import tempfile
 import unittest
 import wave
@@ -24,8 +26,32 @@ class DeliveryLengthTests(unittest.TestCase):
     def test_full_request_can_flag_a_clip_below_the_caption_limit(self):
         job = {"text": "Tonight we cross the ford together.",
                "renderText": "<Speak this softly, as if warning a friend.> Tonight we cross the ford together."}
-        self.assertEqual(["closer to the full directed request"], voices.duration_findings(job, 5.5))
+        self.assertEqual(["closer to the full directed request"], voices.duration_findings(job, 6.2))
         self.assertEqual([], voices.duration_findings(job, 4))
+
+
+class EncodingTests(unittest.TestCase):
+    def test_filter_graph_abort_retries_without_replacing_the_live_clip_early(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            clip = root / "line.ogg"
+            clip.write_bytes(b"previous take")
+            calls = []
+
+            def run(command, **_kwargs):
+                output = Path(command[-1])
+                calls.append(output)
+                self.assertEqual(b"previous take", clip.read_bytes())
+                if len(calls) == 1:
+                    output.write_bytes(b"incomplete output")
+                    raise subprocess.CalledProcessError(-signal.SIGABRT, command)
+                output.write_bytes(b"complete output")
+
+            with patch.object(voices.subprocess, "run", side_effect=run):
+                voices.encode(root / "line.wav", clip)
+            self.assertEqual(["line.ogg", "trimmed.wav", "line.ogg"], [p.name for p in calls])
+            self.assertEqual(b"complete output", clip.read_bytes())
+            self.assertEqual([clip], list(root.iterdir()))
 
 
 class RecastPlanningTests(unittest.TestCase):
