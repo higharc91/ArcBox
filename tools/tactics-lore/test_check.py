@@ -24,6 +24,19 @@ class CheckTests(unittest.TestCase):
             shutil.copy2(source / file, target / file)
         return target
 
+    def test_sequel_seeds_require_unique_ids_and_live_anchors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lore = self._mutable_base_lore(Path(tmp))
+            path = lore / "world.json"
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            first, second = doc["seeds"][:2]
+            first["anchor"] = "missing_setup"
+            second["id"] = first["id"]
+            path.write_text(json.dumps(doc), encoding="utf-8")
+            errors = check.check([lore])
+        self.assertIn("base/world.json#/seeds/0/anchor: no lore line or background has the id 'missing_setup'", errors)
+        self.assertTrue(any("/seeds/1/id: the sequel seed" in error for error in errors), errors)
+
     def test_beat_and_choice_experience_rejects_negative_rewards(self):
         for target in ("beat", "choice"):
             with self.subTest(target=target), tempfile.TemporaryDirectory() as tmp:

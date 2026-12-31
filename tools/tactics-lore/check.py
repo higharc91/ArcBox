@@ -195,7 +195,7 @@ def check(lore_dirs: list[Path], content: Path = CONTENT) -> Errors:
 
     defs: dict[str, dict[str, tuple[dict, str]]] = {k: {} for k in
                                                     ("character", "faction", "region", "place", "codex", "era", "event",
-                                                     "voice", "background", "arc", "beat", "ending", "scene")}
+                                                     "voice", "background", "arc", "beat", "ending", "scene", "seed")}
     barks: list[tuple[dict, str]] = []
     scenes: list[tuple[dict, str]] = []
     docs: list[tuple[dict, str]] = []
@@ -245,6 +245,8 @@ def check(lore_dirs: list[Path], content: Path = CONTENT) -> Errors:
                 if world_seen:
                     errors.add(where, "", f"only one world.json is allowed; {world_seen} already defines the world")
                 world_seen = where
+                for n, entry in enumerate(doc.get("seeds", [])):
+                    _define(defs["seed"], entry, where, f"/seeds/{n}", "sequel seed", errors)
             elif kind == "timeline":
                 for e, era in enumerate(doc["eras"]):
                     _define(defs["era"], era, where, f"/eras/{e}", "era", errors)
@@ -324,6 +326,11 @@ def check(lore_dirs: list[Path], content: Path = CONTENT) -> Errors:
                             errors.add("townsfolk", "/presets", f"placed preset '{person['preset']}' has no bark set")
     rules = rules_ids(content)
     _references(defs, barks, art, rules, errors, set(json.loads((content / "portraits/manifest.json").read_text())["presets"]), encounter_units(content))
+    for seed, location in defs["seed"].values():
+        anchor = seed["anchor"]
+        if anchor not in line_ids and anchor not in defs["background"]:
+            where, _, pointer = location.partition("#")
+            errors.add(where, f"{pointer}/anchor", f"no lore line or background has the id '{anchor}'")
     _side_content(defs, docs, scenes, content, errors)
     _scenes(defs, scenes, rules, errors)
     if defs["arc"]:
