@@ -123,6 +123,29 @@
               }
             },
             {
+              "id": "winter_flour",
+              "label": "The mills can't feed the low fields with the bridge shut. Show us the crossing.",
+              "to": "close",
+              "tags": {
+                "race": [
+                  "halfling"
+                ]
+              }
+            },
+            {
+              "id": "watch_crossing",
+              "label": "I've held a crossing before. Show me where the watch was standing.",
+              "to": "close",
+              "tags": {
+                "class": [
+                  "fighter"
+                ],
+                "race": [
+                  "human"
+                ]
+              }
+            },
+            {
               "id": "bridge",
               "label": "Show us the bridge.",
               "to": "close"
@@ -730,6 +753,16 @@
               }
             },
             {
+              "id": "winter_agreement",
+              "label": "My neighbours on both banks still need to eat. Can we settle on grain instead of blood?",
+              "to": "terms",
+              "tags": {
+                "race": [
+                  "half_elf"
+                ]
+              }
+            },
+            {
               "id": "terms",
               "label": "Give us the bridge, and we'll talk about grain.",
               "to": "terms"
@@ -1032,6 +1065,16 @@
               }
             },
             {
+              "id": "learn_song",
+              "label": "Let me hear the song. I'll carry it downriver if no one else can.",
+              "to": "song",
+              "tags": {
+                "class": [
+                  "bard"
+                ]
+              }
+            },
+            {
               "id": "over",
               "label": "It's over.",
               "to": "over"
@@ -1276,6 +1319,34 @@
               "tags": {
                 "background": [
                   "sage"
+                ]
+              }
+            },
+            {
+              "id": "red_sky",
+              "label": "Heat leaves a pattern in everything it touches. What did the sky look like that night?",
+              "to": "fell",
+              "tags": {
+                "class": [
+                  "sorcerer",
+                  "wizard"
+                ],
+                "race": [
+                  "tiefling",
+                  "dragonborn"
+                ]
+              }
+            },
+            {
+              "id": "living_memory",
+              "label": "What do the people here leave out when they tell the story of the Fall?",
+              "to": "fell",
+              "tags": {
+                "race": [
+                  "elf"
+                ],
+                "subclass": [
+                  "wizard.chronomancer"
                 ]
               }
             },
@@ -1558,6 +1629,21 @@
               }
             },
             {
+              "id": "stores",
+              "label": "A winter's ration is measured against a bad harvest. How long have you been doing these sums?",
+              "check": {
+                "skill": "insight",
+                "dc": 14,
+                "pass": "sums_pass",
+                "fail": "sums_fail"
+              },
+              "tags": {
+                "race": [
+                  "gnome"
+                ]
+              }
+            },
+            {
               "id": "noble",
               "label": "Lady Marrowby. Your family would want this handled quietly.",
               "to": "noble",
@@ -1574,6 +1660,20 @@
               "tags": {
                 "background": [
                   "acolyte"
+                ]
+              }
+            },
+            {
+              "id": "open_hearth",
+              "label": "Mother Aubrine, keep the hearth open for both banks. Let the chapel be the first to give.",
+              "to": "acolyte",
+              "tags": {
+                "class": [
+                  "cleric",
+                  "paladin"
+                ],
+                "race": [
+                  "aasimar"
                 ]
               }
             },
@@ -2399,9 +2499,32 @@
               "to": "words"
             },
             {
+              "id": "long_watch",
+              "label": "I'll keep a vigil for her. What should be said at her grave?",
+              "to": "words",
+              "tags": {
+                "class": [
+                  "monk"
+                ],
+                "race": [
+                  "goliath"
+                ]
+              }
+            },
+            {
               "id": "song",
               "label": "She meant to teach someone a song. Does anyone know it?",
               "to": "song"
+            },
+            {
+              "id": "bury_burden",
+              "label": "Set the shovel down for a breath, Captain. You know I'll take a turn.",
+              "to": "dagna",
+              "tags": {
+                "class": [
+                  "barbarian"
+                ]
+              }
             },
             {
               "id": "dagna",
@@ -2602,6 +2725,30 @@
               }
             },
             {
+              "id": "track_skiff",
+              "label": "Look at the wear on that mooring. Something keeps coming back here at night.",
+              "to": "sailor",
+              "tags": {
+                "class": [
+                  "druid",
+                  "ranger"
+                ],
+                "subclass": [
+                  "ranger.warden"
+                ]
+              }
+            },
+            {
+              "id": "forge_heat",
+              "label": "I know that colour from the forge. What's making the glow so uneven?",
+              "to": "artisan",
+              "tags": {
+                "race": [
+                  "dwarf"
+                ]
+              }
+            },
+            {
               "id": "cut",
               "label": "Someone's been cutting pieces off it.",
               "to": "rook"
@@ -2666,6 +2813,16 @@
               "id": "killing",
               "label": "You're killing it.",
               "to": "killing"
+            },
+            {
+              "id": "market_supply",
+              "label": "Nobody stays in business with one failing supply. Who's cutting the rest of your shards?",
+              "to": "killing",
+              "tags": {
+                "class": [
+                  "rogue"
+                ]
+              }
             },
             {
               "id": "criminal",
@@ -2871,6 +3028,16 @@
               "tags": {
                 "background": [
                   "acolyte"
+                ]
+              }
+            },
+            {
+              "id": "older_pact",
+              "label": "I've heard people promise warmth for a price before. May I look for the terms in your old books?",
+              "to": "key",
+              "tags": {
+                "class": [
+                  "warlock"
                 ]
               }
             },

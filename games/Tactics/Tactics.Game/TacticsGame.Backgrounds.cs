@@ -38,16 +38,15 @@ public sealed partial class TacticsGame
         Save();
     }
 
-    private IEnumerable<string> OptionOwners(SceneOption option) => _doc.Members.Where(m =>
-        option.Tags.Background.Contains(m.Value.Character.Background) || option.Tags.Race.Contains(m.Value.Character.Race)
-        || option.Tags.Class.Contains(m.Value.Character.Class)).Select(m => m.Key);
+    private IEnumerable<string> OptionOwners(SceneOption option) => _doc.Members.Where(m => option.Tags.OwnedBy(m.Value.Character)).Select(m => m.Key);
 
     private string? OptionCredit(SceneOption option)
     {
         if (!option.Tags.Any) return null;
         var tags = option.Tags.Background.Select(id => Rules.Backgrounds.GetValueOrDefault(id)?.Name ?? id)
             .Concat(option.Tags.Race.Select(id => Rules.Races.GetValueOrDefault(id)?.Name ?? id))
-            .Concat(option.Tags.Class.Select(id => Rules.Classes.GetValueOrDefault(id)?.Name ?? id));
+            .Concat(option.Tags.Class.Select(id => Rules.Classes.GetValueOrDefault(id)?.Name ?? id))
+            .Concat(option.Tags.Subclass.Select(id => Rules.Classes.Values.SelectMany(c => c.Subclasses).FirstOrDefault(s => s.Id == id)?.Name ?? id));
         return string.Join(" / ", tags) + " · " + string.Join(", ", OptionOwners(option).Select(id => _doc.Members[id].Character.Name));
     }
 

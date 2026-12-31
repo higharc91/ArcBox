@@ -3,24 +3,27 @@ using System.Collections.Immutable;
 namespace Tactics.Logic;
 
 /// <summary>
-/// What the party has, for an option's tags (lore §7): every member's background, race and class, here or not (5d plan, default 8),
+/// What the party has, for an option's tags (lore §7): every member's background, race, class and subclass, here or not (5d plan, default 8),
 /// as skill checks count away characters too.
 /// </summary>
-public sealed record PartyTags(ImmutableHashSet<string> Backgrounds, ImmutableHashSet<string> Races, ImmutableHashSet<string> Classes)
+public sealed record PartyTags(ImmutableHashSet<string> Backgrounds, ImmutableHashSet<string> Races, ImmutableHashSet<string> Classes,
+    ImmutableHashSet<string> Subclasses)
 {
     /// <summary>A party with nothing to match: only untagged options show.</summary>
-    public static PartyTags None { get; } = new([], [], []);
+    public static PartyTags None { get; } = new([], [], [], []);
 
     /// <summary>The tags of these characters together.</summary>
     public static PartyTags Of(IEnumerable<CharacterRecord> members)
     {
         var all = members.ToList();
-        return new([.. all.Select(m => m.Background)], [.. all.Select(m => m.Race)], [.. all.Select(m => m.Class)]);
+        return new([.. all.Select(m => m.Background)], [.. all.Select(m => m.Race)], [.. all.Select(m => m.Class)],
+            [.. all.Select(m => m.Subclass).OfType<string>()]);
     }
 
     /// <summary>True when the party has at least one of <paramref name="tags"/>, of any kind, or there are none.</summary>
     public bool Match(OptionTags tags)
-        => !tags.Any || tags.Background.Any(Backgrounds.Contains) || tags.Race.Any(Races.Contains) || tags.Class.Any(Classes.Contains);
+        => !tags.Any || tags.Background.Any(Backgrounds.Contains) || tags.Race.Any(Races.Contains) || tags.Class.Any(Classes.Contains)
+            || tags.Subclass.Any(Subclasses.Contains);
 }
 
 /// <summary>

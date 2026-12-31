@@ -141,7 +141,7 @@ def rules_ids(content: Path) -> dict[str, set[str]] | None:
         return None
     id_kinds = ("monsters", "encounters", "backgrounds", "races", "classes")
     flag_kinds = ("interactables", "encounters", "shops", "world", "mobs")
-    ids: dict[str, set[str]] = {kind: set() for kind in (*id_kinds, "flags", "flag_reads")}
+    ids: dict[str, set[str]] = {kind: set() for kind in (*id_kinds, "subclasses", "flags", "flag_reads")}
     for file in json.loads(manifest.read_text(encoding="utf-8"))["files"]:
         kind = file.split("/")[0].removesuffix(".json")
         if kind not in id_kinds and kind not in flag_kinds:
@@ -149,6 +149,8 @@ def rules_ids(content: Path) -> dict[str, set[str]] | None:
         doc = json.loads((content / "rules" / file).read_text(encoding="utf-8"))
         if kind in id_kinds:
             ids[kind].update(d["id"] for d in (doc if isinstance(doc, list) else [doc]))
+        if kind == "classes":
+            ids["subclasses"].update(s["id"] for s in doc.get("subclasses", []))
         if kind in flag_kinds:
             for key, value, _ in _walk(doc):
                 ids["flag_reads"].update(flag for _, flag in _flag_reads(key, value))
@@ -337,6 +339,16 @@ def check(lore_dirs: list[Path], content: Path = CONTENT) -> Errors:
             where, _, pointer = location.partition("#")
             errors.add(where, f"{pointer}/anchor", f"no lore line or background has the id '{anchor}'")
     _side_content(defs, docs, scenes, content, errors)
+    if rules is not None:
+        for doc, where in docs:
+            for i, calling in enumerate(doc.get("callings", [])):
+                cls = calling["class"]
+                at = f"/callings/{i}"
+                if cls not in rules["classes"]:
+                    errors.add(where, f"{at}/class", f"no class has the id '{cls}'")
+                for sub in calling["subclasses"]:
+                    if sub not in rules["subclasses"] or sub.split(".")[0] != cls:
+                        errors.add(where, f"{at}/subclasses/{sub}", f"no subclass of '{cls}' has the id '{sub}'")
     _scenes(defs, scenes, rules, errors)
     if defs["arc"]:
         _flags(defs, docs, rules, errors)
@@ -639,7 +651,8 @@ def _scenes(defs: dict, scenes: list, rules: dict | None, errors: Errors) -> Non
                 for option in node.get("options", []):
                     main_flags.update(option.get("sets", []))
     tagged = {"background": set(defs["background"]) | (rules["backgrounds"] if rules else set()),
-              "race": rules["races"] if rules else None, "class": rules["classes"] if rules else None}
+              "race": rules["races"] if rules else None, "class": rules["classes"] if rules else None,
+              "subclass": rules["subclasses"] if rules else None}
     covered: dict[str, set[str]] = {}
     aftermath: set[str] = set()
 

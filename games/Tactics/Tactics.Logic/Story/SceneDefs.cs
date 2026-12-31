@@ -19,13 +19,19 @@ public sealed record SceneCheck(string Skill, int Dc, string Pass, string Fail, 
 /// The tags that gate an option: it's offered only when someone in the party has one of them, of any kind. An option with no tags is
 /// always offered.
 /// </summary>
-public sealed record OptionTags(ImmutableArray<string> Background, ImmutableArray<string> Race, ImmutableArray<string> Class)
+public sealed record OptionTags(ImmutableArray<string> Background, ImmutableArray<string> Race, ImmutableArray<string> Class,
+    ImmutableArray<string> Subclass)
 {
     /// <summary>No tags: offered to any party.</summary>
-    public static OptionTags None { get; } = new([], [], []);
+    public static OptionTags None { get; } = new([], [], [], []);
 
     /// <summary>True when there's at least one tag.</summary>
-    public bool Any => Background.Length + Race.Length + Class.Length > 0;
+    public bool Any => Background.Length + Race.Length + Class.Length + Subclass.Length > 0;
+
+    /// <summary>True when this character owns at least one of the option's tags.</summary>
+    public bool OwnedBy(CharacterRecord character) =>
+        Background.Contains(character.Background) || Race.Contains(character.Race) || Class.Contains(character.Class)
+        || character.Subclass is { } subclass && Subclass.Contains(subclass);
 }
 
 /// <summary>

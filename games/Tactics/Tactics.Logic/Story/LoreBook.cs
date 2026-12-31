@@ -408,7 +408,8 @@ public sealed partial class LoreBook
         var id = Required(e, "id", $"an option of {node}");
         var where = $"the option '{id}' of {node}";
         var tags = Field(e, "tags", where) is { ValueKind: JsonValueKind.Object } t
-            ? new OptionTags(Strings(t, "background", where), Strings(t, "race", where), Strings(t, "class", where))
+            ? new OptionTags(Strings(t, "background", where), Strings(t, "race", where), Strings(t, "class", where),
+                Strings(t, "subclass", where))
             : OptionTags.None;
         var check = Field(e, "check", where) is { ValueKind: not (JsonValueKind.Undefined or JsonValueKind.Null) } c
             ? new SceneCheck(Required(c, "skill", $"the check of {where}"), Whole(c, "dc", $"the check of {where}"),

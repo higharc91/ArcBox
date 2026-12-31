@@ -345,6 +345,8 @@ body:has(.screen[data-game="tactics"]), body:has(.tx-portal) {
 .tx-score-grid i { font-style: normal; font-size: 13px; color: var(--wf-gold); }
 .tx-block { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
 .tx-subclasses { display: flex; flex-direction: column; gap: 8px; }
+.tx-subclasses .tx-opt { flex-wrap: wrap; }
+.tx-subclass-lore { flex: 0 0 100%; box-sizing: border-box; margin: 0; padding: 0 14px 12px; color: var(--wf-muted); line-height: 1.4; }
 .tx .tx-subclass { min-height: 56px; text-align: left; padding: 10px 14px; font: 800 18px var(--wf-serif); letter-spacing: 0.04em; }
 .tx .tx-subclass:not(:disabled):hover { border-color: var(--wf-gold); }
 .tx-count { color: var(--wf-muted); letter-spacing: 0.1em; margin-left: 6px; }
