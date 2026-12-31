@@ -28,3 +28,5 @@ The duration screen also exposed a spoken direction in `say_warlord_bridge_2`. T
 The four borderline clips listed in the issue were checked with offline transcripts and contain their intended dialogue. The 9.60-second `bark_old_maud_town_5` also contains its caption with Maud’s slow delivery. Its review is recorded against the audio’s SHA-256 so a replacement gets checked again.
 
 The first import hit an FFmpeg filter-graph abort. The importer now uses its split-filter retry for that error and stages encoding before publishing the result. The same WAV then imported successfully.
+
+The final pack-wide voice check passed with zero findings. The full repository run caught a portrait test that still required a separate image for every Hooded Stranger mood. The assertion now uses the portrait catalogue’s explicit idle fallback for single-mood speakers. All 1,672 Tactics logic tests passed on replay.
