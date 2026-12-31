@@ -10,7 +10,7 @@
     {
       "node": "supplied",
       "requires": [
-        "sq_forge_fuel"
+        "sq_forge_rook_debt"
       ],
       "unless": []
     },
@@ -20,7 +20,8 @@
         "sq_forge_contact"
       ],
       "unless": [
-        "sq_forge_done"
+        "sq_forge_done",
+        "sq_forge_fuel"
       ]
     }
   ],

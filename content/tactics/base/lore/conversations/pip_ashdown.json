@@ -8,6 +8,21 @@
   "start": "offer",
   "entries": [
     {
+      "node": "left",
+      "requires": [
+        "sq_whistle_remembered",
+        "sq_whistle_left"
+      ],
+      "unless": []
+    },
+    {
+      "node": "done",
+      "requires": [
+        "sq_whistle_remembered"
+      ],
+      "unless": []
+    },
+    {
       "node": "brought",
       "requires": [
         "sq_whistle_found"
