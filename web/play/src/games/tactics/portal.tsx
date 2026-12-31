@@ -1,3 +1,4 @@
+import { classLore, subclassLore } from "./worldLore";
 import { ClassGuidance, classGuideId } from "./onboarding";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
@@ -255,7 +256,7 @@ function Create({ options, readOnly, send, onCancel, freeRemake, start, explainW
           </div>
         ))}
       </div>
-      {c ? <Summary title={c.name} lines={[c.role, c.facts[0] ?? ""]} onMore={explain && (() => explain({ kind: "class", id: cls }))} /> : null}
+      {c ? <Summary title={c.name} lines={[classLore(cls) ?? "", c.role, c.facts[0] ?? ""].filter(Boolean)} onMore={explain && (() => explain({ kind: "class", id: cls }))} /> : null}
 
       {race === "dragonborn" && <label class="tx-equipment-slot">Dragon ancestry<select class="tx-companion-input" value={ancestry} disabled={readOnly} onChange={e => setAncestry(e.currentTarget.value)}>
         {["acid", "cold", "fire", "lightning", "poison"].map(a => <option key={a} value={a}>{a[0]!.toUpperCase() + a.slice(1)}</option>)}
@@ -507,6 +508,7 @@ function CharacterSheet({ me, readOnly, send, onRemake, explainWith, details, co
                 {companions[s.id] && <CompanionField name={companionName} setName={setCompanionName} suggestions={companions[s.id]} disabled={readOnly} valid={companionValid} />}
                 <button type="button" class="tx-subclass" disabled={readOnly || !!companions[s.id] && !companionValid} onClick={() => chooseSubclass(s.id)}>{s.name}</button>
                 {explain ? <InfoButton label={`About ${s.name}`} onClick={() => explain({ kind: "subclass", id: s.id, cls: me.class })} /> : null}
+                {subclassLore(s.id) && <p class="tx-subclass-lore">{subclassLore(s.id)}</p>}
               </div>
             ))}
           </div>

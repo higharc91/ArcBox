@@ -19,7 +19,7 @@ public sealed class SceneRunTests
             [new SceneNode("n", [new SceneLine($"{id}_1", "narrator", "t", "idle")], [], [], false, null, true)], after);
 
     private static PartyTags Tags(string[]? backgrounds = null, string[]? races = null, string[]? classes = null)
-        => new([.. backgrounds ?? []], [.. races ?? []], [.. classes ?? []]);
+        => new([.. backgrounds ?? []], [.. races ?? []], [.. classes ?? []], []);
 
     // ---- Which scene plays ----------------------------------------------------------------------------------------------------
 
@@ -96,7 +96,7 @@ public sealed class SceneRunTests
         Assert.Equal(["wild", "go"], SceneRun.Offered(reeds, Set(), Tags(classes: ["druid"]), Set()).Select(o => o.Id));
 
         // An option tagged with two kinds needs only one of them.
-        var either = new SceneNode("n", [new SceneLine("l", "narrator", "t", "idle")], [], [new SceneOption("o", "O", "n", null, [], [], new OptionTags(["sage"], [], ["wizard"]), null)],
+        var either = new SceneNode("n", [new SceneLine("l", "narrator", "t", "idle")], [], [new SceneOption("o", "O", "n", null, [], [], new OptionTags(["sage"], [], ["wizard"], []), null)],
             false, null, false);
         Assert.Single(SceneRun.Offered(either, Set(), Tags(classes: ["wizard"]), Set()));
         Assert.Single(SceneRun.Offered(either, Set(), Tags(backgrounds: ["sage"]), Set()));
@@ -249,13 +249,28 @@ public sealed class SceneRunTests
         Assert.False(StoryRules.InReach(flat, new Tile(0, 0), new Tile(3, 2)));
     }
 
+    [Fact]
+    public void A_subclass_option_matches_and_belongs_to_its_own_characters()
+    {
+        var node = Scene("ch1_maud").Node("open")!;
+        var option = node.Options.Single(o => o.Id == "living_memory");
+        var sheet = SheetBuilder.DefaultCharacter("Ari", "human", "wizard", "wizard.chronomancer", 3, BasePackTests.Rules);
+        var other = sheet with { Subclass = "wizard.geomancer" };
+
+        Assert.Contains(option, SceneRun.Offered(node, Set(), PartyTags.Of([sheet]), Set()));
+        Assert.DoesNotContain(option, SceneRun.Offered(node, Set(), PartyTags.Of([other]), Set()));
+        Assert.True(option.Tags.OwnedBy(sheet));
+        Assert.False(option.Tags.OwnedBy(other));
+    }
+
     // ---- Every way through every real scene -----------------------------------------------------------------------------------
 
     /// <summary>Every tag the book's options name: a party with all of them sees every tagged option.</summary>
     private static PartyTags Everything()
     {
         var tags = Book.Scenes.SelectMany(s => s.Nodes).SelectMany(n => n.Options).Select(o => o.Tags).ToList();
-        return new([.. tags.SelectMany(t => t.Background)], [.. tags.SelectMany(t => t.Race)], [.. tags.SelectMany(t => t.Class)]);
+        return new([.. tags.SelectMany(t => t.Background)], [.. tags.SelectMany(t => t.Race)], [.. tags.SelectMany(t => t.Class)],
+            [.. tags.SelectMany(t => t.Subclass)]);
     }
 
     /// <summary>
@@ -436,7 +451,7 @@ public sealed class SceneRunTests
                 var rng = new Random(index * 1000 + walk);
                 var flags = flagPool.Where(_ => rng.Next(2) == 0).ToImmutableHashSet();
                 var tags = new PartyTags([.. everything.Backgrounds.Where(_ => rng.Next(3) == 0)], [.. everything.Races.Where(_ => rng.Next(3) == 0)],
-                    [.. everything.Classes.Where(_ => rng.Next(3) == 0)]);
+                    [.. everything.Classes.Where(_ => rng.Next(3) == 0)], [.. everything.Subclasses.Where(_ => rng.Next(3) == 0)]);
                 var (id, played, picks) = (scene.Start, ImmutableHashSet<string>.Empty, 0);
                 while (true)
                 {

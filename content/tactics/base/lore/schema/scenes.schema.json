@@ -179,7 +179,7 @@
         },
         "tags": {
           "type": "object",
-          "description": "Only offered when someone in the party has one of these: a background (backgrounds.json), a race or a class (rules ids).",
+          "description": "Only offered when someone in the party has one of these: a background (backgrounds.json), a race, a class or a subclass (rules ids).",
           "properties": {
             "background": {
               "$ref": "common.schema.json#/$defs/ids"
@@ -189,6 +189,11 @@
             },
             "class": {
               "$ref": "common.schema.json#/$defs/ids"
+            },
+            "subclass": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "$ref": "common.schema.json#/$defs/subclass" }
             }
           },
           "additionalProperties": false

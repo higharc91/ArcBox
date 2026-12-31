@@ -24,6 +24,24 @@
       "required": ["source", "cost", "rules"],
       "additionalProperties": false
     },
+    "callings": {
+      "type": "array",
+      "description": "How each rules class and its subclasses fit this world.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "class": { "$ref": "common.schema.json#/$defs/id" },
+          "summary": { "$ref": "common.schema.json#/$defs/text" },
+          "subclasses": {
+            "type": "object",
+            "propertyNames": { "$ref": "common.schema.json#/$defs/subclass" },
+            "additionalProperties": { "$ref": "common.schema.json#/$defs/text" }
+          }
+        },
+        "required": ["class", "summary", "subclasses"],
+        "additionalProperties": false
+      }
+    },
     "peoples": {
       "type": "array",
       "description": "How each playable race fits this world. Keys are rules race ids.",

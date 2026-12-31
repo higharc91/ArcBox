@@ -1,3 +1,4 @@
+import { classLore, subclassLore } from "./worldLore";
 import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { Crest } from "./art";
@@ -226,6 +227,7 @@ function Body({ details: d, topic: t, context, open }: { details: PortalDetails;
       return (
         <>
           <div class="tx-sheet-lead"><Crest cls={t.id} scale={2} /><p>{c.role}</p></div>
+          {classLore(t.id) && <p class="tx-feature-text">{classLore(t.id)}</p>}
           <Facts facts={c.facts} />
           <h3 class="tx-sect">By level</h3>
           <Levels details={d} levels={c.levels} open={open} />
@@ -243,7 +245,10 @@ function Body({ details: d, topic: t, context, open }: { details: PortalDetails;
     case "subclass": {
       const s = d.classes[t.cls]?.subclasses.find((x) => x.id === t.id);
       if (!s) return null;
-      return s.levels.length ? <Levels details={d} levels={s.levels} open={open} /> : <p class="tx-note">Its features start at level 3.</p>;
+      return <>
+        {subclassLore(s.id) && <p class="tx-feature-text">{subclassLore(s.id)}</p>}
+        {s.levels.length ? <Levels details={d} levels={s.levels} open={open} /> : <p class="tx-note">Its features start at level 3.</p>}
+      </>;
     }
     case "background": {
       const b = d.backgrounds[t.id];

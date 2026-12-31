@@ -37,6 +37,23 @@ class CheckTests(unittest.TestCase):
         self.assertIn("base/world.json#/seeds/0/anchor: no lore line or background has the id 'missing_setup'", errors)
         self.assertTrue(any("/seeds/1/id: the sequel seed" in error for error in errors), errors)
 
+    def test_vale_callings_and_chapter_one_offer_every_playable_identity(self):
+        base = check.CONTENT
+        world = json.loads((base / "lore/world.json").read_text(encoding="utf-8"))
+        classes = [json.loads(p.read_text(encoding="utf-8")) for p in (base / "rules/classes").glob("*.json")]
+        races = json.loads((base / "rules/races.json").read_text(encoding="utf-8"))
+        callings = {entry["class"]: entry for entry in world["callings"]}
+        self.assertEqual(set(callings), {cls["id"] for cls in classes})
+        self.assertEqual(len(callings), len(world["callings"]))
+        for cls in classes:
+            self.assertEqual(set(callings[cls["id"]]["subclasses"]), {sub["id"] for sub in cls["subclasses"]})
+
+        chapter = json.loads((base / "lore/scenes/ch1.json").read_text(encoding="utf-8"))
+        tags = [option.get("tags", {}) for scene in chapter["scenes"]
+                for node in scene["nodes"] for option in node.get("options", [])]
+        for kind, entries in (("class", classes), ("race", races)):
+            self.assertEqual({id_ for tag in tags for id_ in tag.get(kind, [])}, {entry["id"] for entry in entries})
+
     def test_beat_and_choice_experience_rejects_negative_rewards(self):
         for target in ("beat", "choice"):
             with self.subTest(target=target), tempfile.TemporaryDirectory() as tmp:

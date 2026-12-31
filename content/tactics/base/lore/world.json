@@ -39,6 +39,116 @@
       "Player characters' class magic never costs memories. Ember-fire is a choice the party makes, never a tax on their abilities."
     ]
   },
+  "callings": [
+    {
+      "class": "barbarian",
+      "summary": "In the high valleys, anger is something you make useful. Axe hands and stock guards teach each other how to take a blow without giving up the ground behind them.",
+      "subclasses": {
+        "barbarian.berserker": "The hill clans teach their rearguards to turn fear and pain into one last rush.",
+        "barbarian.earthshaker": "Quarry crews below the Greywall learn how to send a fault through stone without burying their own.",
+        "barbarian.spiritwarden": "Goliath holds and hill clans call on their dead to stand guard when the living are too few."
+      }
+    },
+    {
+      "class": "bard",
+      "summary": "All along the river, people carry news in their heads and keep the version they can sing. A bard is as welcome at a burial as at an inn, if they know when to stop performing.",
+      "subclasses": {
+        "bard.valor": "The old marching songs count steps and name the people who held the line.",
+        "bard.lore": "Travelling collectors save the verses that disappear when a village forgets an event.",
+        "bard.siren": "Greywall ferrymen use calls that turn a listener's head even through river fog."
+      }
+    },
+    {
+      "class": "cleric",
+      "summary": "The Church of the Hearth keeps bread ovens, sickbeds and burial rolls. It sends its clerics where those duties meet, which is often a long way from a chapel.",
+      "subclasses": {
+        "cleric.life": "Hearth infirmaries teach clerics to nurse a patient through a winter with little heat.",
+        "cleric.war": "Bridge chaplains carry the wounded out and keep a record of every person they cannot save.",
+        "cleric.light": "The Church trains keepers of the vigil to bring a trustworthy light into places warmed by other fires."
+      }
+    },
+    {
+      "class": "druid",
+      "summary": "Keepers of the Vale's wild places compare seasons by the growth of roots, the return of birds and changes in the river. The Hearthflame changed all three, and its loss has brought older patterns back.",
+      "subclasses": {
+        "druid.shapeshifter": "Hunters in the upper Vale learn the shapes whose tracks they have followed since childhood.",
+        "druid.stormcaller": "Practitioners along the Greywall use thunder and wind to drive weather away from the passes.",
+        "druid.grovekeeper": "Mirewood's keepers tend the reed beds and rootways that keep its villages above water."
+      }
+    },
+    {
+      "class": "fighter",
+      "summary": "The fall of the Keep left few schools for soldiers. Sword work is passed down by bridge guards, caravan escorts and workers who cannot count on either arriving in time.",
+      "subclasses": {
+        "fighter.vanguard": "Emberwick's shield drills were devised for holding a bridge narrow enough that nobody can pass behind you.",
+        "fighter.weaponmaster": "Travelling weapons teachers keep the old Keep's drills alive with whatever tools their pupils actually carry.",
+        "fighter.warlord": "Veteran captains teach the calls that let a scattered watch fight as one company."
+      }
+    },
+    {
+      "class": "monk",
+      "summary": "Roadside houses in the Vale offer travellers a dry floor and a meal. The people who run them train to defend a threshold without carrying a blade into a guest's room.",
+      "subclasses": {
+        "monk.open_hand": "Hostel keepers teach throws and open-handed strikes in rooms too narrow to draw a sword.",
+        "monk.windstep": "Greywall couriers practise controlling their breath on slopes where a stumble would end the journey.",
+        "monk.iron_body": "Winter lodges teach their guardians to stay standing after a blow that would drop a traveller."
+      }
+    },
+    {
+      "class": "paladin",
+      "summary": "Since the fall, people have sworn their oaths before the neighbours who will have to live with the consequences. A paladin's witness might be a chapel congregation, a caravan or the last household in a hamlet.",
+      "subclasses": {
+        "paladin.guardian": "Guardian oaths promise to stand between a place and harm for as long as anyone lives there.",
+        "paladin.crusader": "Crusaders swear to go out from the hearth and bring aid where no watch can go.",
+        "paladin.avenger": "Avengers take up the causes of people whose names would otherwise vanish from the record."
+      }
+    },
+    {
+      "class": "ranger",
+      "summary": "Rangers mark thaw washes, scout winter camps and guide those who have business between settlements. Every route in the Vale changes with the weather, so a guide's best map is often last week's footprints.",
+      "subclasses": {
+        "ranger.sharpshooter": "Greywall sentries learn to hit a mark across a ravine by watching the trees on both banks.",
+        "ranger.beastmaster": "Long-distance guides rely on animals that can find a scent through snow or warn of a rotten crossing.",
+        "ranger.warden": "These rangers keep the last road-wardens' field craft alive. They take their name from the old Warden order, though membership in the order is no longer required."
+      }
+    },
+    {
+      "class": "rogue",
+      "summary": "At night the Ash Market gets people and goods past gates the councils have closed. Some rogues learn their trade there, while others practise it keeping those same people out.",
+      "subclasses": {
+        "rogue.shadow": "Market runners know which river stairs cast a shadow at each hour of the night.",
+        "rogue.trickster": "Fairground performers and smugglers both use small spells to put a witness's attention somewhere else.",
+        "rogue.duelist": "A dockside second learns to end a fight on planks narrow enough for only one person to turn."
+      }
+    },
+    {
+      "class": "sorcerer",
+      "summary": "Families in the Vale tell stories about sons who never felt the cold and daughters whose breath set the shutters rattling. A sorcerer grows up figuring out which parts of the story are theirs.",
+      "subclasses": {
+        "sorcerer.draconic": "Some dragonborn kin trace this gift to the dragon of Ember Keep, though their accounts disagree about its bargain.",
+        "sorcerer.chaos": "Strange gifts surface in families raised near the ground where an ember landed.",
+        "sorcerer.runeborn": "Dwarven vault records preserve the marks that appear in some families long before anyone teaches them a rune."
+      }
+    },
+    {
+      "class": "warlock",
+      "summary": "The old roads lead to places where a petitioner might be answered. Warlocks learn to negotiate with what speaks there, and to keep copies of their bargains somewhere they can find them later.",
+      "subclasses": {
+        "warlock.hexblade": "Voices in old weapons from the Greywall passes bargain with the hands that lift them.",
+        "warlock.fiendbound": "Some who listen to the Keep's infernal red fire receive an answer, and then a price.",
+        "warlock.void": "The watchers who look past the far side of the Greywall say that emptiness has a voice of its own."
+      }
+    },
+    {
+      "class": "wizard",
+      "summary": "An apprentice keeps a notebook and a copy of it. The Vale's small schools guard their records as carefully as their spellbooks, because a whole town can forget why it built a wall.",
+      "subclasses": {
+        "wizard.evoker": "Keep-trained evokers' surviving drills teach how to work heat without borrowing from an ember.",
+        "wizard.chronomancer": "Chronomancers study missing intervals in memories and compare them with events that stayed written down.",
+        "wizard.geomancer": "Stone readers chart the buried faults and warm seams that run beneath the Vale."
+      }
+    }
+  ],
   "peoples": [
     {
       "race": "human",

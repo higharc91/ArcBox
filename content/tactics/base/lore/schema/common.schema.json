@@ -4,6 +4,11 @@
   "title": "Lore: shared definitions",
   "description": "Pieces every lore file uses. Documentation and the shape check for tools/tactics-lore/check.py, which also checks the references between files.",
   "$defs": {
+    "subclass": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$",
+      "description": "The class-qualified rules id of a subclass."
+    },
     "id": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*$",
