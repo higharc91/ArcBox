@@ -51,6 +51,21 @@
         "additionalProperties": false
       }
     },
+    "seeds": {
+      "type": "array",
+      "description": "Unresolved story threads deliberately reserved for later campaigns. Writers use these as follow-up notes.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/id" },
+          "anchor": { "$ref": "common.schema.json#/$defs/id", "description": "The existing scene line or background that introduces the thread." },
+          "setup": { "$ref": "common.schema.json#/$defs/text" },
+          "followUp": { "$ref": "common.schema.json#/$defs/text" }
+        },
+        "required": ["id", "anchor", "setup", "followUp"],
+        "additionalProperties": false
+      }
+    },
     "avoid": {
       "$ref": "common.schema.json#/$defs/texts",
       "description": "What no chapter may use: non-SRD setting names and creatures (spec §4.10 says story content is original), tired tropes, tone breaks."

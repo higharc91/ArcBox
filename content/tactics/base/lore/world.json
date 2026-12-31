@@ -213,6 +213,56 @@
       "definition": "The black market in ember shards, run out of Emberwick's river docks."
     }
   ],
+  "seeds": [
+    {
+      "id": "crypt_chanter",
+      "anchor": "ch3_crypt_door_quiet_1",
+      "setup": "The party finds a necromancer chanting among the awakened bone Wardens in the Sunscar crypt.",
+      "followUp": "When someone investigates the Sunscar excavations, reveal who cleared the sand and why the chanter woke the dead."
+    },
+    {
+      "id": "scarwalker_guest_right",
+      "anchor": "ch3_maren_parley_farewell_3",
+      "setup": "Maren tells the party to take the Scarwalkers’ ember because they are guests. Her invitation leaves the clan’s position open.",
+      "followUp": "When the party returns to the Scarwalkers, let an elder explain how the clan understood the party’s obligations and give the party a chance to answer."
+    },
+    {
+      "id": "soldiers_comrade",
+      "anchor": "soldier",
+      "setup": "A soldier from Dagna’s garrison survived the fight at the ford. Their background promises an encounter with the goblin who killed their comrade.",
+      "followUp": "Give the soldier that meeting and a choice about how to respond. Account for what happened to the Skarrow clan at the ford."
+    },
+    {
+      "id": "mauds_better_questions",
+      "anchor": "ch1_maud_bye_2",
+      "setup": "Maud invites the party to return when they have better questions.",
+      "followUp": "Let them bring a discovery from a later chapter back to Maud and ask what it changes about what she told them at their first meeting."
+    },
+    {
+      "id": "aubrines_archive_key",
+      "anchor": "ch1_kindler_key_2",
+      "setup": "Mother Aubrine gives the acolyte the archive key and asks for it back with whatever they find.",
+      "followUp": "Let the acolyte use the key to read the chapel’s cellar records, then return it and choose what to tell Aubrine about the discovery."
+    },
+    {
+      "id": "hermits_written_name",
+      "anchor": "ch1_maud_hermit_2",
+      "setup": "Maud reminds the hermit of a name they once wrote down for her.",
+      "followUp": "Bring the written name back when the hermit can decide whether and with whom to share it. Preserve the Hooded Stranger’s mystery."
+    },
+    {
+      "id": "corvins_greyhold_letter",
+      "anchor": "ch2_corvin_dwarf_2",
+      "setup": "Corvin kept a copy of his letter to Greyhold about gaps in dwarven records, but cannot remember the reply.",
+      "followUp": "Let someone compare his copy with Greyhold’s correspondence or establish what happened to the reply."
+    },
+    {
+      "id": "emberwicks_new_moon",
+      "anchor": "ch1_mayor_halden_4",
+      "setup": "Halden ties Emberwick’s winter stores to whether the last carts can cross before the new moon.",
+      "followUp": "When the campaign revisits the ford’s trade, account for the last carts and their effect on seed stores in a way that respects the party’s ford choice."
+    }
+  ],
   "avoid": [
     "Names, places, gods, organisations and creatures from published settings or other games: anything not original or in the SRD 5.2 (spec §4.10).",
     "In particular nothing from the Forgotten Realms or Baldur's Gate: no Faerûn, Sword Coast, mind flayers, githyanki, beholders or the Absolute.",
