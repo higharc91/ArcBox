@@ -10,6 +10,13 @@
     {
       "node": "thanks",
       "requires": [
+        "sq_grain_accounted"
+      ],
+      "unless": []
+    },
+    {
+      "node": "thanks",
+      "requires": [
         "sq_grain_done"
       ],
       "unless": []

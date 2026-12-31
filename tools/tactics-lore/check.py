@@ -139,18 +139,23 @@ def rules_ids(content: Path) -> dict[str, set[str]] | None:
     manifest = content / "rules" / "manifest.json"
     if not manifest.is_file():
         return None
-    ids: dict[str, set[str]] = {"monsters": set(), "encounters": set(), "backgrounds": set(), "races": set(),
-                                "classes": set(), "flags": set()}
+    id_kinds = ("monsters", "encounters", "backgrounds", "races", "classes")
+    flag_kinds = ("interactables", "encounters", "shops", "world", "mobs")
+    ids: dict[str, set[str]] = {kind: set() for kind in (*id_kinds, "flags", "flag_reads")}
     for file in json.loads(manifest.read_text(encoding="utf-8"))["files"]:
         kind = file.split("/")[0].removesuffix(".json")
-        if kind == "interactables":
-            doc = json.loads((content / "rules" / file).read_text(encoding="utf-8"))
-            ids["flags"].update(f for key, value, _ in _walk(doc) if key == "sets" for f in value)
-        if kind in ids:
-            doc = json.loads((content / "rules" / file).read_text(encoding="utf-8"))
+        if kind not in id_kinds and kind not in flag_kinds:
+            continue
+        doc = json.loads((content / "rules" / file).read_text(encoding="utf-8"))
+        if kind in id_kinds:
             ids[kind].update(d["id"] for d in (doc if isinstance(doc, list) else [doc]))
-            if kind == "encounters":
-                ids["flags"].update(value for key, value, _ in _walk(doc) if key == "setFlag")
+        if kind in flag_kinds:
+            for key, value, _ in _walk(doc):
+                ids["flag_reads"].update(flag for _, flag in _flag_reads(key, value))
+                if kind == "interactables" and key == "sets":
+                    ids["flags"].update(value)
+                if kind == "encounters" and key == "setFlag":
+                    ids["flags"].add(value)
     return ids
 
 
@@ -338,6 +343,13 @@ def check(lore_dirs: list[Path], content: Path = CONTENT) -> Errors:
     return errors
 
 
+def _flag_reads(key, value):
+    if key == "unlock" and isinstance(value, dict) and isinstance(value.get("flag"), str):
+        yield "flag", value["flag"]
+    if key in ("requires", "unless", "when") and isinstance(value, list):
+        yield from ((str(i), flag) for i, flag in enumerate(value) if isinstance(flag, str))
+
+
 def _flags(defs: dict, docs: list, rules: dict | None, errors: Errors) -> None:
     """Once a pack set has arcs, every flag the lore waits on must be set somewhere: by a beat, a choice or an ending, or
     by a rules encounter trigger. A misspelt flag would otherwise leave a secret locked for ever."""
@@ -355,14 +367,20 @@ def _flags(defs: dict, docs: list, rules: dict | None, errors: Errors) -> None:
         for key, value, _ in _walk(doc):
             if key == "when" and isinstance(value, list):
                 set_by.update(value)
+    read = set(rules["flag_reads"]) if rules else set()
+    outcomes = {}
     for doc, where in docs:
         for key, value, ptr in _walk(doc):
-            waits = ([value["flag"]] if key == "unlock" and "flag" in value
-                     else value if key in ("requires", "unless") and isinstance(value, list) else [])
-            for i, flag in enumerate(waits):
+            if key == "sets" and isinstance(value, list):
+                for i, flag in enumerate(value):
+                    if isinstance(flag, str) and flag.startswith("sq_"):
+                        outcomes.setdefault(flag, (where, f"{ptr}/{i}"))
+            for part, flag in _flag_reads(key, value):
+                read.add(flag)
                 if flag not in set_by:
-                    at = f"{ptr}/flag" if key == "unlock" else f"{ptr}/{i}"
-                    errors.add(where, at, f"nothing sets the story flag '{flag}' (no beat, choice, ending or encounter)")
+                    errors.add(where, f"{ptr}/{part}", f"nothing sets the story flag '{flag}' (no beat, choice, ending or encounter)")
+    for flag in sorted(outcomes.keys() - read):
+        errors.add(*outcomes[flag], f"nothing reads the side quest outcome '{flag}'")
 
 
 def _define(table: dict, entry: dict, where: str, ptr: str, kind: str, errors: Errors) -> None:

@@ -24,6 +24,17 @@
       ]
     },
     {
+      "node": "honest",
+      "requires": [
+        "sq_forge_asked",
+        "sq_forge_honest"
+      ],
+      "unless": [
+        "sq_forge_done",
+        "sq_forge_fuel"
+      ]
+    },
+    {
       "node": "waiting",
       "requires": [
         "sq_forge_asked"
@@ -131,12 +142,57 @@
       ],
       "options": [
         {
+          "id": "give_rook",
+          "label": "Rook sent charcoal in exchange for an axle repair.",
+          "to": "fixed",
+          "quest": {
+            "complete": "sq_cold_forge"
+          },
+          "requires": [
+            "sq_forge_rook_debt"
+          ]
+        },
+        {
+          "id": "give_draught",
+          "label": "Corvin showed us how to draw more air through the forge.",
+          "to": "fixed",
+          "quest": {
+            "complete": "sq_cold_forge"
+          },
+          "requires": [
+            "sq_forge_read"
+          ],
+          "unless": [
+            "sq_forge_rook_debt"
+          ]
+        },
+        {
+          "id": "give_docks",
+          "label": "This is the town’s allotted bundle. There is no debt to Rook.",
+          "to": "fixed",
+          "quest": {
+            "complete": "sq_cold_forge"
+          },
+          "requires": [
+            "sq_forge_honest_fuel"
+          ],
+          "unless": [
+            "sq_forge_rook_debt",
+            "sq_forge_read"
+          ]
+        },
+        {
           "id": "give",
           "label": "The fuel is yours. Keep the forge working.",
           "to": "fixed",
           "quest": {
             "complete": "sq_cold_forge"
-          }
+          },
+          "unless": [
+            "sq_forge_rook_debt",
+            "sq_forge_read",
+            "sq_forge_honest_fuel"
+          ]
         },
         {
           "id": "leave",

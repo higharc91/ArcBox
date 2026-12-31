@@ -70,6 +70,30 @@ public sealed class ConversationQuestTests
         Assert.DoesNotContain("ch1_ember_found", s.Game.Document.World!.Flags);
     }
 
+    [Theory]
+    [InlineData("sq_forge_rook_debt", "give_rook")]
+    [InlineData("sq_forge_read", "give_draught")]
+    [InlineData("sq_forge_honest_fuel", "give_docks")]
+    public void The_forge_turn_in_remembers_how_the_party_helped(string outcome, string response)
+    {
+        var s = At("tobin_fell", "sq_forge_asked", "sq_forge_fuel", outcome);
+        Talk(s, "tobin_fell");
+        Assert.Equal(response, Assert.Single(s.Host.Story!.Ask!.Options.Where(o => o.Id.StartsWith("give", StringComparison.Ordinal))).Id);
+        Choose(s, response);
+        WalkAgain(s);
+        Assert.Contains("sq_forge_done", s.Game.Document.World!.Flags);
+    }
+
+    [Theory]
+    [InlineData("sq_grain_quiet", "bye")]
+    [InlineData("sq_grain_confronted", "done")]
+    public void Celandine_remembers_how_the_grain_account_was_settled(string outcome, string reply)
+    {
+        var s = At("celandine_marrowby", "sq_grain_asked", "sq_grain_done", outcome);
+        Talk(s, "celandine_marrowby");
+        Assert.Equal(reply, s.Game.Document.World!.Story!.Node);
+    }
+
     [Fact]
     public void A_conversation_restores_the_pending_ford_cursor_and_resumes_its_own_saved_line()
     {

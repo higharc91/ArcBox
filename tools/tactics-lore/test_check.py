@@ -157,6 +157,18 @@ class CheckTests(unittest.TestCase):
             "encounter)",
         ])
 
+    def test_unused_side_quest_outcome_is_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lore = self._mutable_base_lore(Path(tmp))
+            path = lore / "conversations" / "corvin_ashby.json"
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            index = next(i for i, node in enumerate(doc["nodes"]) if node["id"] == "read")
+            doc["nodes"][index]["sets"].append("sq_unused_outcome")
+            path.write_text(json.dumps(doc), encoding="utf-8")
+            errors = check.check([lore])
+        self.assertIn(f"base/conversations/corvin_ashby.json#/nodes/{index}/sets/1: "
+                      "nothing reads the side quest outcome 'sq_unused_outcome'", errors)
+
     def test_an_encounter_trigger_counts_as_setting_a_flag(self):
         encounter = {"id": "forest_ruins", "triggers": [{"do": [{"setFlag": "aldric_secret"}, {"setFlag": "never_set"}]}]}
         with tempfile.TemporaryDirectory() as tmp:
@@ -272,7 +284,7 @@ class CheckTests(unittest.TestCase):
             (pack / "pack.json").write_text(json.dumps(dict(id="hooks", loreVersion=1,
                 requires=["story"], files=["scenes/hooks.json"])))
             good = scene("good")
-            bad = scene("bad", after=True)
+            bad = scene("bad", after=True, requires=["sq_hook_seen"])
             main = scene("main")
             main["nodes"][0]["sets"] = ["mill_found"]
             (pack / "scenes/hooks.json").write_text(json.dumps(dict(scenes=[good, bad, main])))
