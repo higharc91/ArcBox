@@ -17,3 +17,12 @@
 
 .tx-keyring ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; }.tx-keyring li { display:flex; gap:12px; align-items:center; min-height:56px; padding:10px 12px; border:1px dashed #ae8b5f; border-radius:5px; background:#fff4d930; }.tx-keyring b { display:block; font-size:19px; color:#382b24; }.tx-keyring small { display:block; font-size:16px; color:#624c35; margin-top:3px; }.tx-keyring-icon { flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#8a641e; color:#fff3d3; font-size:20px; }
 .tx-portal .tx-keyring li { border-color:rgba(255,255,255,.25); background:var(--wf-fill); }.tx-portal .tx-keyring b { color:inherit; }.tx-portal .tx-keyring small { color:inherit; opacity:.75; }
+
+.tx-journal-tabs { display:flex; gap:8px; padding:8px 12px; border-bottom:1px solid #9b7954; }
+.tx-journal-tabs button { min-height:44px; padding:4px 10px; border:1px solid transparent; border-radius:6px; background:none; color:var(--ink); }
+.tx-journal-tabs button[aria-pressed="true"] { border-color:#735138; background:#e3ca9a; font-weight:700; }
+.tx-codex-page, .tx-chronicle { padding:12px 18px 18px; }
+.tx .tx-codex-page .tx-btn.ghost { display:block; margin:0 0 14px; color:var(--ink); }
+.tx-codex-category { text-transform:capitalize; }
+.tx-codex-new { font-weight:700; color:#63401f; margin-left:auto; }
+.tx-chronicle li { padding-bottom:8px; }

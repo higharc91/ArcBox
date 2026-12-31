@@ -15,7 +15,7 @@ public sealed partial class TacticsGame
     private ImmutableArray<QuestState> KnownQuests()
         => [.. RegionQuests.Select(q => q.State(StoryFlags())).OfType<QuestState>()];
 
-    private QuestLogView Journal(bool canPin)
+    private QuestLogView Journal(bool canPin, ProfileId? reader = null, bool offerKnowledge = false)
     {
         var flags = StoryFlags();
         var states = KnownQuests();
@@ -27,7 +27,8 @@ public sealed partial class TacticsGame
             s.Status == "active" ? null : s.Log, s.Status == "done" ? new QuestRewardView(s.Def.Rewards.Gold, s.Def.Rewards.Xp,
                 [.. s.Def.Rewards.Items.Select(i => new QuestItemView(ItemName(new ItemId(i.Item)), i.Count))]) : null)).ToImmutableArray();
         var selected = entries.Any(q => q.Id == _questSelection) ? _questSelection : entries.FirstOrDefault(q => q.Id == _doc.World?.PinnedQuest)?.Id ?? entries.FirstOrDefault()?.Id;
-        return new QuestLogView(entries, selected, _doc.World?.PinnedQuest, canPin, QuestLogOpen ? Leader?.Name : null, KeyRingView());
+        var knowledge = reader is { } profile ? JournalKnowledge(profile) : null;
+        return new QuestLogView(entries, selected, _doc.World?.PinnedQuest, canPin, QuestLogOpen ? Leader?.Name : null, KeyRingView(), knowledge, offerKnowledge);
     }
 
     /// <summary>The party's key ring (USER DECISION 8, decided 2026-11-03), or null while it holds no key.</summary>
@@ -43,7 +44,8 @@ public sealed partial class TacticsGame
     private bool HasJournal => !RegionQuests.IsEmpty || KeyRingView() is not null;
 
     private CustomView QuestLogScreen(Player player, ProfileId profile)
-        => Custom("questLog", JsonSerializer.SerializeToNode(Journal(profile.Value == _lead), ArcJson.Options)!);
+        => Custom("questLog", JsonSerializer.SerializeToNode(
+            Journal(profile.Value == _lead, _knowledgeReaders.Contains(profile.Value) ? profile : null, HasKnowledge), ArcJson.Options)!);
 
     private void QuestLogInput(Player player, ProfileId profile, JsonElement? data)
     {
@@ -59,7 +61,10 @@ public sealed partial class TacticsGame
                 _questLogLeader = _lead;
                 _questSelection = state?.Def.Id ?? _doc.World?.PinnedQuest ?? KnownQuests().FirstOrDefault()?.Def.Id;
                 break;
-            case "close": _questLogLeader = null; break;
+            case "close":
+                _questLogLeader = null;
+                _knowledgeReaders.Clear();
+                break;
             case "select" when QuestLogOpen && state is not null: _questSelection = state.Def.Id; break;
             case "pin" when state?.Status == "active":
                 _doc = _doc with { World = _doc.World! with { PinnedQuest = state.Def.Id } };

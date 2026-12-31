@@ -7,7 +7,8 @@ namespace Tactics.Logic;
 
 /// <summary>One option of a choice beat, and the flags choosing it sets.</summary>
 public sealed record ArcChoice(string Id, string Label, ImmutableArray<string> Sets,
-    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] int Xp = 0);
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] int Xp = 0,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Recap = null);
 
 /// <summary>
 /// One beat of an arc, as <c>lore/arcs.json</c> writes it. <see cref="Kind"/> is <c>story</c>, <c>choice</c>, <c>battle</c>,
@@ -17,7 +18,8 @@ public sealed record ArcChoice(string Id, string Label, ImmutableArray<string> S
 /// </summary>
 public sealed record ArcBeat(string Id, string Kind, string? Place, string? Encounter, ImmutableArray<string> Requires,
     ImmutableArray<string> Sets, ImmutableArray<ArcChoice> Choices,
-    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] int Xp = 0)
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] int Xp = 0,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Recap = null)
 {
     /// <summary>The beat kind that's a fight.</summary>
     public const string Battle = "battle";
@@ -29,6 +31,9 @@ public sealed record Arc(string Id, int Chapter, string Region, string Title, Im
 {
     /// <summary>Flags that scenes may set without advancing a beat, explicitly declared by the arc's content.</summary>
     public ImmutableArray<string> SceneFlags { get; init; } = [];
+
+    /// <summary>The invitation shown at the end of the prior chapter.</summary>
+    public string? Teaser { get; init; }
 }
 
 /// <summary>
@@ -233,7 +238,7 @@ public sealed partial class LoreBook
             : ImmutableSortedDictionary<string, BackgroundLore>.Empty;
         var lines = scenes.SelectMany(s => s.Lines).Select(l => l.Id).Concat(barks.LineIds).ToImmutableHashSet(StringComparer.Ordinal);
         return new LoreBook(arcs, scenes.ToImmutable(), characters, Clips(Path.Combine(lore, "audio"), lines, source),
-            places.ToImmutableDictionary(p => p.Id, p => p.Name, StringComparer.Ordinal), warnings.ToImmutable()) { _source = source, Barks = barks, Conversations = conversations.ToImmutable(), Quests = quests, Backgrounds = backgrounds };
+            places.ToImmutableDictionary(p => p.Id, p => p.Name, StringComparer.Ordinal), warnings.ToImmutable()) { _source = source, Barks = barks, Conversations = conversations.ToImmutable(), Quests = quests, Backgrounds = backgrounds, JournalEntries = ReadJournal(lore, files, source) };
     }
 
     /// <summary>What of <paramref name="scene"/> can never show (<see cref="Warnings"/>), node by node.</summary>
@@ -316,7 +321,10 @@ public sealed partial class LoreBook
         var where = $"the arc '{id}'";
         return new(id, Whole(e, "chapter", where), Required(e, "region", where), Optional(e, "title", where) ?? "",
             [.. List(e, "beats", where, required: true).Select(ReadBeat)],
-            e.TryGetProperty("sideAdventure", out var side) && side.GetBoolean()) { SceneFlags = Strings(e, "sceneFlags", where) };
+            e.TryGetProperty("sideAdventure", out var side) && side.GetBoolean()) {
+            SceneFlags = Strings(e, "sceneFlags", where),
+            Teaser = Optional(e, "teaser", where),
+        };
     }
 
     private static ArcBeat ReadBeat(JsonElement e)
@@ -324,14 +332,14 @@ public sealed partial class LoreBook
         var id = Required(e, "id", "a beat");
         var where = $"the beat '{id}'";
         return new(id, Required(e, "kind", where), Optional(e, "place", where), Optional(e, "encounter", where),
-            Strings(e, "requires", where), Strings(e, "sets", where), [.. List(e, "choices", where, required: false).Select(c => ReadChoice(c, where))], RewardXp(e, where));
+            Strings(e, "requires", where), Strings(e, "sets", where), [.. List(e, "choices", where, required: false).Select(c => ReadChoice(c, where))], RewardXp(e, where), Optional(e, "recap", where));
     }
 
     private static ArcChoice ReadChoice(JsonElement e, string beat)
     {
         var id = Required(e, "id", $"a choice of {beat}");
         var where = $"the choice '{id}'";
-        return new(id, Optional(e, "label", where) ?? "", Strings(e, "sets", where), RewardXp(e, where));
+        return new(id, Optional(e, "label", where) ?? "", Strings(e, "sets", where), RewardXp(e, where), Optional(e, "recap", where));
     }
 
     private static LoreCharacter ReadCharacter(JsonElement e)

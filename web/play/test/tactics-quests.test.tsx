@@ -93,3 +93,23 @@ it("keeps a shared leader journal open while reading and stops its heartbeat on 
   expect(send).not.toHaveBeenCalled();
  } finally { vi.useRealTimers(); }
 });
+
+it("shows an unlocked entry as new and lets each reader open the chronicle", () => {
+ const send = vi.fn();
+ const journal = {...data, canPin:false, knowledgeAvailable:true};
+ const {rerender} = render(<Journal journal={journal} send={send} />);
+ fireEvent.click(screen.getByRole("button", {name:"Codex"}));
+ expect(screen.getByRole("status").textContent).toContain("Loading journal");
+ expect(send).toHaveBeenCalledExactlyOnceWith("journalKnowledge", {open:true});
+
+ rerender(<Journal journal={{...journal, knowledge:{
+   codex:[{id:"stranger",title:"The Hooded Stranger",category:"people",body:"Maud remembers the Stranger.",isNew:true}],
+   chronicle:[{id:"ford",chapter:1,text:"The party made peace at the ford."}],
+ }}} send={send} />);
+ expect(screen.getByRole("button", {name:"Codex · 1 new"})).toBeTruthy();
+ fireEvent.click(screen.getByRole("button", {name:/The Hooded Stranger.*New/}));
+ expect(send).toHaveBeenLastCalledWith("codexRead", {id:"stranger"});
+ expect(screen.getByText("Maud remembers the Stranger.")).toBeTruthy();
+ fireEvent.click(screen.getByRole("button", {name:"Chronicle"}));
+ expect(screen.getByText("The party made peace at the ford.")).toBeTruthy();
+});

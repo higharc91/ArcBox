@@ -103,6 +103,16 @@ public sealed class StoryTrackTests
     }
 
     [Fact]
+    public void A_campaign_recap_is_read_in_the_narrator_voice()
+    {
+        var track = Running();
+        var say = track.Receive(Showing(2, Unvoiced() with { Synthesize = true }), T0).Say!;
+
+        Assert.Null(say.Clip);
+        Assert.Equal(TacticsVoices.Narrator, say.Theme);
+    }
+
+    [Fact]
     public void Named_and_townsfolk_live_fallbacks_use_their_registered_cast()
     {
         foreach (var speaker in new[] { "halden_varrow", "townsfolk_farmer", "townsfolk_goblin_spear" })

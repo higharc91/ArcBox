@@ -49,6 +49,14 @@
     "portal": "/c/ABCD",
     "interact": "Talk",
     "canGive": true,
+    "journal": {
+      "quests": [],
+      "selected": null,
+      "pinned": null,
+      "canPin": false,
+      "reading": null,
+      "knowledgeAvailable": true
+    },
     "passTo": [
       {
         "id": "pr_member2",

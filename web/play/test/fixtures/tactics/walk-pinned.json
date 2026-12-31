@@ -77,7 +77,8 @@
       "selected": "sq_missing_grain",
       "pinned": "sq_missing_grain",
       "canPin": true,
-      "reading": null
+      "reading": null,
+      "knowledgeAvailable": true
     },
     "canOpenLog": true,
     "pinned": {

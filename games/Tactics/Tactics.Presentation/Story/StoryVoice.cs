@@ -44,5 +44,5 @@ public static class StoryVoice
     public static StorySay? For(StoryLineView line, VoiceClips? clips, SpeechFallback fallback = Fallback)
         => clips?.ForLine(line.Id) is { } clip
             ? new StorySay(line.Id, line.Text, clip.Path, Theme)
-            : fallback == SpeechFallback.Speech ? new StorySay(line.Id, line.Text, null, TacticsVoices.ForSpeaker(line.Speaker)) : null;
+            : line.Synthesize || fallback == SpeechFallback.Speech ? new StorySay(line.Id, line.Text, null, TacticsVoices.ForSpeaker(line.Speaker)) : null;
 }

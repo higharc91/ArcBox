@@ -29,7 +29,7 @@ public sealed partial class StoryLayer : Control
         _check = new CheckBoard(art);
         _caption = new StoryPanel(art);
         _vote = new VoteBoard(art);
-        _card = new ChapterBoard();
+        _card = new ChapterBoard(packRoot);
         AddChild(_check);       // the check dims the world, under the caption and the question
         AddChild(_caption);
         AddChild(_vote);
@@ -40,7 +40,7 @@ public sealed partial class StoryLayer : Control
     public StoryTick Receive(TacticsHostView view, DateTimeOffset now)
     {
         var tick = _track.Receive(view, now);
-        _card.Show(ChapterCard.Of(view.Chapter));
+        _card.Show(ChapterCard.Of(view.Chapter, view.Teaser));
         Paint(tick.Screen);
         return tick;
     }

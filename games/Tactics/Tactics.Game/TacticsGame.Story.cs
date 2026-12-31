@@ -173,7 +173,7 @@ public sealed partial class TacticsGame
     /// </summary>
     private ImmutableArray<CastView> CastOf()
     {
-        if (_phase != TacticsPhase.Story || _telling is StoryStates.Card or StoryStates.Gap || _region is not { } region
+        if (_phase != TacticsPhase.Story || _summary is not null || _telling is StoryStates.Card or StoryStates.Gap || _region is not { } region
             || CurrentScene() is not { } scene || Cursor?.Node is not { } node || (Cursor.Person is not null ? CursorBeat() : BeatNamed(scene.Beat)) is not { } beat)
             return [];
         var cast = SceneCast.Speakers(scene).Select(Lore.Character).OfType<LoreCharacter>().ToList();
@@ -340,10 +340,19 @@ public sealed partial class TacticsGame
     /// <summary>The line showing has run its time, or the leader skipped it: the next line, node or scene.</summary>
     private void LineDone()
     {
+        if (_summary is { } summary)
+        {
+            AdvanceSummary(summary);
+            return;
+        }
         if (_telling == StoryStates.Card)
         {
-            (_card, _telling) = (null, StoryStates.Lines);
-            ToExploration();
+            var ending = _card is not null;
+            (_card, _teaser, _telling) = (null, null, StoryStates.Lines);
+            if (ending)
+                ShowChapterChronicle();
+            else
+                ToExploration();
             return;
         }
         if (CurrentScene() is not { } scene)
@@ -1044,7 +1053,7 @@ public sealed partial class TacticsGame
 
     private SceneNode? CurrentNode() => Cursor is { Node: { } id } ? CurrentScene()?.Node(id) : null;
 
-    private SceneLine? CurrentLine() => CurrentNode() is { } node && Cursor!.Line < node.Lines.Length ? node.Lines[Cursor.Line] : null;
+    private SceneLine? CurrentLine() => SummaryLine() ?? (CurrentNode() is { } node && Cursor!.Line < node.Lines.Length ? node.Lines[Cursor.Line] : null);
 
     /// <summary>The session's players who have a character, in member order, here or not: the party a scene's tags and checks look at (5d default 8).</summary>
     private IEnumerable<(string Member, Player Player, CharacterRecord Character, bool Here)> Party()
@@ -1055,7 +1064,10 @@ public sealed partial class TacticsGame
 
     // ---- Views ----------------------------------------------------------------------------------------------------------------
 
-    private string StoryBanner() => CurrentScene()?.Title is { Length: > 0 } title ? title : "The story goes on";
+    private string StoryBanner() => StoryHeading() is { Length: > 0 } title ? title : "The story goes on";
+
+    private string? StoryHeading() => _summary?.Title ?? (_teaser is { } teaser
+        ? $"Next time · {teaser.Chapter} · {teaser.Title}" : CurrentScene()?.Title ?? _card);
 
     private StoryLineView LineView(SceneLine line)
     {
@@ -1066,7 +1078,12 @@ public sealed partial class TacticsGame
     /// <summary>The scene for the TV, in the Story phase, with the live tally: the TV's alone (5d flag 7).</summary>
     private StoryView? StoryViewOf()
     {
-        if (_phase != TacticsPhase.Story || CurrentScene() is not { } scene)
+        if (_phase != TacticsPhase.Story)
+            return null;
+        if (_summary is { } summary && SummaryLine() is { } spoken)
+            return new StoryView(_storySeq, summary.Id, summary.Title, _telling, LineView(spoken) with { Synthesize = true },
+                null, null, _lineDue, _lease.Info.Id);
+        if (CurrentScene() is not { } scene)
             return null;
         var line = _telling is StoryStates.Gap or StoryStates.Rolled || CurrentLine() is not { } showing ? null : LineView(showing);
         var asking = Questioning && _checking is null;
@@ -1219,12 +1236,12 @@ public sealed partial class TacticsGame
         var who = line is null ? null : Lore.Character(line.Speaker);
         return Custom(Screens.Dialogue, new
         {
-            title = scene?.Title ?? _card,
+            title = StoryHeading(),
             line = line?.Id,
             speaker = who?.Name,
             portrait = who?.PortraitKey,
             mood = line?.Mood,
-            text = line?.Text,
+            text = line?.Text ?? _teaser?.Text,
             canSkip = member == _lead && _telling == StoryStates.Lines && line is not null,
             vip = IsVip(player),
             difficulty = CampaignDifficulty.ToString(),
